@@ -1,11 +1,11 @@
 {
-    "versionCode":  5,
-    "versionName":  "2.2.1",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.2.1/ClipForge-2.2.1.apk",
-    "sha256":  "cd3bd45f702854d60154da633976ea5930df7920d766d346812af0d9f70047d8",
-    "sizeBytes":  97759970,
-    "notes":  "Primeira versão oficial: até 100 clipes por vídeo, links do YouTube e Twitch, enquadramento automático do rosto, formatos 9:16/4:5/1:1/16:9, legendas karaokê e atualização automática pelo app.",
+    "versionCode":  6,
+    "versionName":  "2.2.2",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.2.2/ClipForge-2.2.2.apk",
+    "sha256":  "af4704e9e1ed159858e0c9f5d0567d703b0222aa071ad6ffa3914ca13cc81ea5",
+    "sizeBytes":  97777402,
+    "notes":  "Correção: links do YouTube voltaram a funcionar (erro \u0027The page needs to be reloaded\u0027). Mensagens de erro agora em português e mais claras.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-04T17:57:57.2345123Z"
+    "publishedAt":  "2026-12-04T18:10:08.6709643Z"
 }
