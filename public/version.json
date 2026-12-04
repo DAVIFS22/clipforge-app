@@ -1,0 +1,11 @@
+{
+    "versionCode":  4,
+    "versionName":  "2.2.0",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.2.0/ClipForge-2.2.0.apk",
+    "sha256":  "f01950f0840db5952a9ca863f5410831afb2b476a6615db5f5ccc69ba6201afc",
+    "sizeBytes":  97759970,
+    "notes":  "Primeira versão oficial: até 100 clipes por vídeo, links do YouTube e Twitch, enquadramento automático do rosto, formatos 9:16/4:5/1:1/16:9, legendas karaokê e atualização automática pelo app.",
+    "mandatory":  false,
+    "minAndroid":  10,
+    "publishedAt":  "2026-12-04T17:51:23.6624656Z"
+}
