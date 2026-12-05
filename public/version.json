@@ -7,5 +7,17 @@
     "notes":  "Avisos de erro agora explicam o motivo e o que fazer, em português claro (sem mensagens técnicas), com botão Tentar de novo; mais animações e interface mais refinada: abas deslizantes, progresso animado, confete ao terminar, miniaturas carregando suavemente, avisos com ícones e janelas que fecham arrastando; mensagens das IAs grátis mais claras; site novo com downloads para Android, PC e iPhone.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-05T15:17:47.1930735Z"
+    "publishedAt":  "2026-12-05T15:17:47.1930735Z",
+    "platforms":  {
+                      "windows":  {
+                                      "version":  "1.0.0",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.0.0/ClipForge-Setup-1.0.0.exe",
+                                      "sha256":  "e480225e4dc0393658ccf351758f2f868f8cc1243d3bfab3b3c46e3755d6a334",
+                                      "sizeBytes":  281547519,
+                                      "notes":  "Primeira versão do ClipForge para Windows: a mesma interface do app Android, adaptada para tela grande, com menu lateral, arrastar e soltar vídeos, transcrição offline (whisper.cpp), enquadramento que segue o rosto (detector do Windows), legendas karaokê, IAs grátis opcionais, links do YouTube e Twitch e atualização automática.",
+                                      "mandatory":  false,
+                                      "minWindows":  "10",
+                                      "publishedAt":  "2026-12-05T16:32:56.8262096Z"
+                                  }
+                  }
 }
