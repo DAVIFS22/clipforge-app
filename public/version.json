@@ -1,11 +1,11 @@
 {
-    "versionCode":  7,
-    "versionName":  "2.3.0",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.3.0/ClipForge-2.3.0.apk",
-    "sha256":  "5e1aab766179491c66746a23b17bf952817b6f223dec0d7fee09d71034531192",
-    "sizeBytes":  99401117,
-    "notes":  "Avisos de nova versão chegam na hora (notificação com Atualizar e Ignorar). Botão X para fechar o aviso no app. Animações mais leves e rolagem mais fluida com muitos clipes.",
+    "versionCode":  8,
+    "versionName":  "2.4.0",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.4.0/ClipForge-2.4.0.apk",
+    "sha256":  "b5ce05679349ef090d4ba20101ee0c9a69edfe3cea907f540aa29717af45ba39",
+    "sizeBytes":  99463497,
+    "notes":  "Novidades: 12 IAs grátis (Groq, Gemini, Cerebras, Mistral e outras) que aceleram muito vídeos longos e escolhem momentos melhores; botão Baixar e Baixar todos; qualidade 720p/1080p/Máxima; interface nova com abas e player em tela cheia; atualizações mais confiáveis e tela de novidades. Corrigido: cancelar travava, crash com link inválido, botão voltar no Android 16, legenda cortada nas bordas e outros 15 problemas.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-04T23:58:55.4490003Z"
+    "publishedAt":  "2026-12-05T05:21:03.0534168Z"
 }
