@@ -1,11 +1,11 @@
 {
-    "versionCode":  9,
-    "versionName":  "2.4.1",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.4.1/ClipForge-2.4.1.apk",
-    "sha256":  "80b0bee325fd5d4119f607f2cc25fbd99be36a33e2eb68b3ac0a2554f05a9cbc",
-    "sizeBytes":  99463577,
-    "notes":  "Correções dos testes completos: compartilhar clipe que ainda não foi baixado agora funciona em todos os apps; gerar de novo do mesmo vídeo ficou muito mais rápido (a transcrição é reaproveitada, de minutos para menos de 1 s); chave de IA inválida não atrasa mais a geração; nome real do vídeo na tela; topo da tela não fica mais sobreposto ao rolar; notificação de progresso não fica presa.",
+    "versionCode":  10,
+    "versionName":  "2.5.0",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.5.0/ClipForge-2.5.0.apk",
+    "sha256":  "ee73b0a552c137a88f791dee500469a6d5c668ada3e7a381fd52a16c43509c0e",
+    "sizeBytes":  99484977,
+    "notes":  "Avisos de erro agora explicam o motivo e o que fazer, em português claro (sem mensagens técnicas), com botão Tentar de novo; mais animações e interface mais refinada: abas deslizantes, progresso animado, confete ao terminar, miniaturas carregando suavemente, avisos com ícones e janelas que fecham arrastando; mensagens das IAs grátis mais claras; site novo com downloads para Android, PC e iPhone.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-05T06:16:26.2027876Z"
+    "publishedAt":  "2026-12-05T15:17:47.1930735Z"
 }
