@@ -1,13 +1,13 @@
 {
-    "versionCode":  10,
-    "versionName":  "2.5.0",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.5.0/ClipForge-2.5.0.apk",
-    "sha256":  "ee73b0a552c137a88f791dee500469a6d5c668ada3e7a381fd52a16c43509c0e",
-    "sizeBytes":  99484977,
-    "notes":  "Avisos de erro agora explicam o motivo e o que fazer, em português claro (sem mensagens técnicas), com botão Tentar de novo; mais animações e interface mais refinada: abas deslizantes, progresso animado, confete ao terminar, miniaturas carregando suavemente, avisos com ícones e janelas que fecham arrastando; mensagens das IAs grátis mais claras; site novo com downloads para Android, PC e iPhone.",
+    "versionCode":  11,
+    "versionName":  "2.5.1",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.5.1/ClipForge-2.5.1.apk",
+    "sha256":  "8669753ff6a641381ac6e9ecdbb25e3224c7b4183bdc0c735f6e4541c530f483",
+    "sizeBytes":  99487173,
+    "notes":  "Quando nenhum clipe consegue ser gerado, o app agora explica o motivo em vez de mostrar \u0027Clipes prontos\u0027; pequenos refinamentos na interface. Novo: ClipForge para Windows, baixe no site.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-05T15:17:47.1930735Z",
+    "publishedAt":  "2026-12-05T16:35:17.6760483Z",
     "platforms":  {
                       "windows":  {
                                       "version":  "1.0.0",
