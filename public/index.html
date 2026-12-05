@@ -3,102 +3,449 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClipForge — Clipes verticais com IA no seu celular</title>
-<meta name="description" content="Transforme vídeos longos em até 100 clipes verticais com legendas e enquadramento automático. Tudo roda no seu Android, sem servidor.">
-<meta name="theme-color" content="#08080b">
+<title>ClipForge — Baixe grátis para Android, PC e iPhone</title>
+<meta name="description" content="Transforme vídeos longos em até 100 clipes verticais com legendas e enquadramento automático. Baixe o ClipForge grátis.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="ClipForge — clipes verticais com IA">
+<meta property="og:description" content="Vídeos longos viram clipes com legenda e enquadramento automático. Grátis.">
+<meta property="og:image" content="/icon.svg">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-  :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); color-scheme: dark; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: #08080b; color: #f5f5f5; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { min-height: 100vh; background: radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.08), transparent 60%), linear-gradient(180deg, #101016, #08080b) fixed; }
-  main { max-width: 760px; margin: 0 auto; padding: clamp(20px, 5vw, 48px) clamp(16px, 4vw, 28px) 56px; }
-  .brand { display: flex; align-items: center; gap: 14px; animation: rise .6s var(--ease) both; }
-  .brand h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: -.03em; } .brand h1 span { color: #fb7185; }
-  .brand p { margin: 2px 0 0; color: #a3a3a3; }
-  .card { margin-top: 20px; padding: clamp(18px, 4vw, 26px); border-radius: 24px;
-    background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 50%), rgba(18,18,24,.66);
-    border: 1px solid rgba(255,255,255,.11); box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 20px 50px -22px rgba(0,0,0,.85);
-    backdrop-filter: blur(18px); animation: rise .6s var(--ease) both; }
-  .card:nth-of-type(2) { animation-delay: .08s; } .card:nth-of-type(3) { animation-delay: .16s; }
-  h2 { margin: 0 0 8px; font-size: 1.1rem; }
-  .muted { color: #a3a3a3; line-height: 1.55; margin: 0; }
-  .dl { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 16px; border-radius: 16px;
-    color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; position: relative; overflow: hidden;
-    background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), #f43f5e; border: 1px solid rgba(255,255,255,.22);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 14px 30px -12px rgba(244,63,94,.9); transition: transform .15s var(--ease); }
-  .dl:active { transform: scale(.98); }
-  .dl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 3.2s var(--ease) infinite 1s; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .chip { padding: 4px 10px; border-radius: 999px; font-size: .78rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #d4d4d4; }
-  ul.f { margin: 8px 0 0; padding-left: 18px; color: #d4d4d4; line-height: 1.7; }
-  ol { margin: 8px 0 0; padding-left: 20px; color: #d4d4d4; line-height: 1.7; }
-  .notes { white-space: pre-line; }
-  footer { margin-top: 28px; text-align: center; color: #737373; font-size: .8rem; line-height: 1.6; }
-  footer a { color: #a3a3a3; }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0a0a0f; --surface: #14141b; --surface2: #1c1c25; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --text: #f5f5f7; --muted: #a1a1aa; --dim: #71717a; --accent: #f43f5e; --ok: #34d399;
+    --pad: clamp(16px, 4vw, 32px);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  a { color: inherit; }
+  svg.i { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left)); }
+
+  /* ambient background */
+  .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(80px); opacity: .2; }
+  .amb i:nth-child(1) { left: -20vmax; top: -40vmax; background: #f43f5e; animation: d1 24s ease-in-out infinite alternate; }
+  .amb i:nth-child(2) { right: -25vmax; top: -30vmax; background: #8b5cf6; opacity: .15; animation: d2 28s ease-in-out infinite alternate; }
+  .amb i:nth-child(3) { left: 20vmax; top: 60vh; background: #f97316; opacity: .07; animation: d1 30s ease-in-out infinite alternate-reverse; }
+  @keyframes d1 { to { transform: translate(14vmax, 8vmax) scale(1.1); } }
+  @keyframes d2 { to { transform: translate(-12vmax, 12vmax) scale(.9); } }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,15,.72); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  nav.sc { border-bottom-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; padding-top: env(safe-area-inset-top); }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  .logo span { color: #fb7185; }
+  .links { display: flex; gap: 4px; align-items: center; }
+  .links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 600; padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
+  .links a:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .links a.cta { color: #fff; background: var(--accent); }
+  .links a.cta:hover { background: #e11d48; }
+  @media (max-width: 640px) { .links a:not(.cta) { display: none; } }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 16px; text-decoration: none; font-weight: 700; font-size: 1rem;
+    border: 1px solid transparent; cursor: pointer; transition: transform .15s var(--ease), box-shadow .25s, background-color .2s; position: relative; overflow: hidden; font-family: inherit; color: #fff; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), var(--accent); border-color: rgba(255,255,255,.2);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 32px -12px rgba(244,63,94,.85); }
+  .btn.primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -12px rgba(244,63,94,1); }
+  .btn.primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 3.4s var(--ease) infinite 1.2s; }
+  .btn.ghost { background: rgba(255,255,255,.06); border-color: var(--line2); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+  .btn.off { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--muted); cursor: default; }
+  .btn small { display: block; font-size: .72rem; font-weight: 500; opacity: .8; }
+  .btn .tx { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
   @keyframes sheen { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  /* hero */
+  .hero { display: grid; gap: clamp(28px, 5vw, 56px); align-items: center; padding: clamp(28px, 6vw, 80px) 0 clamp(28px, 5vw, 56px); }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr .9fr; } }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 650; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.3); color: #6ee7b7; }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: br 1.6s ease-in-out infinite; }
+  @keyframes br { 50% { opacity: .35; } }
+  h1 { font-size: clamp(2.1rem, 6.4vw, 3.9rem); line-height: 1.03; letter-spacing: -.04em; margin: 16px 0 14px; }
+  h1 em { font-style: normal; background: linear-gradient(100deg, #fb7185, #f43f5e 40%, #f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6; color: var(--muted); margin: 0 0 24px; max-width: 560px; }
+  .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 480px) { .hero .acts .btn { width: 100%; } }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { padding: 5px 11px; border-radius: 999px; font-size: .78rem; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: #d4d4d8; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* phone mockup */
+  .phone-wrap { display: flex; justify-content: center; perspective: 1200px; }
+  .phone { position: relative; width: min(280px, 70vw); aspect-ratio: 9/19; border-radius: 42px; padding: 10px; background: linear-gradient(160deg, #2a2a35, #121218);
+    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);
+    transform: rotateY(-10deg) rotateX(4deg); animation: tilt 8s ease-in-out infinite alternate; }
+  @keyframes tilt { to { transform: rotateY(6deg) rotateX(-2deg); } }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: linear-gradient(180deg, #1d1d27, #0d0d12); }
+  .screen .clip { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 38%, rgba(244,63,94,.5), transparent 70%), radial-gradient(70% 40% at 30% 80%, rgba(139,92,246,.35), transparent 70%), #111; }
+  .screen .face { position: absolute; left: 50%; top: 30%; width: 38%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fda4af, #be123c 70%); opacity: .55; filter: blur(2px); animation: bob 4s ease-in-out infinite; }
+  .screen .frame { position: absolute; left: 50%; top: 26%; width: 50%; aspect-ratio: 1; transform: translateX(-50%); border: 2px solid rgba(255,255,255,.75); border-radius: 14px; animation: bob 4s ease-in-out infinite; }
+  .screen .frame::before, .screen .frame::after { content: ''; position: absolute; width: 14px; height: 14px; border: 3px solid #34d399; }
+  .screen .frame::before { left: -3px; top: -3px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+  .screen .frame::after { right: -3px; bottom: -3px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+  @keyframes bob { 50% { transform: translate(-46%, 6px); } }
+  .cap { position: absolute; left: 8%; right: 8%; bottom: 22%; text-align: center; font-weight: 900; font-size: clamp(1rem, 4.6vw, 1.35rem); letter-spacing: -.01em; text-transform: uppercase; line-height: 1.15; text-shadow: 0 3px 0 #000, 0 0 12px rgba(0,0,0,.8); }
+  .cap b { color: #FFE600; }
+  .cap span { display: inline-block; animation: word 3.2s steps(1) infinite; }
+  .cap span:nth-child(2) { animation-delay: .8s; } .cap span:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes word { 0% { color: #FFE600; transform: scale(1.12); } 25%, 100% { color: #fff; transform: none; } }
+  .screen .bar { position: absolute; left: 10%; right: 10%; bottom: 8%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .screen .bar i { display: block; height: 100%; background: #fff; width: 0; animation: prog 6s linear infinite; }
+  @keyframes prog { to { width: 100%; } }
+  .float { position: absolute; padding: 9px 13px; border-radius: 14px; font-size: .78rem; font-weight: 700; background: rgba(28,28,37,.92); border: 1px solid var(--line2); box-shadow: 0 16px 30px -12px rgba(0,0,0,.9); display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .float svg.i { width: 16px; height: 16px; }
+  .float.f1 { left: -14%; top: 18%; color: #6ee7b7; animation: fl 5s ease-in-out infinite; }
+  .float.f2 { right: -16%; top: 52%; color: #d8b4fe; animation: fl 6s ease-in-out infinite reverse; }
+  .float.f3 { left: -8%; bottom: 10%; color: #fda4af; animation: fl 5.5s ease-in-out infinite .5s; }
+  @keyframes fl { 50% { transform: translateY(-10px); } }
+  @media (max-width: 420px) { .float.f1 { left: -4%; } .float.f2 { right: -4%; } .float.f3 { left: 0; } }
+
+  /* sections */
+  section.sec { padding: clamp(40px, 7vw, 88px) 0; }
+  .sec-h { text-align: center; max-width: 640px; margin: 0 auto clamp(24px, 4vw, 44px); }
+  .sec-h .k { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fb7185; }
+  .sec-h h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.03em; margin: 8px 0 10px; line-height: 1.1; }
+  .sec-h p { color: var(--muted); margin: 0; line-height: 1.6; }
+  .card { position: relative; border-radius: 24px; padding: clamp(18px, 3vw, 26px);
+    background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 45%), var(--surface); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+
+  /* download platforms */
+  .plats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .plat { display: flex; flex-direction: column; gap: 14px; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+  .plat:hover { transform: translateY(-4px); border-color: var(--line2); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); }
+  .plat.me { border-color: rgba(244,63,94,.5); box-shadow: 0 0 0 1px rgba(244,63,94,.25), 0 24px 50px -28px rgba(244,63,94,.6); }
+  .plat .top { display: flex; align-items: center; gap: 14px; }
+  .plat .pi { width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+  .plat .pi svg { width: 28px; height: 28px; }
+  .plat.android .pi { background: linear-gradient(140deg, #4ade80, #16a34a); }
+  .plat.windows .pi { background: linear-gradient(140deg, #38bdf8, #2563eb); }
+  .plat.ios .pi { background: linear-gradient(140deg, #e4e4e7, #71717a); color: #111; }
+  .plat h3 { margin: 0; font-size: 1.2rem; }
+  .plat .st { font-size: .75rem; font-weight: 700; margin-top: 3px; display: inline-flex; align-items: center; gap: 6px; }
+  .plat .st.ok { color: #6ee7b7; } .plat .st.soon { color: #fbbf24; }
+  .plat .st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .plat p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; flex: 1; }
+  .plat .btn { width: 100%; }
+  .plat .req { font-size: .75rem; color: var(--dim); text-align: center; margin-top: -4px; }
+  .mine { position: absolute; top: -11px; right: 18px; padding: 4px 10px; border-radius: 999px; font-size: .7rem; font-weight: 800; background: var(--accent); color: #fff; letter-spacing: .02em; }
+  .qr { display: none; align-items: center; gap: 16px; margin-top: 18px; }
+  .qr.show { display: flex; }
+  .qr .box { width: 116px; height: 116px; padding: 8px; border-radius: 14px; background: #fff; flex-shrink: 0; }
+  .qr .box img, .qr .box canvas { width: 100% !important; height: 100% !important; display: block; }
+  .qr p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+  .qr b { color: var(--text); }
+
+  /* features */
+  .feats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .feat .fi { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(244,63,94,.12); color: #fb7185; margin-bottom: 14px; }
+  .feat h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .feat p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+  .steps3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: s; }
+  .steps3 .card { padding-top: 22px; }
+  .steps3 .n { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: linear-gradient(140deg, #fb7185, #f97316); margin-bottom: 12px; }
+
+  /* tabs (install guide) */
+  .tabs { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.3); border: 1px solid var(--line); margin: 0 auto 18px; position: relative; }
+  .tabs button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-weight: 650; font-size: .9rem; cursor: pointer; transition: color .2s, background-color .2s; }
+  .tabs button.on { background: rgba(255,255,255,.1); color: #fff; }
+  .guide { max-width: 720px; margin: 0 auto; text-align: center; }
+  .guide ol { text-align: left; margin: 0; padding-left: 22px; line-height: 1.8; color: #d4d4d8; }
+  .guide .pane { display: none; } .guide .pane.on { display: block; animation: up .4s var(--ease) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* changelog */
+  .log { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+  .rel .h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .rel h3 { margin: 0; font-size: 1.05rem; }
+  .rel .d { font-size: .78rem; color: var(--dim); }
+  .rel .tag { font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(52,211,153,.12); color: #6ee7b7; margin-left: 8px; vertical-align: 2px; }
+  .rel p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+  .rel a { color: #fda4af; font-size: .85rem; font-weight: 600; text-decoration: none; display: inline-block; margin-top: 8px; }
+
+  /* faq */
+  .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { border-radius: 18px; background: var(--surface); border: 1px solid var(--line); padding: 0 18px; transition: border-color .25s; }
+  .faq details[open] { border-color: var(--line2); }
+  .faq summary { list-style: none; cursor: pointer; min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 650; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { transition: transform .3s var(--ease); color: var(--muted); }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: .92rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--dim); font-size: .82rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: #fff; }
+
+  /* sticky mobile download bar */
+  .mbar { position: fixed; z-index: 9; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; transform: translateY(140%); transition: transform .45s var(--ease); }
+  .mbar.show { transform: none; }
+  .mbar .btn { width: 100%; }
+  @media (max-width: 760px) { .mbar { display: block; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10v6M19 10v6M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM9 18v3M15 18v3M7 9a5 5 0 0 1 10 0M8.5 4.5L10 6.5M15.5 4.5L14 6.5"/><path d="M10 7h.01M14 7h.01"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5l8-1.2v7.2H3zM13 4l8-1.2v8.7h-8zM3 13h8v7.2l-8-1.2zM13 13h8v8.2L13 20z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C7 7.2 5.5 8.1 4.7 9.6 3 12.5 4.2 16.8 5.9 19.2c.8 1.2 1.7 2.5 3 2.4 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1-2.8-3.9zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.7-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3"/><path d="M8 17c1-1.5 2.4-2 4-2s3 .5 4 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="10" rx="2"/><rect x="13.5" y="3" width="7.5" height="6" rx="2"/><rect x="13.5" y="12" width="7.5" height="9" rx="2"/><rect x="3" y="16" width="7.5" height="5" rx="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-4M4 4v4h4M4 13a8 8 0 0 0 14.8 4M20 20v-4h-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><img src="/icon.svg" width="34" height="34" alt=""><b>Clip<span>Forge</span></b></a>
+  <div class="links">
+    <a href="#recursos">Recursos</a><a href="#novidades">Novidades</a><a href="#faq">Dúvidas</a>
+    <a class="cta" href="#baixar">Baixar</a>
+  </div>
+</div></nav>
+
 <main>
-  <div class="brand">
-    <img src="/icon.svg" width="64" height="64" alt="">
-    <div><h1>Clip<span>Forge</span></h1><p>Clipes verticais com IA — direto no seu celular</p></div>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge reveal"><i></i><span id="verBadge">Grátis · versão nova disponível</span></span>
+        <h1 class="reveal">Vídeos longos viram <em>clipes virais</em> em minutos</h1>
+        <p class="lead reveal">O ClipForge encontra os melhores momentos, enquadra quem está falando e coloca legendas animadas — até 100 clipes por vídeo, prontos para Reels, Shorts e TikTok.</p>
+        <div class="acts reveal">
+          <a class="btn primary" id="heroDl" href="#baixar"><svg class="i"><use href="#i-down"/></svg><span class="tx"><span id="heroDlT">Baixar grátis</span><small id="heroDlS">Android, PC e iPhone</small></span></a>
+          <a class="btn ghost" href="#baixar">Todas as plataformas</a>
+        </div>
+        <div class="meta reveal" id="meta"></div>
+      </div>
+      <div class="phone-wrap reveal" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="clip"></div><div class="face"></div><div class="frame"></div>
+            <div class="cap"><span>ISSO</span> <span>MUDOU</span> <span>TUDO</span></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="float f1"><svg class="i"><use href="#i-face"/></svg>Rosto enquadrado</div>
+          <div class="float f2"><svg class="i"><use href="#i-spark"/></svg>Melhor momento</div>
+          <div class="float f3"><svg class="i"><use href="#i-cc"/></svg>Legenda karaokê</div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <section class="card">
-    <h2>Baixar para Android</h2>
-    <p class="muted">Transforme vídeos longos em até 100 clipes com legendas e enquadramento automático. Tudo roda no seu Android, sem servidor e sem enviar seus vídeos para ninguém.</p>
-    <a class="dl" id="dl" href="#">Carregando versão…</a>
-    <div class="meta" id="meta"></div>
+  <section class="sec" id="baixar">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="k">Downloads</span><h2>Baixe para o seu aparelho</h2><p>Escolha sua plataforma. O ClipForge é grátis e se atualiza sozinho.</p></div>
+      <div class="plats">
+        <div class="card plat android reveal" data-p="android">
+          <div class="top"><div class="pi"><svg class="i"><use href="#i-android"/></svg></div><div><h3>Android</h3><span class="st ok">Disponível</span></div></div>
+          <p>App completo: gera os clipes no próprio celular, com legendas, enquadramento automático e IAs grátis opcionais para acelerar.</p>
+          <a class="btn primary" id="dlAndroid" href="https://github.com/DAVIFS22/clipforge-app/releases/latest"><svg class="i"><use href="#i-down"/></svg><span class="tx"><span id="dlAndroidT">Baixar APK</span><small id="dlAndroidS">carregando versão…</small></span></a>
+          <div class="req">Android 10 ou mais recente</div>
+        </div>
+        <div class="card plat windows reveal" data-p="windows">
+          <div class="top"><div class="pi"><svg class="i"><use href="#i-windows"/></svg></div><div><h3>Windows (PC)</h3><span class="st soon" id="winSt">Em breve</span></div></div>
+          <p id="winP">Versão para computador com processamento mais rápido para vídeos longos. Enquanto isso, você pode baixar o APK no PC e enviar para o celular.</p>
+          <a class="btn off" id="dlWin" aria-disabled="true"><svg class="i"><use href="#i-bell"/></svg><span class="tx"><span id="dlWinT">Em breve</span><small id="dlWinS">avisaremos aqui quando sair</small></span></a>
+          <div class="req" id="winReq">Windows 10 ou 11 · 64 bits</div>
+        </div>
+        <div class="card plat ios reveal" data-p="ios">
+          <div class="top"><div class="pi"><svg class="i"><use href="#i-apple"/></svg></div><div><h3>iPhone e iPad</h3><span class="st soon" id="iosSt">Em breve</span></div></div>
+          <p id="iosP">A versão para iPhone está em preparação. Ela vai chegar pela App Store, que é o único jeito de instalar apps no iPhone.</p>
+          <a class="btn off" id="dlIos" aria-disabled="true"><svg class="i"><use href="#i-bell"/></svg><span class="tx"><span id="dlIosT">Em breve</span><small id="dlIosS">na App Store</small></span></a>
+          <div class="req">iOS 16 ou mais recente</div>
+        </div>
+      </div>
+      <div class="card qr reveal" id="qr">
+        <div class="box" id="qrBox"></div>
+        <p><b>Está no computador?</b><br>Aponte a câmera do celular Android para o código e baixe direto no telefone.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Novidades desta versão</h2>
-    <p class="muted notes" id="notes">—</p>
+  <section class="sec" id="recursos">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="k">Recursos</span><h2>Tudo o que um bom corte precisa</h2><p>Sem editor, sem timeline. Você escolhe o vídeo e quantos clipes quer.</p></div>
+      <div class="feats">
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-spark"/></svg></div><h3>Escolhe os melhores momentos</h3><p>Analisa a fala, os ganchos e a energia do áudio para achar os trechos com mais chance de prender a atenção.</p></div>
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-cc"/></svg></div><h3>Legendas animadas</h3><p>Transcrição automática em português com legendas palavra por palavra no estilo karaokê, caixa ou limpa.</p></div>
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-face"/></svg></div><h3>Enquadramento automático</h3><p>Segue o rosto de quem está falando e corta para 9:16, 4:5, 1:1 ou 16:9 sem perder ninguém.</p></div>
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-link"/></svg></div><h3>Links do YouTube e Twitch</h3><p>Cole o link de um vídeo, VOD ou clipe e o app baixa e corta. Também aceita vídeos da galeria.</p></div>
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-grid"/></svg></div><h3>Até 100 clipes por vídeo</h3><p>De 3 a 100 clipes, sem repetir trechos, em 720p, 1080p ou na qualidade máxima do original.</p></div>
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-lock"/></svg></div><h3>Privado por padrão</h3><p>Tudo roda no seu aparelho. IAs grátis são opcionais — só são usadas se você colocar a sua chave.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Como instalar</h2>
-    <ol>
-      <li>Toque em <b>Baixar</b> e abra o arquivo baixado.</li>
-      <li>Se o Android pedir, permita <b>“Instalar apps desconhecidos”</b> para o navegador.</li>
-      <li>Toque em <b>Instalar</b>. Requer Android 10 ou mais recente.</li>
-    </ol>
-    <p class="muted" style="margin-top:10px">Depois de instalado, o próprio app avisa quando sair uma versão nova — é só tocar em <b>Atualizar agora</b>.</p>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="k">Como funciona</span><h2>Três passos, zero edição</h2></div>
+      <div class="steps3">
+        <div class="card reveal"><div class="n">1</div><h3 style="margin:0 0 6px">Escolha o vídeo</h3><p class="muted" style="margin:0;color:var(--muted);line-height:1.55">Da galeria ou colando um link do YouTube ou da Twitch.</p></div>
+        <div class="card reveal"><div class="n">2</div><h3 style="margin:0 0 6px">Ajuste do seu jeito</h3><p style="margin:0;color:var(--muted);line-height:1.55">Quantidade, duração, formato, qualidade e estilo da legenda.</p></div>
+        <div class="card reveal"><div class="n">3</div><h3 style="margin:0 0 6px">Poste</h3><p style="margin:0;color:var(--muted);line-height:1.55">Assista, baixe para a galeria ou compartilhe direto nas redes.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>O que ele faz</h2>
-    <ul class="f">
-      <li>Envie um vídeo da galeria ou cole um link do <b>YouTube</b> ou da <b>Twitch</b></li>
-      <li>Transcrição da fala offline e escolha dos melhores momentos (fala, ganchos e energia do áudio)</li>
-      <li>De 3 até <b>100 clipes</b> por vídeo, nos formatos 9:16, 4:5, 1:1 e 16:9</li>
-      <li>Enquadramento automático que acompanha o rosto e legendas estilo karaokê</li>
-      <li>Salva na galeria e compartilha em um toque</li>
-    </ul>
+  <section class="sec" id="instalar">
+    <div class="wrap guide">
+      <div class="sec-h reveal"><span class="k">Instalação</span><h2>Como instalar</h2></div>
+      <div class="tabs reveal" role="tablist">
+        <button class="on" data-t="android" role="tab">Android</button><button data-t="windows" role="tab">Windows</button><button data-t="ios" role="tab">iPhone</button>
+      </div>
+      <div class="card reveal">
+        <div class="pane on" data-t="android"><ol>
+          <li>Toque em <b>Baixar APK</b> e abra o arquivo quando terminar.</li>
+          <li>Se o Android pedir, permita <b>“Instalar apps desconhecidos”</b> para o navegador.</li>
+          <li>Toque em <b>Instalar</b> e abra o ClipForge.</li>
+          <li>Pronto: o próprio app avisa quando sair uma versão nova — é só tocar em <b>Atualizar agora</b>.</li>
+        </ol></div>
+        <div class="pane" data-t="windows"><ol id="winSteps">
+          <li>A versão para Windows ainda não foi lançada.</li>
+          <li>Quando sair, o botão <b>Baixar para Windows</b> aparece aqui nesta página.</li>
+          <li>Enquanto isso, use o QR code acima para instalar no seu celular Android.</li>
+        </ol></div>
+        <div class="pane" data-t="ios"><ol>
+          <li>A versão para iPhone e iPad ainda não foi lançada.</li>
+          <li>Ela será distribuída pela <b>App Store</b> — evite sites que oferecem “ClipForge para iPhone” fora daqui.</li>
+          <li>Quando estiver disponível, o botão aparece nesta página.</li>
+        </ol></div>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    Use apenas vídeos que você tem direito de editar e publicar.<br>
-    <a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a>
-  </footer>
+  <section class="sec" id="novidades">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="k">Novidades</span><h2>O que mudou</h2><p>Cada versão chega para todos pelo próprio app.</p></div>
+      <div class="log" id="log"><div class="card rel"><p>Carregando novidades…</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="k">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>O ClipForge é grátis?<svg class="i"><use href="#i-plus"/></svg></summary><p>Sim. O app é grátis e gera os clipes no seu aparelho. As IAs extras também são de planos grátis e opcionais.</p></details>
+        <details class="reveal"><summary>É seguro instalar o APK?<svg class="i"><use href="#i-plus"/></svg></summary><p>Sim, desde que você baixe por esta página. Todas as versões são assinadas com a mesma chave; o Android recusa atualizações que não sejam nossas.</p></details>
+        <details class="reveal"><summary>Por que não está na Play Store?<svg class="i"><use href="#i-plus"/></svg></summary><p>Por enquanto a distribuição é direta por aqui, o que permite atualizações mais rápidas. O app avisa sozinho quando há versão nova.</p></details>
+        <details class="reveal"><summary>Meus vídeos são enviados para algum servidor?<svg class="i"><use href="#i-plus"/></svg></summary><p>Não. O processamento é no seu aparelho. Só se você ativar uma IA grátis com sua própria chave é que o áudio ou o texto do vídeo vai para o provedor escolhido.</p></details>
+        <details class="reveal"><summary>Quanto tempo demora?<svg class="i"><use href="#i-plus"/></svg></summary><p>Depende do celular e do tamanho do vídeo. Com uma IA grátis conectada, a transcrição de vídeos longos fica bem mais rápida. Gerar de novo do mesmo vídeo reaproveita a transcrição.</p></details>
+        <details class="reveal"><summary>Funciona no meu celular?<svg class="i"><use href="#i-plus"/></svg></summary><p>Funciona no Android 10 ou mais recente. Em aparelhos mais simples, prefira a qualidade 720p.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer><div class="wrap">
+  <span>© ClipForge · Use apenas vídeos que você tem direito de editar e publicar.</span>
+  <span><a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a></span>
+</div></footer>
+
+<div class="mbar" id="mbar"><a class="btn primary" id="mbarBtn" href="#baixar"><svg class="i"><use href="#i-down"/></svg><span id="mbarT">Baixar grátis</span></a></div>
+
 <script>
-  fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
-    .then((r) => r.json())
-    .then((v) => {
-      const dl = document.getElementById('dl');
-      dl.href = v.apkUrl;
-      dl.textContent = `Baixar ClipForge ${v.versionName}`;
-      const mb = v.sizeBytes ? Math.round(v.sizeBytes / 1048576) + ' MB' : '';
-      const date = v.publishedAt ? new Date(v.publishedAt).toLocaleDateString('pt-BR') : '';
-      document.getElementById('meta').innerHTML = [`Versão ${v.versionName}`, mb, date, 'Android 10+'].filter(Boolean).map((t) => `<span class="chip">${t}</span>`).join('');
-      document.getElementById('notes').textContent = v.notes || 'Melhorias e correções.';
-    })
-    .catch(() => { document.getElementById('dl').textContent = 'Nenhuma versão publicada ainda'; });
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const isWin = /Windows/i.test(ua);
+  const mine = isAndroid ? 'android' : isIOS ? 'ios' : isWin ? 'windows' : null;
+
+  // highlight the visitor's platform
+  if (mine) { const c = document.querySelector(`.plat[data-p="${mine}"]`); if (c) { c.classList.add('me'); c.insertAdjacentHTML('afterbegin', '<span class="mine">SEU APARELHO</span>'); } }
+  if (!isAndroid && !isIOS) $('qr').classList.add('show');
+
+  // reveal on scroll
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.closest('.hero') ? i * 70 : (i % 3) * 70) + 'ms'; if (io) io.observe(el); else el.classList.add('in'); });
+
+  // nav border + mobile bar
+  const onScroll = () => { $('nav').classList.toggle('sc', scrollY > 8); const b = $('baixar').getBoundingClientRect(); $('mbar').classList.toggle('show', scrollY > 500 && (b.top > innerHeight || b.bottom < 0)); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // install tabs
+  function guide(t) {
+    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+    document.querySelectorAll('.guide .pane').forEach((p) => p.classList.toggle('on', p.dataset.t === t));
+  }
+  document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) guide(b.dataset.t); });
+  if (mine) guide(mine);
+
+  // QR code (loaded only on desktop)
+  function qr(url) {
+    if (!$('qr').classList.contains('show')) return;
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    s.onload = () => { $('qrBox').innerHTML = ''; new QRCode($('qrBox'), { text: url, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M }); };
+    document.head.appendChild(s);
+  }
+
+  // latest version + other platforms (filled from version.json; missing fields keep "Em breve")
+  const fmtDate = (d) => d ? new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+  function setPlat(p, info) {
+    const cap = p === 'windows' ? 'Win' : 'Ios';
+    if (!info || !info.url) return;
+    const a = $('dl' + cap); a.className = 'btn primary'; a.href = info.url; a.removeAttribute('aria-disabled');
+    a.querySelector('use').setAttribute('href', '#i-down');
+    $('dl' + cap + 'T').textContent = p === 'windows' ? 'Baixar para Windows' : 'Abrir na App Store';
+    $('dl' + cap + 'S').textContent = [info.version && 'versão ' + info.version, info.sizeBytes && Math.round(info.sizeBytes / 1048576) + ' MB'].filter(Boolean).join(' · ') || 'grátis';
+    const st = $(p === 'windows' ? 'winSt' : 'iosSt'); st.className = 'st ok'; st.textContent = 'Disponível';
+    if (p === 'windows') {
+      $('winP').textContent = 'Versão para computador: processa vídeos longos mais rápido usando a potência do PC.';
+      $('winSteps').innerHTML = '<li>Clique em <b>Baixar para Windows</b>.</li><li>Abra o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações → Executar assim mesmo</b>.</li><li>Siga a instalação e abra o ClipForge pelo atalho na área de trabalho.</li>';
+    }
+  }
+  fetch('/version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((v) => {
+    const mb = v.sizeBytes ? Math.round(v.sizeBytes / 1048576) + ' MB' : '';
+    $('dlAndroid').href = v.apkUrl;
+    $('dlAndroidT').textContent = 'Baixar APK';
+    $('dlAndroidS').textContent = [`versão ${v.versionName}`, mb].filter(Boolean).join(' · ');
+    $('verBadge').textContent = `Grátis · versão ${v.versionName} disponível`;
+    $('meta').innerHTML = [`Versão ${v.versionName}`, fmtDate(v.publishedAt), 'Sem anúncios', 'Em português'].filter(Boolean).map((t) => `<span class="chip">${esc(t)}</span>`).join('');
+    const pl = v.platforms || {};
+    setPlat('windows', pl.windows); setPlat('ios', pl.ios);
+    // hero + mobile bar point straight at the visitor's download
+    const direct = mine === 'android' ? v.apkUrl : (mine && pl[mine] && pl[mine].url) || null;
+    if (direct) {
+      $('heroDl').href = direct; $('mbarBtn').href = direct;
+      $('heroDlT').textContent = mine === 'android' ? 'Baixar para Android' : mine === 'windows' ? 'Baixar para Windows' : 'Baixar para iPhone';
+      $('heroDlS').textContent = mine === 'android' ? `versão ${v.versionName} · ${mb}` : 'grátis';
+      $('mbarT').textContent = $('heroDlT').textContent;
+    }
+    qr(v.apkUrl);
+    $('log').innerHTML = `<div class="card rel reveal in"><div class="h"><h3>Versão ${esc(v.versionName)}<span class="tag">ATUAL</span></h3><span class="d">${esc(fmtDate(v.publishedAt))}</span></div><p>${esc(v.notes || 'Melhorias e correções.')}</p></div>`;
+    loadHistory(v.versionName);
+  }).catch(() => { $('dlAndroidS').textContent = 'ver versões no GitHub'; qr('https://github.com/DAVIFS22/clipforge-app/releases/latest'); });
+
+  // older releases from GitHub (best effort; the page works without it)
+  function loadHistory(current) {
+    fetch('https://api.github.com/repos/DAVIFS22/clipforge-app/releases?per_page=6').then((r) => r.ok ? r.json() : []).then((rels) => {
+      const old = (rels || []).filter((r) => !r.draft && r.tag_name !== 'v' + current).slice(0, 4);
+      if (!old.length) return;
+      $('log').insertAdjacentHTML('beforeend', old.map((r) => {
+        const body = String(r.body || '').replace(/[#*_`>]/g, '').trim().split('\n').filter(Boolean).slice(0, 4).join(' ');
+        return `<div class="card rel reveal in"><div class="h"><h3>${esc(r.name || r.tag_name)}</h3><span class="d">${esc(fmtDate(r.published_at))}</span></div>${body ? `<p>${esc(body.length > 420 ? body.slice(0, 420) + '…' : body)}</p>` : ''}</div>`;
+      }).join('') + `<a class="btn ghost" style="justify-self:center;margin-top:6px" href="https://github.com/DAVIFS22/clipforge-app/releases">Ver todas as versões</a>`);
+    }).catch(() => {});
+  }
 </script>
 </body>
 </html>
