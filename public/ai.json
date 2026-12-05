@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-04",
+  "providers": {
+    "groq":        { "chat": ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"], "stt": ["whisper-large-v3-turbo", "whisper-large-v3"] },
+    "cerebras":    { "chat": ["gpt-oss-120b", "llama-3.3-70b", "qwen-3-32b", "llama3.1-8b"] },
+    "gemini":      { "chat": ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"] },
+    "sambanova":   { "chat": ["Meta-Llama-3.3-70B-Instruct", "DeepSeek-V3-0324", "Meta-Llama-3.1-8B-Instruct"] },
+    "mistral":     { "chat": ["mistral-small-latest", "open-mistral-nemo"], "stt": ["voxtral-mini-latest"] },
+    "github":      { "chat": ["openai/gpt-4.1-mini", "meta/Llama-3.3-70B-Instruct", "openai/gpt-4o-mini"] },
+    "nvidia":      { "chat": ["meta/llama-3.3-70b-instruct", "deepseek-ai/deepseek-v3.1", "qwen/qwen2.5-7b-instruct"] },
+    "openrouter":  { "chat": ["meta-llama/llama-3.3-70b-instruct:free", "deepseek/deepseek-chat-v3-0324:free", "google/gemma-3-27b-it:free"] },
+    "huggingface": { "chat": ["meta-llama/Llama-3.3-70B-Instruct", "Qwen/Qwen2.5-72B-Instruct", "meta-llama/Llama-3.1-8B-Instruct"] },
+    "cohere":      { "chat": ["command-a-03-2025", "command-r-plus-08-2024", "command-r7b-12-2024"] },
+    "zai":         { "chat": ["glm-4.5-flash", "glm-4-flash"] },
+    "cloudflare":  { "chat": ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"] }
+  }
+}
