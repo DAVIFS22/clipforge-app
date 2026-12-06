@@ -10,14 +10,14 @@
     "publishedAt":  "2026-12-06T00:56:21.2869848Z",
     "platforms":  {
                       "windows":  {
-                                      "version":  "1.0.0",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.0.0/ClipForge-Setup-1.0.0.exe",
-                                      "sha256":  "e480225e4dc0393658ccf351758f2f868f8cc1243d3bfab3b3c46e3755d6a334",
-                                      "sizeBytes":  281547519,
-                                      "notes":  "Primeira versão do ClipForge para Windows: a mesma interface do app Android, adaptada para tela grande, com menu lateral, arrastar e soltar vídeos, transcrição offline (whisper.cpp), enquadramento que segue o rosto (detector do Windows), legendas karaokê, IAs grátis opcionais, links do YouTube e Twitch e atualização automática.",
+                                      "version":  "1.1.0",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.0/ClipForge-Setup-1.1.0.exe",
+                                      "sha256":  "04d8a9e709b258d2a4cf3cc3003e924da2290d96ff7f83888e9a589ce717bef3",
+                                      "sizeBytes":  281914708,
+                                      "notes":  "Nova opção \u0027Cortar silêncios\u0027 (opcional); idioma da fala escolhido por você (padrão português, sem tradução automática); vídeos do YouTube sempre com o áudio original (nunca dublagem automática); sino de avisos; fonte nova; correções.",
                                       "mandatory":  false,
                                       "minWindows":  "10",
-                                      "publishedAt":  "2026-12-05T16:32:56.8262096Z"
+                                      "publishedAt":  "2026-12-06T01:02:33.8455797Z"
                                   }
                   }
 }
