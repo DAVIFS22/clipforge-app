@@ -50,5 +50,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/comunidade",
+      "destination": "https://clipforge-comunidade.vercel.app/",
+      "permanent": false
+    }
   ]
 }

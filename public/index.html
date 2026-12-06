@@ -585,7 +585,7 @@
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><img src="/icon.svg" width="34" height="34" alt=""><b>Clip<span>Forge</span></b></a>
   <div class="links">
-    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="/comunidade" class="comm-link"><span class="cdot"></span>Comunidade</a><a href="#faq">Dúvidas</a>
+    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="https://clipforge-comunidade.vercel.app/" class="comm-link"><span class="cdot"></span>Comunidade</a><a href="#faq">Dúvidas</a>
     <a class="cta" href="#baixar">Baixar</a>
   </div>
 </div></nav>
@@ -792,7 +792,7 @@
     <div class="wrap">
       <div class="sec-h reveal"><span class="k" style="color:#fbbf24">Comunidade</span><h2>Novidades direto do time</h2><p>Avisos oficiais, dicas e lançamentos. Curta e comente com a comunidade.</p></div>
       <div class="comm" id="commList"><div class="card cpost reveal"><p class="muted">Carregando publicações…</p></div></div>
-      <div class="comm-cta reveal"><a class="btn primary" href="/comunidade" style="background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),#f59e0b;box-shadow:0 14px 32px -12px rgba(245,158,11,.85);color:#1a1205"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
+      <div class="comm-cta reveal"><a class="btn primary" href="https://clipforge-comunidade.vercel.app/" style="background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),#f59e0b;box-shadow:0 14px 32px -12px rgba(245,158,11,.85);color:#1a1205"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
     </div>
   </section>
 
@@ -888,7 +888,7 @@
   <div class="cols">
     <div><a class="logo" href="#" style="margin-bottom:8px"><img src="/icon.svg" width="28" height="28" alt=""><b>Clip<span>Forge</span></b></a><p style="margin:0;line-height:1.6">Clipes verticais com legenda e enquadramento automático. Grátis.</p></div>
     <div><h4>Baixar</h4><a href="#baixar">Android</a><a href="#baixar">Windows</a><a href="#baixar">Linux</a><a href="/app/">iPhone e iPad</a></div>
-    <div><h4>ClipForge</h4><a href="/comunidade">Comunidade</a><a href="#novidades">Novidades</a><a href="#faq">Dúvidas</a><a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a></div>
+    <div><h4>ClipForge</h4><a href="https://clipforge-comunidade.vercel.app/">Comunidade</a><a href="#novidades">Novidades</a><a href="#faq">Dúvidas</a><a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a></div>
   </div>
   <div class="base"><span>© ClipForge · Este é o <b style="color:#d4d4d8">site oficial</b>: baixe e atualize só por aqui.</span><span>Use apenas vídeos que você tem direito de editar e publicar.</span></div>
 </div></footer>
@@ -1204,8 +1204,8 @@
         return { id: d.id, ...d.data(), likes: l?.data().count || 0, cmts: c?.data().count || 0 };
       }));
       const ago = (d) => { if (!d) return ''; const m = Math.round((Date.now() - d.getTime()) / 60000); return m < 60 ? `${Math.max(1, m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`; };
-      box.innerHTML = items.slice(0, 2).map((p) => `<a class="card cpost" href="/comunidade#post-${p.id}"><div class="who"><img src="/icon.svg" alt="">ClipForge <svg class="i vf"><use href="#i-check"/></svg><small>· ${ago(p.createdAt?.toDate?.())}</small></div><p>${esc(p.text)}</p><div class="st"><span>♥ ${p.likes}</span><span>💬 ${p.cmts}</span></div></a>`).join('');
-    } catch { box.innerHTML = '<a class="card cpost" href="/comunidade"><p>Veja os avisos e novidades na comunidade.</p></a>'; }
+      box.innerHTML = items.slice(0, 2).map((p) => `<a class="card cpost" href="https://clipforge-comunidade.vercel.app/#post-${p.id}"><div class="who"><img src="/icon.svg" alt="">ClipForge <svg class="i vf"><use href="#i-check"/></svg><small>· ${ago(p.createdAt?.toDate?.())}</small></div><p>${esc(p.text)}</p><div class="st"><span>♥ ${p.likes}</span><span>💬 ${p.cmts}</span></div></a>`).join('');
+    } catch { box.innerHTML = '<a class="card cpost" href="https://clipforge-comunidade.vercel.app/"><p>Veja os avisos e novidades na comunidade.</p></a>'; }
   });
 
   // QR code (loaded only on desktop)
