@@ -35,7 +35,9 @@ service cloud.firestore {
 
       match /comments/{commentId} {
         allow read: if true;
+        // comentários: o administrador sempre; os outros só quando config/settings.comments == true
         allow create: if signedIn() && !banned()
+          && (isAdmin() || get(/databases/$(database)/documents/config/settings).data.comments == true)
           && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt'])
           && request.resource.data.uid == request.auth.uid
           && cleanText(request.resource.data.text, 500)

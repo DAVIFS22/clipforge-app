@@ -36,7 +36,7 @@
   .tabs { display: flex; gap: 2px; margin-left: 8px; }
   .tabs a { text-decoration: none; color: var(--muted); font-weight: 650; font-size: .9rem; padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
   .tabs a:hover { color: #fff; background: rgba(255,255,255,.06); }
-  .tabs a.on { color: #fff; background: rgba(244,63,94,.14); }
+  .tabs a.on { color: #fbbf24; background: rgba(251,191,36,.12); }
   .grow { flex: 1; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 12px; font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; border: 1px solid transparent; color: #fff; text-decoration: none; transition: transform .15s var(--ease), background-color .2s, opacity .2s; }
   .btn:active { transform: scale(.96); } .btn:disabled { opacity: .5; cursor: default; }
@@ -211,7 +211,8 @@
     return 'Não deu certo agora. Tente de novo em instantes.';
   };
 
-  let user = null, isAdmin = false, admins = [], bannedMe = false;
+  let user = null, isAdmin = false, admins = [], bannedMe = false, commentsOpen = false;
+  onSnapshot(doc(db, 'config', 'settings'), (s) => { commentsOpen = !!(s.exists() && s.data().comments); render(); }, () => {});
   const open = new Set(), unsubC = new Map();
 
   // ------------------------------------------------ login
@@ -342,7 +343,8 @@
     open.add(id);
     const slot = el.querySelector('.cmts-slot');
     slot.innerHTML = `<div class="cmts"><div class="list"><div class="muted">Carregando comentários…</div></div>${
-      !user ? '<div class="login-hint"><button data-a="login">Entre com Google</button> para comentar.</div>'
+      !isAdmin && !commentsOpen ? '<div class="login-hint">Por enquanto só a equipe do ClipForge comenta por aqui. Curta para mostrar que gostou!</div>'
+      : !user ? '<div class="login-hint"><button data-a="login">Entre com Google</button> para comentar.</div>'
       : bannedMe ? '<div class="login-hint">Sua conta não pode comentar.</div>'
       : `<div class="reply"><img class="avatar" src="${esc(user.photoURL || '/icon.svg')}" alt="" referrerpolicy="no-referrer"><textarea maxlength="500" placeholder="Escreva um comentário…"></textarea><button class="btn primary" data-a="send">Enviar</button></div>`}</div>`;
     const ta = slot.querySelector('textarea');

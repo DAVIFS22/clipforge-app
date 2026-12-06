@@ -100,6 +100,11 @@
   .screen { position: relative; width: 100%; height: 100%; border-radius: 39px; overflow: hidden; background: #0a0a0f; container-type: size; font-size: 4cqw; line-height: 1.3; isolation: isolate; -webkit-user-select: none; user-select: none; }
   .screen::after { content: ''; position: absolute; z-index: 60; left: 50%; bottom: 1.6cqw; width: 34cqw; height: 1.2cqw; border-radius: 1cqw; background: rgba(255,255,255,.55); transform: translateX(-50%); }
   .screen svg.i { width: 4.6cqw; height: 4.6cqw; stroke-width: 2.2; }
+  .links a.comm-link { color: #fbbf24; display: inline-flex; align-items: center; gap: 6px; }
+  .links a.comm-link:hover { color: #fde68a; background: rgba(251,191,36,.1); }
+  .cdot { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 0 rgba(251,191,36,.6); animation: cdot 2s ease-out infinite; }
+  @keyframes cdot { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(251,191,36,0); } }
+  @media (max-width: 640px) { .links a.comm-link { display: inline-flex !important; padding: 8px 8px; } }
   .paused, .paused *, .sc:not(.on) * { animation-play-state: paused !important; }
   .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
@@ -560,6 +565,7 @@
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="10" rx="2"/><rect x="13.5" y="3" width="7.5" height="6" rx="2"/><rect x="13.5" y="12" width="7.5" height="9" rx="2"/><rect x="3" y="16" width="7.5" height="5" rx="2"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-4M4 4v4h4M4 13a8 8 0 0 0 14.8 4M20 20v-4h-4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></symbol>
@@ -579,7 +585,7 @@
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><img src="/icon.svg" width="34" height="34" alt=""><b>Clip<span>Forge</span></b></a>
   <div class="links">
-    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="/comunidade">Comunidade</a><a href="#faq">Dúvidas</a>
+    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="/comunidade" class="comm-link"><span class="cdot"></span>Comunidade</a><a href="#faq">Dúvidas</a>
     <a class="cta" href="#baixar">Baixar</a>
   </div>
 </div></nav>
@@ -784,9 +790,9 @@
 
   <section class="sec" id="comunidade">
     <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Comunidade</span><h2>Novidades direto do time</h2><p>Avisos oficiais, dicas e lançamentos. Curta e comente com a comunidade.</p></div>
+      <div class="sec-h reveal"><span class="k" style="color:#fbbf24">Comunidade</span><h2>Novidades direto do time</h2><p>Avisos oficiais, dicas e lançamentos. Curta e comente com a comunidade.</p></div>
       <div class="comm" id="commList"><div class="card cpost reveal"><p class="muted">Carregando publicações…</p></div></div>
-      <div class="comm-cta reveal"><a class="btn primary" href="/comunidade"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
+      <div class="comm-cta reveal"><a class="btn primary" href="/comunidade" style="background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),#f59e0b;box-shadow:0 14px 32px -12px rgba(245,158,11,.85);color:#1a1205"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
     </div>
   </section>
 
