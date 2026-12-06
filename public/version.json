@@ -10,14 +10,14 @@
     "publishedAt":  "2026-12-06T01:21:13.6123957Z",
     "platforms":  {
                       "windows":  {
-                                      "version":  "1.1.0",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.0/ClipForge-Setup-1.1.0.exe",
-                                      "sha256":  "04d8a9e709b258d2a4cf3cc3003e924da2290d96ff7f83888e9a589ce717bef3",
-                                      "sizeBytes":  281914708,
-                                      "notes":  "Nova opção \u0027Cortar silêncios\u0027 (opcional); idioma da fala escolhido por você (padrão português, sem tradução automática); vídeos do YouTube sempre com o áudio original (nunca dublagem automática); sino de avisos; fonte nova; correções.",
+                                      "version":  "1.1.1",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.1/ClipForge-Setup-1.1.1.exe",
+                                      "sha256":  "eee51ccd2d8df819de805161c4372cecde371e2f20175fbeaed30770d7f84945",
+                                      "sizeBytes":  281914923,
+                                      "notes":  "Atualizações agora aparecem também no sino, com animação e botão \u0027Atualizar agora\u0027; sino renovado com X para apagar avisos; correções.",
                                       "mandatory":  false,
                                       "minWindows":  "10",
-                                      "publishedAt":  "2026-12-06T01:02:33.8455797Z"
+                                      "publishedAt":  "2026-12-06T01:24:13.4326408Z"
                                   }
                   }
 }
