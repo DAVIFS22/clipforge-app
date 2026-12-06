@@ -1,13 +1,13 @@
 {
-    "versionCode":  14,
-    "versionName":  "2.6.2",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.2/ClipForge-2.6.2.apk",
-    "sha256":  "4c444dc4308e5da975106021bc53bdfd102688181f923c5d03746439901bfb03",
-    "sizeBytes":  99842267,
-    "notes":  "Sino de avisos renovado: animação mais bonita, contador de novos e um X para apagar cada aviso (ou \u0027Apagar todos\u0027).",
+    "versionCode":  15,
+    "versionName":  "2.6.3",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.3/ClipForge-2.6.3.apk",
+    "sha256":  "107d14758906be2fcf5aa0b72a0222d7afffa829385d0c88cd422f2fb1452dda",
+    "sizeBytes":  99843299,
+    "notes":  "Atualizações agora aparecem também no sino, com animação e botão \u0027Atualizar agora\u0027; sino renovado com X para apagar avisos; correções.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-06T01:10:35.4264206Z",
+    "publishedAt":  "2026-12-06T01:21:13.6123957Z",
     "platforms":  {
                       "windows":  {
                                       "version":  "1.1.0",
