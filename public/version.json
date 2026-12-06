@@ -1,13 +1,13 @@
 {
-    "versionCode":  15,
-    "versionName":  "2.6.3",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.3/ClipForge-2.6.3.apk",
-    "sha256":  "107d14758906be2fcf5aa0b72a0222d7afffa829385d0c88cd422f2fb1452dda",
-    "sizeBytes":  99843299,
-    "notes":  "Atualizações agora aparecem também no sino, com animação e botão \u0027Atualizar agora\u0027; sino renovado com X para apagar avisos; correções.",
+    "versionCode":  16,
+    "versionName":  "2.6.4",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.4/ClipForge-2.6.4.apk",
+    "sha256":  "c24df3f9b20e594b5e301828c96ded0623fa94cb9e825dab3bf77723d7016a32",
+    "sizeBytes":  99843791,
+    "notes":  "Novo botão amarelo \u0027Comunidade\u0027 nos Ajustes: avisos oficiais, novidades e dicas do ClipForge.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-06T01:21:13.6123957Z",
+    "publishedAt":  "2026-12-06T16:18:17.1895686Z",
     "platforms":  {
                       "windows":  {
                                       "version":  "1.1.1",
