@@ -1,7 +1,7 @@
 // ClipForge Web — service worker: the interface works offline; each build has its own cache (version below).
-const VERSION = '2026.12.5-b3cbee';
+const VERSION = '2026.12.5-ff6cc6';
 const CACHE = 'clipforge-web-' + VERSION;
-const SHELL = ["./","engine.js?v=2026.12.5-b3cbee","whisper-worker.js","manifest.webmanifest","fonts/InterVariable.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png"];
+const SHELL = ["./","engine.js?v=2026.12.5-ff6cc6","whisper-worker.js","manifest.webmanifest","fonts/InterVariable.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))));

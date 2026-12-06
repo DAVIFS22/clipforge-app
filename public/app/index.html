@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="engine.js?v=2026.12.5-b3cbee"></script>
+<script type="module" src="engine.js?v=2026.12.5-ff6cc6"></script>
 
 <style>
   :root {
@@ -460,17 +460,42 @@
 
 
   /* ---------- avisos (bell) */
-  .bell { position: relative; width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid var(--line2); color: #d4d4d8; order: 9; overflow: visible; }
-  .bell svg.i { width: 19px; height: 19px; }
-  .bell b { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .62rem; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--bg); }
-  .bell.ring svg.i { animation: bell-ring 1s var(--ease) 2; transform-origin: 50% 10%; }
-  @keyframes bell-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+  .bell { position: relative; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid var(--line2); color: #d4d4d8; order: 9; overflow: visible;
+    transition: background-color .25s, border-color .25s, color .25s, transform .15s var(--ease); }
+  .bell:not(:disabled):active { transform: scale(.88); }
+  .bell svg.i { width: 18px; height: 18px; transform-origin: 50% 8%; }
+  .bell b { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--bg); }
+  .bell b.pop { animation: badge-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .bell b.out { animation: badge-out .25s var(--ease) forwards; }
+  /* unread: soft glow ring + a small nudge every few seconds (transform/opacity only: cheap) */
+  .bell.has { color: #fff; background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.45); }
+  .bell.has::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid rgba(244,63,94,.6); pointer-events: none; animation: bell-pulse 2.6s ease-out infinite; }
+  .bell.has svg.i { animation: bell-nudge 7s ease-in-out infinite; }
+  .bell.ring svg.i { animation: bell-ring 1.1s cubic-bezier(.36, .07, .19, .97) 2; }
+  body.idle .bell::after, body.idle .bell svg.i { animation-play-state: paused; }
+  @keyframes bell-ring { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(18deg); } 22% { transform: rotate(-16deg); } 34% { transform: rotate(12deg); } 46% { transform: rotate(-8deg); } 58% { transform: rotate(5deg); } 70% { transform: rotate(-2deg); } }
+  @keyframes bell-nudge { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(14deg); } 92% { transform: rotate(-11deg); } 95% { transform: rotate(6deg); } 97.5% { transform: rotate(-3deg); } }
+  @keyframes bell-pulse { 0% { transform: scale(1); opacity: .85; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+  @keyframes badge-pop { 0% { transform: scale(0); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  @keyframes badge-out { to { transform: scale(0); opacity: 0; } }
   .avisos { display: grid; gap: 10px; margin-top: 6px; }
-  .aviso { display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface2); border: 1px solid var(--line); animation: rise .35s var(--ease) both; }
+  .aviso { position: relative; overflow: hidden; display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface2); border: 1px solid var(--line); animation: rise .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
   .aviso .lv { width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.07); color: #d4d4d8; }
   .aviso .lv svg.i { width: 18px; height: 18px; }
   .aviso.warn .lv { background: rgba(251,191,36,.15); color: #fde68a; } .aviso.ok .lv { background: var(--ok-soft); color: #6ee7b7; } .aviso.alert .lv { background: rgba(244,63,94,.15); color: #fda4af; }
   .aviso.new { border-color: rgba(244,63,94,.4); }
+  .aviso.new::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #fb7185, #f97316); }
+  .aviso .nv { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: .62rem; font-weight: 800; vertical-align: 2px; background: var(--accent); color: #fff; }
+  .aviso > div { flex: 1; min-width: 0; padding-right: 30px; }
+  .aviso .del { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; min-height: 32px; padding: 0; border-radius: 50%; background: transparent; border: 0; color: var(--dim); }
+  .aviso .del svg.i { width: 16px; height: 16px; }
+  .aviso .del:hover, .aviso .del:focus-visible { color: #fff; background: rgba(255,255,255,.08); }
+  .aviso.gone { animation: aviso-out .32s var(--ease) forwards; pointer-events: none; }
+  @keyframes aviso-out { to { opacity: 0; transform: translateX(40px) scale(.96); margin-bottom: -76px; } }
+  .avisos-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .avisos-h h2 { margin: 0; }
+  .avisos-h .link { min-height: 36px; text-decoration: none; color: #fda4af; font-weight: 650; }
+  .aviso .lv { animation: pop .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 120ms); }
   .aviso b { display: block; font-size: .92rem; } .aviso p { margin: 3px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.45; } .aviso small { display: block; margin-top: 6px; color: var(--dim); font-size: .7rem; }
   @media (max-width: 380px) { .pills .pill#localPill { display: none; } }
   /* ---------- Windows app (desk) + mouse/keyboard refinements */
@@ -935,7 +960,7 @@
 
   // ---------- micro-interactions: ripple + confetti + number tween
   document.addEventListener('pointerdown', (ev) => {
-    const b = ev.target.closest('button'); if (!b || b.disabled || b.classList.contains('switch') || b.classList.contains('swatch')) return;
+    const b = ev.target.closest('button'); if (!b || b.disabled || b.classList.contains('switch') || b.classList.contains('swatch') || b.classList.contains('bell')) return;
     const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
     s.className = 'rip'; s.style.cssText = `width:${d}px;height:${d}px;left:${ev.clientX - r.left}px;top:${ev.clientY - r.top}px`;
     b.appendChild(s); setTimeout(() => s.remove(), 600);
@@ -1597,15 +1622,21 @@
   const AVISOS_URL = DESK ? '/api/avisos' : 'https://clipforge-app-nine.vercel.app/avisos.json';
   let avisos = [], avisosLoaded = false;
   const readSet = () => { try { return new Set(JSON.parse(localStorage.getItem('cf_avisos_read') || '[]')); } catch { return new Set(); } };
+  const hiddenSet = () => { try { return new Set(JSON.parse(localStorage.getItem('cf_avisos_hidden') || '[]')); } catch { return new Set(); } };
+  const saveHidden = (set) => { try { localStorage.setItem('cf_avisos_hidden', JSON.stringify([...set].slice(-300))); } catch {} };
   const saveRead = (set) => { try { localStorage.setItem('cf_avisos_read', JSON.stringify([...set].slice(-200))); } catch {} };
   const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
-  async function loadAvisos() {
+  let avisosAt = 0;
+  async function loadAvisos(force) {
+    if (!force && Date.now() - avisosAt < 30000) return;   // open + visibility + timer never fetch twice in a row
+    avisosAt = Date.now();
     try {
       const r = await fetch(AVISOS_URL + (AVISOS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return;
       const j = await r.json();
       const now = Date.now();
-      const list = (j.avisos || []).filter((a) => a && a.id && a.title && (!a.expiresAt || Date.parse(a.expiresAt) > now)).sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
+      const hidden = hiddenSet();
+      const list = (j.avisos || []).filter((a) => a && a.id && a.title && !hidden.has(a.id) && (!a.expiresAt || Date.parse(a.expiresAt) > now)).sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
       const read = readSet();
       const fresh = list.filter((a) => !read.has(a.id) && !avisos.some((x) => x.id === a.id));
       avisos = list; refreshBell();
@@ -1616,21 +1647,43 @@
       avisosLoaded = true;
     } catch {}
   }
+  let bellCount = 0;
   function refreshBell() {
-    const read = readSet(), n = avisos.filter((a) => !read.has(a.id)).length, b = $('bellBadge');
-    b.textContent = n > 9 ? '9+' : n; b.classList.toggle('hidden', !n);
+    const read = readSet(), n = avisos.filter((a) => !read.has(a.id)).length, b = $('bellBadge'), btn = $('bellBtn');
+    btn.classList.toggle('has', n > 0);
+    btn.setAttribute('aria-label', n ? `Avisos: ${n} ${n === 1 ? 'novo' : 'novos'}` : 'Avisos');
+    if (n === bellCount) return;
+    if (n) { b.textContent = n > 9 ? '9+' : n; b.classList.remove('hidden', 'out'); restart(b, 'pop'); }
+    else { b.classList.remove('pop'); b.classList.add('out'); setTimeout(() => { if (!bellCount) b.classList.add('hidden'); }, 260); }
+    bellCount = n;
   }
   function openAvisos() {
     const read = readSet();
     const icon = { warn: 'alert', alert: 'alert', ok: 'check', info: 'info' };
-    const body = avisos.length ? `<div class="avisos">${avisos.map((a) => `<div class="aviso ${esc(a.level || 'info')} ${read.has(a.id) ? '' : 'new'}"><span class="lv"><svg class="i"><use href="#i-${icon[a.level] || 'info'}"/></svg></span><div><b>${esc(a.title)}</b>${a.message ? `<p>${esc(a.message)}</p>` : ''}<small>${a.createdAt ? ago(Date.parse(a.createdAt)) : ''}</small></div></div>`).join('')}</div>`
+    const body = avisos.length ? `<div class="avisos">${avisos.map((a, i) => `<div class="aviso ${esc(a.level || 'info')} ${read.has(a.id) ? '' : 'new'}" style="--i:${Math.min(i, 8)}"><span class="lv"><svg class="i"><use href="#i-${icon[a.level] || 'info'}"/></svg></span><div><b>${esc(a.title)}${read.has(a.id) ? '' : '<span class="nv">NOVO</span>'}</b>${a.message ? `<p>${esc(a.message)}</p>` : ''}<small>${a.createdAt ? ago(Date.parse(a.createdAt)) : ''}</small></div><button class="del" data-del="${esc(a.id)}" aria-label="Apagar este aviso"><svg class="i"><use href="#i-x"/></svg></button></div>`).join('')}</div>`
       : '<div class="empty" style="padding:24px 8px"><div class="ic"><svg class="i"><use href="#i-bell"/></svg></div><p class="muted">Nenhum aviso no momento.</p></div>';
-    const b = openSheet(`<h2>Avisos</h2>${body}<div class="btns"><button class="primary" data-a="ok">Fechar</button></div>`);
+    const b = openSheet(`<div class="avisos-h"><h2>Avisos</h2>${avisos.length > 1 ? '<button class="link" data-a="all">Apagar todos</button>' : ''}</div>${body}<div class="btns"><button class="primary" data-a="ok">Fechar</button></div>`);
     b.querySelector('[data-a=ok]').onclick = closeSheet;
+    const hide = (ids) => {
+      const h = hiddenSet(); ids.forEach((id) => h.add(id)); saveHidden(h);
+      avisos = avisos.filter((a) => !ids.includes(a.id)); refreshBell();
+    };
+    b.querySelectorAll('[data-del]').forEach((x) => x.onclick = () => {
+      const card = x.closest('.aviso'); card.classList.add('gone');
+      hide([x.dataset.del]);
+      setTimeout(() => { card.remove(); if (!avisos.length) openAvisos(); else if (avisos.length < 2) { const all = b.querySelector('[data-a=all]'); if (all) all.remove(); } }, 320);
+    });
+    const all = b.querySelector('[data-a=all]');
+    if (all) all.onclick = () => {
+      b.querySelectorAll('.aviso').forEach((c, i) => setTimeout(() => c.classList.add('gone'), i * 60));
+      hide(avisos.map((a) => a.id));
+      setTimeout(openAvisos, 360 + b.querySelectorAll('.aviso').length * 60);
+    };
     avisos.forEach((a) => read.add(a.id)); saveRead(read); refreshBell();
   }
-  loadAvisos();
-  setInterval(loadAvisos, 5 * 60000);
+  $('bellBtn').addEventListener('animationend', (e) => { if (e.animationName === 'bell-ring') $('bellBtn').classList.remove('ring'); });
+  loadAvisos(true);
+  setInterval(() => loadAvisos(true), 5 * 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAvisos(); });
 
   // ---------- Windows app: texts, drag & drop
