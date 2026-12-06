@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-windows-1.1.1",
+      "title": "Nova versão 1.1.1 para Windows disponível",
+      "message": "Atualizações agora aparecem também no sino, com animação e botão 'Atualizar agora'; sino renovado com X para apagar avisos; correções.",
+      "level": "ok",
+      "platform": "windows",
+      "createdAt": "2026-12-06T01:24:26.802Z",
+      "expiresAt": "2026-12-13T01:24:26.802Z"
+    },
+    {
       "id": "upd-android-2.6.3",
       "title": "Nova versão 2.6.3 disponível",
       "message": "Atualizações agora aparecem também no sino, com animação e botão 'Atualizar agora'; sino renovado com X para apagar avisos; correções.",
