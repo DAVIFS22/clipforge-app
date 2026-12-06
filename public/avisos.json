@@ -1,6 +1,14 @@
 {
   "avisos": [
     {
+      "id": "amxc127ft",
+      "title": "Baixe o ClipForge só pelo site oficial",
+      "message": "Para sua segurança, baixe e atualize o ClipForge apenas pelo site oficial: https://clipforge-app-nine.vercel.app — versões de outros lugares podem ser falsas ou conter vírus.",
+      "level": "warn",
+      "createdAt": "2026-12-06T16:00:03.881Z",
+      "expiresAt": "2027-01-05T16:00:03.881Z"
+    },
+    {
       "id": "upd-linux-1.0.0",
       "title": "Nova versão 1.0.0 para Linux disponível",
       "message": "Primeira versão do ClipForge para Linux: a mesma interface dos outros apps, transcrição offline, enquadramento no rosto, legendas karaokê, cortar silêncios e atualização automática.",
