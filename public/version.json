@@ -9,16 +9,6 @@
     "minAndroid":  10,
     "publishedAt":  "2026-12-06T16:18:17.1895686Z",
     "platforms":  {
-                      "windows":  {
-                                      "version":  "1.1.1",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.1/ClipForge-Setup-1.1.1.exe",
-                                      "sha256":  "eee51ccd2d8df819de805161c4372cecde371e2f20175fbeaed30770d7f84945",
-                                      "sizeBytes":  281914923,
-                                      "notes":  "Atualizações agora aparecem também no sino, com animação e botão \u0027Atualizar agora\u0027; sino renovado com X para apagar avisos; correções.",
-                                      "mandatory":  false,
-                                      "minWindows":  "10",
-                                      "publishedAt":  "2026-12-06T01:24:13.4326408Z"
-                                  },
                       "linux":  {
                                     "version":  "1.0.0",
                                     "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.0/ClipForge-1.0.0-x86_64.AppImage",
@@ -30,6 +20,16 @@
                                     "notes":  "Primeira versão do ClipForge para Linux: a mesma interface dos outros apps, transcrição offline, enquadramento no rosto, legendas karaokê, cortar silêncios, IAs grátis opcionais e atualização automática (AppImage).",
                                     "mandatory":  false,
                                     "publishedAt":  "2026-12-06T01:33:18.0195290Z"
-                                }
+                                },
+                      "windows":  {
+                                      "version":  "1.1.2",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.2/ClipForge-Setup-1.1.2.exe",
+                                      "sha256":  "25b15ea6fdee1c2f9157afc01badb6824f001396af158302dc5b4bc879a579d0",
+                                      "sizeBytes":  281911936,
+                                      "notes":  "Novo botão amarelo \u0027Comunidade\u0027 nos Ajustes: avisos oficiais, novidades e dicas do ClipForge.",
+                                      "mandatory":  false,
+                                      "minWindows":  "10",
+                                      "publishedAt":  "2026-12-06T16:21:59.3893589Z"
+                                  }
                   }
 }
