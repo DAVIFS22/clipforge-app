@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-linux-1.0.0",
+      "title": "Nova versão 1.0.0 para Linux disponível",
+      "message": "Primeira versão do ClipForge para Linux: a mesma interface dos outros apps, transcrição offline, enquadramento no rosto, legendas karaokê, cortar silêncios e atualização automática.",
+      "level": "ok",
+      "platform": "linux",
+      "createdAt": "2026-12-06T01:33:55.394Z",
+      "expiresAt": "2026-12-13T01:33:55.394Z"
+    },
+    {
       "id": "upd-windows-1.1.1",
       "title": "Nova versão 1.1.1 para Windows disponível",
       "message": "Atualizações agora aparecem também no sino, com animação e botão 'Atualizar agora'; sino renovado com X para apagar avisos; correções.",
