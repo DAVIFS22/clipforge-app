@@ -1,3 +1,12 @@
 {
-  "avisos": []
+  "avisos": [
+    {
+      "id": "amxb4n6jh",
+      "title": "Aviso de teste",
+      "message": "Este é um aviso de teste do ClipForge. Se você está vendo isto no sino, os avisos estão funcionando!",
+      "level": "ok",
+      "createdAt": "2026-12-06T00:52:35.165Z",
+      "expiresAt": "2026-12-08T00:52:35.165Z"
+    }
+  ]
 }
