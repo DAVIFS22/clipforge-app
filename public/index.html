@@ -20,7 +20,8 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  @font-face { font-family: "Inter"; src: url("/app/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
   body { overflow-x: hidden; }
   a { color: inherit; }
   svg.i { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -28,10 +29,10 @@
 
   /* ambient background */
   .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(80px); opacity: .2; }
-  .amb i:nth-child(1) { left: -20vmax; top: -40vmax; background: #f43f5e; animation: d1 24s ease-in-out infinite alternate; }
-  .amb i:nth-child(2) { right: -25vmax; top: -30vmax; background: #8b5cf6; opacity: .15; animation: d2 28s ease-in-out infinite alternate; }
-  .amb i:nth-child(3) { left: 20vmax; top: 60vh; background: #f97316; opacity: .07; animation: d1 30s ease-in-out infinite alternate-reverse; }
+  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .32; background-image: radial-gradient(closest-side, currentColor, transparent) !important; will-change: transform; }
+  .amb i:nth-child(1) { left: -20vmax; top: -40vmax; color: #f43f5e; animation: d1 24s ease-in-out infinite alternate; }
+  .amb i:nth-child(2) { right: -25vmax; top: -30vmax; color: #8b5cf6; opacity: .24; animation: d2 28s ease-in-out infinite alternate; }
+  .amb i:nth-child(3) { left: 20vmax; top: 60vh; color: #f97316; opacity: .12; animation: d1 30s ease-in-out infinite alternate-reverse; }
   @keyframes d1 { to { transform: translate(14vmax, 8vmax) scale(1.1); } }
   @keyframes d2 { to { transform: translate(-12vmax, 12vmax) scale(.9); } }
 
@@ -432,6 +433,27 @@
 
   /* sections */
   section.sec { padding: clamp(40px, 7vw, 88px) 0; }
+  .paused, .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
+  #recursos, #instalar, #novidades { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+  /* comunidade (prévia na página inicial) */
+  .comm { display: grid; gap: 14px; }
+  @media (min-width: 900px) { .comm { grid-template-columns: 1fr 1fr; } }
+  .cpost { padding: 18px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: transform .25s var(--ease), border-color .25s; }
+  .cpost:hover { transform: translateY(-3px); border-color: rgba(244,63,94,.4); }
+  .cpost .who { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .92rem; }
+  .cpost .who img { width: 34px; height: 34px; border-radius: 10px; }
+  .cpost .who small { color: var(--dim); font-weight: 500; }
+  .cpost .vf { width: 16px; height: 16px; color: #38bdf8; }
+  .cpost p { margin: 0; color: #d4d4d8; line-height: 1.6; font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .cpost .st { display: flex; gap: 14px; color: var(--muted); font-size: .82rem; margin-top: auto; }
+  .cpost .st span { display: inline-flex; align-items: center; gap: 5px; } .cpost .st svg.i { width: 16px; height: 16px; }
+  .comm-cta { display: flex; justify-content: center; margin-top: 18px; }
+  .official { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font-size: .82rem; font-weight: 650; color: #6ee7b7; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.25); margin-top: 18px; }
+  .official svg.i { width: 16px; height: 16px; }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); width: 100%; }
+  footer h4 { margin: 0 0 10px; color: #fff; font-size: .85rem; }
+  footer .cols a { display: block; padding: 4px 0; }
+  footer .base { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
   .sec-h { text-align: center; max-width: 640px; margin: 0 auto clamp(24px, 4vw, 44px); }
   .sec-h .k { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fb7185; }
   .sec-h h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.03em; margin: 8px 0 10px; line-height: 1.1; }
@@ -440,7 +462,8 @@
     background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 45%), var(--surface); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
 
   /* download platforms */
-  .plats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+  .plats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .plat .btn .tx > span:first-child { white-space: nowrap; }
   .plat { display: flex; flex-direction: column; gap: 14px; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
   .plat:hover { transform: translateY(-4px); border-color: var(--line2); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); }
   .plat.me { border-color: rgba(244,63,94,.5); box-shadow: 0 0 0 1px rgba(244,63,94,.25), 0 24px 50px -28px rgba(244,63,94,.6); }
@@ -556,7 +579,7 @@
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><img src="/icon.svg" width="34" height="34" alt=""><b>Clip<span>Forge</span></b></a>
   <div class="links">
-    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="#novidades">Novidades</a><a href="#faq">Dúvidas</a>
+    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="/comunidade">Comunidade</a><a href="#faq">Dúvidas</a>
     <a class="cta" href="#baixar">Baixar</a>
   </div>
 </div></nav>
@@ -724,7 +747,7 @@
 
   <section class="sec" id="baixar">
     <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Downloads</span><h2>Baixe para o seu aparelho</h2><p>Escolha sua plataforma. O ClipForge é grátis e se atualiza sozinho.</p></div>
+      <div class="sec-h reveal"><span class="k">Downloads</span><h2>Baixe para o seu aparelho</h2><p>Escolha sua plataforma. O ClipForge é grátis e se atualiza sozinho.</p><span class="official"><svg class="i"><use href="#i-check"/></svg>Site oficial — baixe e atualize só por aqui</span></div>
       <div class="plats">
         <div class="card plat android reveal" data-p="android">
           <div class="top"><div class="pi"><svg class="i"><use href="#i-android"/></svg></div><div><h3>Android</h3><span class="st ok">Disponível</span></div></div>
@@ -756,6 +779,14 @@
         <div class="box" id="qrBox"></div>
         <p><b>Está no computador?</b><br>Aponte a câmera do celular Android para o código e baixe direto no telefone.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="comunidade">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="k">Comunidade</span><h2>Novidades direto do time</h2><p>Avisos oficiais, dicas e lançamentos. Curta e comente com a comunidade.</p></div>
+      <div class="comm" id="commList"><div class="card cpost reveal"><p class="muted">Carregando publicações…</p></div></div>
+      <div class="comm-cta reveal"><a class="btn primary" href="/comunidade"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
     </div>
   </section>
 
@@ -847,9 +878,13 @@
   </section>
 </main>
 
-<footer><div class="wrap">
-  <span>© ClipForge · Use apenas vídeos que você tem direito de editar e publicar.</span>
-  <span><a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a></span>
+<footer><div class="wrap" style="flex-direction:column;align-items:stretch">
+  <div class="cols">
+    <div><a class="logo" href="#" style="margin-bottom:8px"><img src="/icon.svg" width="28" height="28" alt=""><b>Clip<span>Forge</span></b></a><p style="margin:0;line-height:1.6">Clipes verticais com legenda e enquadramento automático. Grátis.</p></div>
+    <div><h4>Baixar</h4><a href="#baixar">Android</a><a href="#baixar">Windows</a><a href="#baixar">Linux</a><a href="/app/">iPhone e iPad</a></div>
+    <div><h4>ClipForge</h4><a href="/comunidade">Comunidade</a><a href="#novidades">Novidades</a><a href="#faq">Dúvidas</a><a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a></div>
+  </div>
+  <div class="base"><span>© ClipForge · Este é o <b style="color:#d4d4d8">site oficial</b>: baixe e atualize só por aqui.</span><span>Use apenas vídeos que você tem direito de editar e publicar.</span></div>
 </div></footer>
 
 <div class="mbar" id="mbar"><a class="btn primary" id="mbarBtn" href="#baixar"><svg class="i"><use href="#i-down"/></svg><span id="mbarT">Baixar grátis</span></a></div>
@@ -1138,6 +1173,35 @@
     if (!RM) whenVisible(root, setRun, 0.1);
   })();
 
+  // runs fn once when the section gets close to the screen (saves requests on first load)
+  function whenNear(id, fn) {
+    const el = document.getElementById(id); if (!el || !('IntersectionObserver' in window)) return fn();
+    const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '600px 0px' });
+    o.observe(el);
+  }
+  // sections out of view: pause their animations (the page had ~80 running at once)
+  if ('IntersectionObserver' in window) {
+    const po = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '100px 0px' });
+    document.querySelectorAll('section.hero, section.sec').forEach((el) => po.observe(el));
+  }
+  // community preview: Firebase is only loaded when the section is about to appear
+  whenNear('comunidade', async () => {
+    const box = document.getElementById('commList');
+    try {
+      const [{ initializeApp }, fsm] = await Promise.all([import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'), import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')]);
+      const app = initializeApp({ apiKey: 'AIzaSyAGQKEs36FpI_ClFwJYJX2btsyMJ2fWQFA', authDomain: 'clipforge-android.firebaseapp.com', projectId: 'clipforge-android', appId: '1:60125489526:web:7a6cd9b0a7e7892a11b257' });
+      const db = fsm.getFirestore(app);
+      const snap = await fsm.getDocs(fsm.query(fsm.collection(db, 'posts'), fsm.orderBy('createdAt', 'desc'), fsm.limit(4)));
+      if (snap.empty) { box.innerHTML = '<div class="card cpost"><p>Em breve as primeiras publicações por aqui.</p></div>'; return; }
+      const items = await Promise.all(snap.docs.map(async (d) => {
+        const [l, c] = await Promise.all([fsm.getCountFromServer(fsm.collection(db, 'posts', d.id, 'likes')).catch(() => null), fsm.getCountFromServer(fsm.collection(db, 'posts', d.id, 'comments')).catch(() => null)]);
+        return { id: d.id, ...d.data(), likes: l?.data().count || 0, cmts: c?.data().count || 0 };
+      }));
+      const ago = (d) => { if (!d) return ''; const m = Math.round((Date.now() - d.getTime()) / 60000); return m < 60 ? `${Math.max(1, m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`; };
+      box.innerHTML = items.slice(0, 2).map((p) => `<a class="card cpost" href="/comunidade#post-${p.id}"><div class="who"><img src="/icon.svg" alt="">ClipForge <svg class="i vf"><use href="#i-check"/></svg><small>· ${ago(p.createdAt?.toDate?.())}</small></div><p>${esc(p.text)}</p><div class="st"><span>♥ ${p.likes}</span><span>💬 ${p.cmts}</span></div></a>`).join('');
+    } catch { box.innerHTML = '<a class="card cpost" href="/comunidade"><p>Veja os avisos e novidades na comunidade.</p></a>'; }
+  });
+
   // QR code (loaded only on desktop)
   function qr(url) {
     if (!$('qr').classList.contains('show')) return;
@@ -1198,9 +1262,9 @@
     const pl = v.platforms || {};
     setPlat('windows', pl.windows); setPlat('linux', pl.linux);
     heroTo('android', v.apkUrl, 'Baixar para Android', [`versão ${v.versionName}`, mb].filter(Boolean).join(' · '));
-    qr(v.apkUrl);
+    whenNear('baixar', () => qr(v.apkUrl));
     $('log').innerHTML = `<div class="card rel reveal in"><div class="h"><h3>Versão ${esc(v.versionName)}<span class="tag">ATUAL</span></h3><span class="d">${esc(fmtDate(v.publishedAt))}</span></div><p>${esc(v.notes || 'Melhorias e correções.')}</p></div>`;
-    loadHistory(v.versionName);
+    whenNear('novidades', () => loadHistory(v.versionName));
   }).catch(() => { $('dlAndroidS').textContent = 'ver versões no GitHub'; qr('https://github.com/DAVIFS22/clipforge-app/releases/latest'); });
 
   // older releases from GitHub (best effort; the page works without it)

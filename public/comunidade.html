@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comunidade ClipForge — novidades, avisos e conversa</title>
+<meta name="description" content="Avisos oficiais, novidades e dicas do ClipForge. Curta e comente com a comunidade.">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="Comunidade ClipForge">
+<meta property="og:description" content="Avisos oficiais, novidades e dicas do ClipForge.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<style>
+  @font-face { font-family: "Inter"; src: url("/app/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0a0a0f; --surface: #14141b; --surface2: #1c1c25; --surface3: #262630; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --text: #f5f5f7; --muted: #a1a1aa; --dim: #71717a; --accent: #f43f5e; --accent2: #fb7185; --ok: #34d399; --blue: #38bdf8;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; }
+  a { color: inherit; }
+  svg.i { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hidden { display: none !important; }
+  .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(90px); opacity: .16; }
+  .amb i:nth-child(1) { left: -25vmax; top: -45vmax; background: #f43f5e; } .amb i:nth-child(2) { right: -30vmax; top: -30vmax; background: #8b5cf6; opacity: .12; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,15,.75); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 1080px; margin: 0 auto; height: 60px; padding: env(safe-area-inset-top) 16px 0; display: flex; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
+  .logo span { color: var(--accent2); }
+  .tabs { display: flex; gap: 2px; margin-left: 8px; }
+  .tabs a { text-decoration: none; color: var(--muted); font-weight: 650; font-size: .9rem; padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
+  .tabs a:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .tabs a.on { color: #fff; background: rgba(244,63,94,.14); }
+  .grow { flex: 1; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 12px; font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; border: 1px solid transparent; color: #fff; text-decoration: none; transition: transform .15s var(--ease), background-color .2s, opacity .2s; }
+  .btn:active { transform: scale(.96); } .btn:disabled { opacity: .5; cursor: default; }
+  .btn.primary { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), var(--accent); border-color: rgba(255,255,255,.2); box-shadow: 0 10px 24px -12px rgba(244,63,94,.9); }
+  .btn.ghost { background: rgba(255,255,255,.06); border-color: var(--line2); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+  .me { display: flex; align-items: center; gap: 8px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--surface3); flex-shrink: 0; }
+  @media (max-width: 560px) { .tabs a.opt { display: none; } .me .nm { display: none; } nav .in { gap: 8px; padding-left: 12px; padding-right: 12px; } .tabs { margin-left: 0; } .tabs a { padding: 8px 9px; } #auth .btn { padding: 0 12px; } }
+  @media (max-width: 400px) { .tabs a.opt2 { display: none; } .logo b { display: none; } }
+
+  main { max-width: 680px; margin: 0 auto; padding: 18px 16px calc(60px + env(safe-area-inset-bottom)); }
+  .card { background: linear-gradient(165deg, rgba(255,255,255,.05), rgba(255,255,255,.01) 45%), var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+
+  /* profile header */
+  .prof { overflow: hidden; margin-bottom: 14px; animation: up .5s var(--ease) both; }
+  .banner { height: 120px; background: radial-gradient(80% 140% at 20% 0%, rgba(244,63,94,.65), transparent 60%), radial-gradient(70% 140% at 90% 30%, rgba(139,92,246,.55), transparent 60%), linear-gradient(120deg, #1a1220, #120f1d); position: relative; }
+  .banner::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,.035) 22px 23px); }
+  .prof .body { padding: 0 18px 18px; }
+  .prof .pic { width: 84px; height: 84px; border-radius: 26px; margin-top: -42px; border: 4px solid var(--surface); background: #0a0a0f; position: relative; z-index: 1; }
+  .prof h1 { margin: 10px 0 2px; font-size: 1.35rem; letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
+  .verified { color: var(--blue); width: 20px; height: 20px; }
+  .prof .handle { color: var(--dim); font-size: .88rem; }
+  .prof p { color: #d4d4d8; line-height: 1.55; margin: 10px 0 0; font-size: .95rem; }
+  .prof .stats { display: flex; gap: 16px; margin-top: 12px; color: var(--muted); font-size: .85rem; flex-wrap: wrap; }
+  .prof .stats b { color: #fff; }
+  .prof .acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+  /* composer (admin) */
+  .compose { padding: 14px; margin-bottom: 14px; display: grid; gap: 10px; animation: up .5s var(--ease) both; border-color: rgba(244,63,94,.35); }
+  .compose .who { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--accent2); font-weight: 700; }
+  textarea { width: 100%; min-height: 96px; resize: vertical; border-radius: 14px; border: 1px solid var(--line2); background: rgba(0,0,0,.35); color: var(--text); font: inherit; font-size: 1rem; line-height: 1.5; padding: 12px 14px; }
+  textarea:focus { outline: none; border-color: rgba(251,113,133,.7); }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .count { font-size: .78rem; color: var(--dim); margin-left: auto; }
+  .chk { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); cursor: pointer; user-select: none; }
+  .chk input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+  /* feed */
+  .post { padding: 16px; margin-bottom: 12px; position: relative; animation: up .45s var(--ease) both; scroll-margin-top: 80px; }
+  .post.pinned { border-color: rgba(251,191,36,.35); }
+  .post.flash { animation: flash 1.6s var(--ease); }
+  .pin { display: flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: #fbbf24; margin: -2px 0 10px 50px; }
+  .pin svg.i { width: 14px; height: 14px; }
+  .post .top { display: flex; gap: 12px; }
+  .post .pic { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; }
+  .post .meta { flex: 1; min-width: 0; }
+  .post .name { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: .95rem; }
+  .post .name .verified { width: 17px; height: 17px; }
+  .post .name small { font-weight: 500; color: var(--dim); font-size: .82rem; }
+  .post .txt { margin-top: 6px; line-height: 1.6; font-size: .98rem; white-space: pre-wrap; word-break: break-word; }
+  .post .txt a, .cmt .txt a { color: var(--accent2); text-decoration: none; } .post .txt a:hover, .cmt .txt a:hover { text-decoration: underline; }
+  .bar { display: flex; gap: 4px; margin: 12px 0 0 46px; }
+  .act { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 99px; background: transparent; border: 0; color: var(--muted); font: inherit; font-size: .85rem; font-weight: 650; cursor: pointer; transition: color .2s, background-color .2s; }
+  .act:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .act.like.on { color: var(--accent2); } .act.like.on svg.i { fill: currentColor; }
+  .act.like.pop svg.i { animation: heart .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .act .n { font-variant-numeric: tabular-nums; min-width: 1ch; }
+  .menu { position: absolute; top: 10px; right: 10px; }
+  .menu > button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--dim); cursor: pointer; display: grid; place-items: center; }
+  .menu > button:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .menu .pop { position: absolute; right: 0; top: 38px; min-width: 190px; padding: 6px; background: var(--surface2); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 20px 40px -12px rgba(0,0,0,.9); z-index: 5; animation: up .2s var(--ease) both; }
+  .menu .pop button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; text-align: left; }
+  .menu .pop button:hover { background: rgba(255,255,255,.07); } .menu .pop button.danger { color: #fda4af; }
+
+  /* comments */
+  .cmts { margin: 12px 0 0 46px; display: grid; gap: 10px; animation: up .3s var(--ease) both; }
+  .cmt { display: flex; gap: 10px; }
+  .cmt .avatar { width: 30px; height: 30px; }
+  .cmt .bub { flex: 1; min-width: 0; background: var(--surface2); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 9px 12px; position: relative; }
+  .cmt .bub b { font-size: .82rem; } .cmt .bub small { color: var(--dim); font-size: .75rem; margin-left: 6px; }
+  .cmt .txt { font-size: .9rem; line-height: 1.5; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
+  .cmt .x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: var(--dim); cursor: pointer; opacity: 0; transition: opacity .2s; }
+  .cmt:hover .x, .cmt .x:focus-visible { opacity: 1; } @media (hover: none) { .cmt .x { opacity: 1; } }
+  .cmt .x svg.i { width: 14px; height: 14px; }
+  .reply { display: flex; gap: 8px; align-items: flex-end; }
+  .reply textarea { min-height: 44px; height: 44px; font-size: .92rem; padding: 10px 12px; border-radius: 22px; }
+  .reply .btn { min-height: 44px; border-radius: 22px; }
+  .muted { color: var(--muted); font-size: .88rem; }
+  .login-hint { font-size: .85rem; color: var(--muted); }
+  .login-hint button { background: none; border: 0; color: var(--accent2); font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
+
+  .empty, .state { text-align: center; padding: 40px 16px; color: var(--muted); }
+  .skel { height: 130px; margin-bottom: 12px; border-radius: 22px; background: linear-gradient(100deg, var(--surface) 30%, var(--surface2) 50%, var(--surface) 70%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+  .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; z-index: 30; pointer-events: none; padding: 12px 16px; border-radius: 14px; font-size: .88rem; background: rgba(36,36,46,.97); border: 1px solid var(--line2); box-shadow: 0 12px 30px -10px rgba(0,0,0,.9); transition: opacity .25s, transform .35s var(--ease); max-width: min(92vw, 460px); text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer { text-align: center; color: var(--dim); font-size: .8rem; padding: 10px 16px 40px; }
+  footer a { color: var(--muted); }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes heart { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+  @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 2px rgba(244,63,94,.8); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 4.5 6.6 4.5c2.1 0 3.4 1.2 4.1 2.4h2.6c.7-1.2 2-2.4 4.1-2.4 3.6 0 5.4 3.8 3.8 6.9C19 15.6 12 20 12 20z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5c-.2 1.2-.9 2.2-1.9 2.9v2.4h3.1c1.8-1.7 2.8-4.1 2.8-7z" fill="#4285F4" stroke="none"/><path d="M12 21.5c2.6 0 4.7-.9 6.3-2.3l-3.1-2.4c-.9.6-2 .9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.5v2.5a9.5 9.5 0 0 0 8.5 5.2z" fill="#34A853" stroke="none"/><path d="M6.7 13.8a5.7 5.7 0 0 1 0-3.6V7.7H3.5a9.5 9.5 0 0 0 0 8.6z" fill="#FBBC05" stroke="none"/><path d="M12 6.3c1.4 0 2.7.5 3.7 1.4l2.7-2.7A9.5 9.5 0 0 0 3.5 7.7l3.2 2.5C7.4 8 9.5 6.3 12 6.3z" fill="#EA4335" stroke="none"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="currentColor" stroke="none"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#0a0a0f" stroke-width="2.2"/></symbol>
+</defs></svg>
+<div class="amb" aria-hidden="true"><i></i><i></i></div>
+
+<nav><div class="in">
+  <a class="logo" href="/"><img src="/icon.svg" width="30" height="30" alt=""><b>Clip<span>Forge</span></b></a>
+  <div class="tabs"><a href="/" class="opt">Início</a><a href="/#baixar" class="opt2">Downloads</a><a href="/comunidade" class="on">Comunidade</a></div>
+  <div class="grow"></div>
+  <div id="auth"></div>
+</div></nav>
+
+<main>
+  <section class="card prof">
+    <div class="banner"></div>
+    <div class="body">
+      <img class="pic" src="/icon.svg" alt="ClipForge">
+      <h1>ClipForge <svg class="i verified" aria-label="Conta oficial"><use href="#i-verified"/></svg></h1>
+      <div class="handle">@clipforge · Conta oficial</div>
+      <p>Avisos, novidades e dicas do ClipForge — o app que transforma vídeos longos em clipes virais. Curta e comente: a gente lê tudo!</p>
+      <div class="stats"><span><b id="nPosts">–</b> publicações</span><span>Android · Windows · Linux · iPhone</span></div>
+      <div class="acts"><a class="btn primary" href="/#baixar"><svg class="i"><use href="#i-down"/></svg>Baixar o app</a></div>
+    </div>
+  </section>
+
+  <section class="card compose hidden" id="compose">
+    <div class="who"><svg class="i verified" style="width:16px;height:16px"><use href="#i-verified"/></svg>Publicando como ClipForge (somente você vê esta caixa)</div>
+    <textarea id="newText" maxlength="4000" placeholder="Escreva um aviso ou novidade para a comunidade…"></textarea>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="newPin">Fixar no topo</label>
+      <span class="count" id="newCount">0/4000</span>
+      <button class="btn primary" id="newGo" disabled>Publicar</button>
+    </div>
+  </section>
+
+  <div id="feed"><div class="skel"></div><div class="skel"></div></div>
+</main>
+<footer>Comunidade oficial do ClipForge · Seja respeitoso: comentários ofensivos são removidos. · <a href="/">Voltar ao site</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+  import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+  import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, getDoc, setDoc, deleteDoc, addDoc, updateDoc, serverTimestamp, getCountFromServer } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+  const app = initializeApp({
+    apiKey: 'AIzaSyAGQKEs36FpI_ClFwJYJX2btsyMJ2fWQFA', authDomain: 'clipforge-android.firebaseapp.com', projectId: 'clipforge-android',
+    appId: '1:60125489526:web:7a6cd9b0a7e7892a11b257', messagingSenderId: '60125489526', storageBucket: 'clipforge-android.firebasestorage.app',
+  });
+  const auth = getAuth(app), db = getFirestore(app);
+  auth.languageCode = 'pt';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // links clicáveis (http/https), sempre abrindo em outra aba
+  const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g, '<a href="$1" target="_blank" rel="noopener noreferrer nofollow">$1</a>');
+  const ago = (d) => { if (!d) return 'agora'; const m = Math.round((Date.now() - d.getTime()) / 60000); if (m < 1) return 'agora'; if (m < 60) return `${m} min`; if (m < 1440) return `${Math.round(m / 60)} h`; if (m < 10080) return `${Math.round(m / 1440)} d`; return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }); };
+  const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : String(n);
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200); }
+  const friendly = (e) => {
+    const c = String(e?.code || e?.message || '');
+    if (c.includes('permission')) return 'Você não tem permissão para isso (talvez precise entrar de novo).';
+    if (c.includes('unavailable') || c.includes('network')) return 'Sem conexão no momento. Tente de novo em instantes.';
+    if (c.includes('popup-closed') || c.includes('cancelled-popup')) return 'Login cancelado.';
+    if (c.includes('unauthorized-domain')) return 'Login ainda não liberado para este site.';
+    return 'Não deu certo agora. Tente de novo em instantes.';
+  };
+
+  let user = null, isAdmin = false, admins = [], bannedMe = false;
+  const open = new Set(), unsubC = new Map();
+
+  // ------------------------------------------------ login
+  async function login() {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    try { await signInWithPopup(auth, p); }
+    catch (e) {
+      if (String(e?.code).includes('popup-blocked') || String(e?.code).includes('operation-not-supported')) return signInWithRedirect(auth, p);
+      toast(friendly(e));
+    }
+  }
+  window.cfLogin = login;
+  function renderAuth() {
+    const a = $('auth');
+    if (!user) { a.innerHTML = '<button class="btn ghost" id="inBtn"><svg class="i"><use href="#i-google"/></svg>Entrar</button>'; $('inBtn').onclick = login; return; }
+    a.innerHTML = `<div class="me"><img class="avatar" src="${esc(user.photoURL || '/icon.svg')}" alt="" referrerpolicy="no-referrer"><span class="nm muted">${esc((user.displayName || 'Você').split(' ')[0])}</span><button class="btn ghost" id="outBtn">Sair</button></div>`;
+    $('outBtn').onclick = () => signOut(auth);
+  }
+  onAuthStateChanged(auth, async (u) => {
+    user = u; isAdmin = !!(u && admins.includes(u.uid));
+    bannedMe = false;
+    if (u) try { bannedMe = (await getDoc(doc(db, 'bans', u.uid))).exists(); } catch {}
+    renderAuth(); $('compose').classList.toggle('hidden', !isAdmin);
+    render();
+  });
+
+  // ------------------------------------------------ admins + feed (tempo real)
+  onSnapshot(doc(db, 'config', 'admins'), (s) => {
+    admins = (s.exists() && s.data().uids) || [];
+    isAdmin = !!(user && admins.includes(user.uid));
+    $('compose').classList.toggle('hidden', !isAdmin); render();
+  }, () => {});
+  let posts = [], loaded = false;
+  onSnapshot(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(60)), (snap) => {
+    posts = snap.docs.map((d) => ({ id: d.id, ...d.data(), createdAt: d.data().createdAt?.toDate?.() || null }));
+    loaded = true; $('nPosts').textContent = posts.length; render(); counts();
+  }, (e) => {
+    $('feed').innerHTML = `<div class="card state">A comunidade está em manutenção. Volte em alguns minutos.<br><small class="muted">${esc(friendly(e))}</small></div>`;
+  });
+
+  const likeN = new Map(), cmtN = new Map(), liked = new Set();
+  async function counts() {
+    await Promise.all(posts.map(async (p) => {
+      try {
+        const [l, c] = await Promise.all([getCountFromServer(collection(db, 'posts', p.id, 'likes')), getCountFromServer(collection(db, 'posts', p.id, 'comments'))]);
+        likeN.set(p.id, l.data().count); cmtN.set(p.id, c.data().count);
+        if (user) { const mine = await getDoc(doc(db, 'posts', p.id, 'likes', user.uid)); mine.exists() ? liked.add(p.id) : liked.delete(p.id); }
+      } catch {}
+    }));
+    paintCounts();
+  }
+  function paintCounts() {
+    posts.forEach((p) => {
+      const el = document.querySelector(`[data-post="${p.id}"]`); if (!el) return;
+      el.querySelector('.like .n').textContent = fmt(likeN.get(p.id) || 0);
+      el.querySelector('.like').classList.toggle('on', liked.has(p.id));
+      el.querySelector('.cmt-btn .n').textContent = fmt(cmtN.get(p.id) || 0);
+    });
+  }
+
+  function render() {
+    if (!loaded) return;
+    const list = posts.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+    if (!list.length) { $('feed').innerHTML = '<div class="card empty">Nenhuma publicação ainda. Volte em breve!</div>'; return; }
+    $('feed').innerHTML = list.map((p, i) => `
+      <article class="card post ${p.pinned ? 'pinned' : ''}" data-post="${p.id}" id="post-${p.id}" style="animation-delay:${Math.min(i, 6) * 50}ms">
+        ${p.pinned ? '<div class="pin"><svg class="i"><use href="#i-pin"/></svg>Fixado</div>' : ''}
+        <div class="top"><img class="pic" src="/icon.svg" alt="">
+          <div class="meta"><div class="name">ClipForge <svg class="i verified"><use href="#i-verified"/></svg><small>· ${ago(p.createdAt)}${p.editedAt ? ' · editado' : ''}</small></div>
+          <div class="txt">${linkify(p.text)}</div></div></div>
+        <div class="bar">
+          <button class="act like" data-a="like" aria-label="Curtir"><svg class="i"><use href="#i-heart"/></svg><span class="n">${fmt(likeN.get(p.id) || 0)}</span></button>
+          <button class="act cmt-btn" data-a="cmts" aria-label="Comentários"><svg class="i"><use href="#i-chat"/></svg><span class="n">${fmt(cmtN.get(p.id) || 0)}</span></button>
+          <button class="act" data-a="share" aria-label="Compartilhar"><svg class="i"><use href="#i-share"/></svg></button>
+        </div>
+        ${isAdmin ? `<div class="menu"><button data-a="menu" aria-label="Opções"><svg class="i"><use href="#i-dots"/></svg></button></div>` : ''}
+        <div class="cmts-slot"></div>
+      </article>`).join('');
+    paintCounts();
+    open.forEach((id) => { const el = document.querySelector(`[data-post="${id}"]`); if (el) showComments(el, id); });
+    if (location.hash.startsWith('#post-') && !render.jumped) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) { render.jumped = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); }
+    }
+  }
+
+  // ------------------------------------------------ ações
+  $('feed').addEventListener('click', async (ev) => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    const el = b.closest('[data-post]'), id = el?.dataset.post, a = b.dataset.a;
+    if (a === 'like') {
+      if (!user) return askLogin();
+      if (bannedMe) return toast('Sua conta não pode interagir na comunidade.');
+      const on = !liked.has(id);
+      on ? liked.add(id) : liked.delete(id);
+      likeN.set(id, Math.max(0, (likeN.get(id) || 0) + (on ? 1 : -1))); paintCounts();
+      if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+      try { on ? await setDoc(doc(db, 'posts', id, 'likes', user.uid), { at: serverTimestamp() }) : await deleteDoc(doc(db, 'posts', id, 'likes', user.uid)); }
+      catch (e) { on ? liked.delete(id) : liked.add(id); likeN.set(id, Math.max(0, (likeN.get(id) || 0) + (on ? -1 : 1))); paintCounts(); toast(friendly(e)); }
+    }
+    if (a === 'cmts') { open.has(id) ? closeComments(el, id) : showComments(el, id); }
+    if (a === 'share') {
+      const url = `${location.origin}/comunidade#post-${id}`;
+      try { if (navigator.share) await navigator.share({ title: 'ClipForge', url }); else { await navigator.clipboard.writeText(url); toast('Link copiado!'); } } catch {}
+    }
+    if (a === 'menu') {
+      const m = b.parentElement; const ex = m.querySelector('.pop'); if (ex) return ex.remove();
+      const p = posts.find((x) => x.id === id);
+      m.insertAdjacentHTML('beforeend', `<div class="pop"><button data-a="pin"><svg class="i"><use href="#i-pin"/></svg>${p?.pinned ? 'Desafixar' : 'Fixar no topo'}</button><button class="danger" data-a="del"><svg class="i"><use href="#i-trash"/></svg>Apagar publicação</button></div>`);
+    }
+    if (a === 'pin') { try { await updateDoc(doc(db, 'posts', id), { pinned: !posts.find((x) => x.id === id)?.pinned }); } catch (e) { toast(friendly(e)); } }
+    if (a === 'del') { if (confirm('Apagar esta publicação?')) try { await deleteDoc(doc(db, 'posts', id)); toast('Publicação apagada.'); } catch (e) { toast(friendly(e)); } }
+    if (a === 'cdel') {
+      if (!confirm('Apagar este comentário?')) return;
+      try { await deleteDoc(doc(db, 'posts', id, 'comments', b.dataset.cid)); cmtN.set(id, Math.max(0, (cmtN.get(id) || 1) - 1)); paintCounts(); } catch (e) { toast(friendly(e)); }
+    }
+    if (a === 'ban') {
+      if (!confirm('Bloquear esta pessoa? Ela não poderá mais curtir nem comentar.')) return;
+      try { await setDoc(doc(db, 'bans', b.dataset.uid), { at: serverTimestamp() }); toast('Pessoa bloqueada.'); } catch (e) { toast(friendly(e)); }
+    }
+    if (a === 'send') sendComment(el, id);
+    if (a === 'login') login();
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) document.querySelectorAll('.menu .pop').forEach((p) => p.remove()); });
+  function askLogin() { toast('Entre com sua conta Google para curtir e comentar.'); login(); }
+
+  function showComments(el, id) {
+    open.add(id);
+    const slot = el.querySelector('.cmts-slot');
+    slot.innerHTML = `<div class="cmts"><div class="list"><div class="muted">Carregando comentários…</div></div>${
+      !user ? '<div class="login-hint"><button data-a="login">Entre com Google</button> para comentar.</div>'
+      : bannedMe ? '<div class="login-hint">Sua conta não pode comentar.</div>'
+      : `<div class="reply"><img class="avatar" src="${esc(user.photoURL || '/icon.svg')}" alt="" referrerpolicy="no-referrer"><textarea maxlength="500" placeholder="Escreva um comentário…"></textarea><button class="btn primary" data-a="send">Enviar</button></div>`}</div>`;
+    const ta = slot.querySelector('textarea');
+    if (ta) ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendComment(el, id); } });
+    unsubC.get(id)?.();
+    unsubC.set(id, onSnapshot(query(collection(db, 'posts', id, 'comments'), orderBy('createdAt', 'asc'), limit(100)), (s) => {
+      const list = slot.querySelector('.list'); if (!list) return;
+      cmtN.set(id, s.size); paintCounts();
+      list.innerHTML = s.empty ? '<div class="muted">Seja o primeiro a comentar.</div>' : s.docs.map((d) => {
+        const c = d.data(), mine = user && c.uid === user.uid;
+        return `<div class="cmt"><img class="avatar" src="${esc(c.photo || '/icon.svg')}" alt="" referrerpolicy="no-referrer" onerror="this.src='/icon.svg'"><div class="bub">
+          <b>${esc(c.name || 'Usuário')}</b><small>${ago(c.createdAt?.toDate?.())}</small><div class="txt">${linkify(c.text)}</div>
+          ${mine || isAdmin ? `<button class="x" data-a="cdel" data-cid="${d.id}" aria-label="Apagar comentário"><svg class="i"><use href="#i-x"/></svg></button>` : ''}
+          ${isAdmin && !mine ? `<button class="x" style="right:30px" data-a="ban" data-uid="${esc(c.uid)}" aria-label="Bloquear pessoa"><svg class="i"><use href="#i-ban"/></svg></button>` : ''}
+        </div></div>`;
+      }).join('');
+    }, (e) => { const list = slot.querySelector('.list'); if (list) list.innerHTML = `<div class="muted">${esc(friendly(e))}</div>`; }));
+  }
+  function closeComments(el, id) { open.delete(id); unsubC.get(id)?.(); unsubC.delete(id); el.querySelector('.cmts-slot').innerHTML = ''; }
+  let lastSend = 0;
+  async function sendComment(el, id) {
+    const ta = el.querySelector('.reply textarea'); if (!ta) return;
+    const text = ta.value.trim(); if (!text) return;
+    if (Date.now() - lastSend < 8000) return toast('Calma! Espere alguns segundos entre comentários.');
+    lastSend = Date.now();
+    const btn = el.querySelector('[data-a=send]'); btn.disabled = true;
+    try {
+      await addDoc(collection(db, 'posts', id, 'comments'), { uid: user.uid, name: (user.displayName || 'Usuário').slice(0, 60), photo: (user.photoURL || '').slice(0, 500), text, createdAt: serverTimestamp() });
+      ta.value = '';
+    } catch (e) { toast(friendly(e)); lastSend = 0; }
+    btn.disabled = false;
+  }
+
+  // ------------------------------------------------ publicar (só administradores)
+  $('newText').addEventListener('input', () => { const n = $('newText').value.length; $('newCount').textContent = `${n}/4000`; $('newGo').disabled = !$('newText').value.trim(); });
+  $('newGo').onclick = async () => {
+    const text = $('newText').value.trim(); if (!text) return;
+    $('newGo').disabled = true;
+    try { await addDoc(collection(db, 'posts'), { text, pinned: $('newPin').checked, createdAt: serverTimestamp() }); $('newText').value = ''; $('newPin').checked = false; $('newCount').textContent = '0/4000'; toast('Publicado!'); }
+    catch (e) { toast(friendly(e)); $('newGo').disabled = false; }
+  };
+</script>
+</body>
+</html>
