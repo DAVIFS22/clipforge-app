@@ -1,13 +1,13 @@
 {
-    "versionCode":  12,
-    "versionName":  "2.6.0",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.0/ClipForge-2.6.0.apk",
-    "sha256":  "81ee385839793a5802f84c398e384db54ab9462725b75c4103a94e326794cd29",
+    "versionCode":  13,
+    "versionName":  "2.6.1",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.1/ClipForge-2.6.1.apk",
+    "sha256":  "06cfcfb8ca6675a5d5fa8cafb23224b4f2accaf674c445f600216fb6a1efcf96",
     "sizeBytes":  99841131,
-    "notes":  "Nova opção \u0027Cortar silêncios\u0027 (remove as pausas sem fala, corte mais dinâmico; opcional); idioma da fala escolhido por você (padrão português: a legenda nunca é traduzida sem você pedir); sino de avisos no topo; layout corrigido em celulares novos (sem espaço vazio no topo) e adaptado a tablets; nova fonte mais nítida; correções.",
+    "notes":  "Correção importante: vídeos do YouTube agora vêm sempre com o áudio ORIGINAL. Antes, em vídeos com dublagem automática do YouTube, o app podia pegar a faixa dublada (ex.: inglês) sem você pedir.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-06T00:51:04.9957550Z",
+    "publishedAt":  "2026-12-06T00:56:21.2869848Z",
     "platforms":  {
                       "windows":  {
                                       "version":  "1.0.0",
