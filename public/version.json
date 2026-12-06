@@ -18,6 +18,18 @@
                                       "mandatory":  false,
                                       "minWindows":  "10",
                                       "publishedAt":  "2026-12-06T01:24:13.4326408Z"
-                                  }
+                                  },
+                      "linux":  {
+                                    "version":  "1.0.0",
+                                    "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.0/ClipForge-1.0.0-x86_64.AppImage",
+                                    "urlTar":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.0/ClipForge-1.0.0-linux-x64.tar.gz",
+                                    "sha256":  "294dc7706e0884cf7c7ed72d42385dbd1036728a4bdbe3dc8b5aa7442940f44f",
+                                    "sizeBytes":  354138616,
+                                    "sha256Tar":  "0854a38ca45b3622cf409ef0423f7db2d10b3c2d7b7b81dee884e94e56658963",
+                                    "sizeBytesTar":  364472550,
+                                    "notes":  "Primeira versão do ClipForge para Linux: a mesma interface dos outros apps, transcrição offline, enquadramento no rosto, legendas karaokê, cortar silêncios, IAs grátis opcionais e atualização automática (AppImage).",
+                                    "mandatory":  false,
+                                    "publishedAt":  "2026-12-06T01:33:18.0195290Z"
+                                }
                   }
 }
