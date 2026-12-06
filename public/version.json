@@ -9,18 +9,6 @@
     "minAndroid":  10,
     "publishedAt":  "2026-12-06T16:18:17.1895686Z",
     "platforms":  {
-                      "linux":  {
-                                    "version":  "1.0.0",
-                                    "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.0/ClipForge-1.0.0-x86_64.AppImage",
-                                    "urlTar":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.0/ClipForge-1.0.0-linux-x64.tar.gz",
-                                    "sha256":  "294dc7706e0884cf7c7ed72d42385dbd1036728a4bdbe3dc8b5aa7442940f44f",
-                                    "sizeBytes":  354138616,
-                                    "sha256Tar":  "0854a38ca45b3622cf409ef0423f7db2d10b3c2d7b7b81dee884e94e56658963",
-                                    "sizeBytesTar":  364472550,
-                                    "notes":  "Primeira versão do ClipForge para Linux: a mesma interface dos outros apps, transcrição offline, enquadramento no rosto, legendas karaokê, cortar silêncios, IAs grátis opcionais e atualização automática (AppImage).",
-                                    "mandatory":  false,
-                                    "publishedAt":  "2026-12-06T01:33:18.0195290Z"
-                                },
                       "windows":  {
                                       "version":  "1.1.2",
                                       "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.2/ClipForge-Setup-1.1.2.exe",
@@ -30,6 +18,18 @@
                                       "mandatory":  false,
                                       "minWindows":  "10",
                                       "publishedAt":  "2026-12-06T16:21:59.3893589Z"
-                                  }
+                                  },
+                      "linux":  {
+                                    "version":  "1.0.1",
+                                    "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.1/ClipForge-1.0.1-x86_64.AppImage",
+                                    "urlTar":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.1/ClipForge-1.0.1-linux-x64.tar.gz",
+                                    "sha256":  "74a3f1a3fb586f3439bf33e2b3204a402ea74d34648ae4cdb5c4f40b9db39067",
+                                    "sizeBytes":  354142712,
+                                    "sha256Tar":  "8a1f7c49010ada29d6c411c14448e082c01827a4e9bfacd28104054af0afc7f1",
+                                    "sizeBytesTar":  364471946,
+                                    "notes":  "Novo botão amarelo \u0027Comunidade\u0027 nos Ajustes: abre o site da comunidade com avisos, novidades e guias.",
+                                    "mandatory":  false,
+                                    "publishedAt":  "2026-12-06T16:32:58.0068876Z"
+                                }
                   }
 }
