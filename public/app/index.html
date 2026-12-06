@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="engine.js?v=2026.12.5-ff6cc6"></script>
+<script type="module" src="engine.js?v=2026.12.5-607835"></script>
 
 <style>
   :root {
@@ -492,6 +492,16 @@
   .aviso .del:hover, .aviso .del:focus-visible { color: #fff; background: rgba(255,255,255,.08); }
   .aviso.gone { animation: aviso-out .32s var(--ease) forwards; pointer-events: none; }
   @keyframes aviso-out { to { opacity: 0; transform: translateX(40px) scale(.96); margin-bottom: -76px; } }
+  .aviso.upd { border-color: rgba(52,211,153,.4); background: linear-gradient(135deg, rgba(52,211,153,.10), rgba(52,211,153,.02) 60%), var(--surface2); }
+  .aviso.upd::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.07) 50%, transparent 65%); transform: translateX(-100%); animation: upd-shine 3.2s ease-in-out infinite 0.6s; pointer-events: none; }
+  .aviso.upd .lv { background: var(--ok-soft); color: #6ee7b7; }
+  .aviso.upd .lv svg.i { animation: spin 2.4s linear infinite; }
+  .aviso.upd.new::before { background: linear-gradient(180deg, #34d399, #10b981); }
+  .upd-go { margin-top: 10px; min-height: 40px; padding: 0 16px; font-size: .84rem; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 55%), #10b981; border-color: rgba(255,255,255,.18); box-shadow: 0 10px 22px -12px rgba(16,185,129,.9); }
+  .upd-go svg.i { width: 16px; height: 16px; animation: upd-bounce 1.6s ease-in-out infinite; }
+  .upd-ok { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .78rem; color: #6ee7b7; } .upd-ok svg.i { width: 14px; height: 14px; }
+  @keyframes upd-shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  @keyframes upd-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
   .avisos-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .avisos-h h2 { margin: 0; }
   .avisos-h .link { min-height: 36px; text-decoration: none; color: #fda4af; font-weight: 650; }
@@ -1452,6 +1462,7 @@
       $('updLater').classList.toggle('hidden', !!e.mandatory);
       document.querySelector('#upd .x').classList.toggle('hidden', !!e.mandatory);
       $('upd').classList.remove('hidden');
+      bellUpdate(e);
       return true;
     }
     if (e.type === 'updateProgress') { $('updBar').style.width = Math.round(e.fraction * 100) + '%'; $('updNotes').textContent = e.message; return true; }
@@ -1620,7 +1631,28 @@
 
   // ---------- avisos (announcements from the ClipForge team: maintenance, news…)
   const AVISOS_URL = DESK ? '/api/avisos' : 'https://clipforge-app-nine.vercel.app/avisos.json';
-  let avisos = [], avisosLoaded = false;
+  let avisos = [], avisosLoaded = false, remoteAvisos = [], updInfo = null;
+  const curVersion = () => String(call(U, 'currentVersion') || '').replace(/\s*\(.*$/, '');
+  const verOf = (a) => (/^upd-[a-z]+-(.+)$/.exec(a.id || '') || [])[1] || '';
+  const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+  /** The app found an update: put it in the bell too (with an "Atualizar agora" button), ringing it. */
+  function bellUpdate(e) {
+    updInfo = e;
+    mergeAvisos();
+    if (!readSet().has('upd-local-' + e.versionName)) { restart($('bellBtn'), 'ring'); }
+  }
+  function mergeAvisos() {
+    const hidden = hiddenSet();
+    let list = remoteAvisos.filter((a) => !hidden.has(a.id));
+    if (updInfo && !list.some((a) => verOf(a) === updInfo.versionName)) {
+      const id = 'upd-local-' + updInfo.versionName;
+      if (!hidden.has(id)) list.unshift({ id, title: `Nova versão ${updInfo.versionName} disponível`, message: updInfo.notes || 'Melhorias e correções.', level: 'ok', upd: updInfo.versionName, createdAt: new Date().toISOString() });
+    }
+    list.forEach((a) => { if (verOf(a)) a.upd = verOf(a); });
+    avisos = list; refreshBell();
+  }
+  // each platform only sees its own update notices (aviso.platform); general notices go to everyone
+  const PLATFORM = window.ClipForgeWeb ? 'ios' : DESK ? (/Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent) ? 'linux' : 'windows') : 'android';
   const readSet = () => { try { return new Set(JSON.parse(localStorage.getItem('cf_avisos_read') || '[]')); } catch { return new Set(); } };
   const hiddenSet = () => { try { return new Set(JSON.parse(localStorage.getItem('cf_avisos_hidden') || '[]')); } catch { return new Set(); } };
   const saveHidden = (set) => { try { localStorage.setItem('cf_avisos_hidden', JSON.stringify([...set].slice(-300))); } catch {} };
@@ -1636,10 +1668,10 @@
       const j = await r.json();
       const now = Date.now();
       const hidden = hiddenSet();
-      const list = (j.avisos || []).filter((a) => a && a.id && a.title && !hidden.has(a.id) && (!a.expiresAt || Date.parse(a.expiresAt) > now)).sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
+      const list = (j.avisos || []).filter((a) => a && a.id && a.title && !hidden.has(a.id) && (!a.platform || a.platform === PLATFORM) && (!a.expiresAt || Date.parse(a.expiresAt) > now)).sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
       const read = readSet();
       const fresh = list.filter((a) => !read.has(a.id) && !avisos.some((x) => x.id === a.id));
-      avisos = list; refreshBell();
+      remoteAvisos = list; mergeAvisos();
       if (fresh.length && avisosLoaded !== null) {
         const b = $('bellBtn'); restart(b, 'ring');
         if (avisosLoaded || fresh.some((a) => a.level === 'warn' || a.level === 'alert')) toast(`Novo aviso: ${fresh[0].title}`, 5000, fresh[0].level === 'ok' ? 'ok' : 'info');
@@ -1657,13 +1689,24 @@
     else { b.classList.remove('pop'); b.classList.add('out'); setTimeout(() => { if (!bellCount) b.classList.add('hidden'); }, 260); }
     bellCount = n;
   }
+  function updAction(a) {
+    if (!a.upd) return '';
+    const cur = curVersion();
+    if (cur && !newer(a.upd, cur)) return '<span class="upd-ok"><svg class="i"><use href="#i-check"/></svg>Você já está nesta versão</span>';
+    return `<button class="primary upd-go" data-upd="1"><svg class="i"><use href="#i-down"/></svg>Atualizar agora</button>`;
+  }
   function openAvisos() {
     const read = readSet();
     const icon = { warn: 'alert', alert: 'alert', ok: 'check', info: 'info' };
-    const body = avisos.length ? `<div class="avisos">${avisos.map((a, i) => `<div class="aviso ${esc(a.level || 'info')} ${read.has(a.id) ? '' : 'new'}" style="--i:${Math.min(i, 8)}"><span class="lv"><svg class="i"><use href="#i-${icon[a.level] || 'info'}"/></svg></span><div><b>${esc(a.title)}${read.has(a.id) ? '' : '<span class="nv">NOVO</span>'}</b>${a.message ? `<p>${esc(a.message)}</p>` : ''}<small>${a.createdAt ? ago(Date.parse(a.createdAt)) : ''}</small></div><button class="del" data-del="${esc(a.id)}" aria-label="Apagar este aviso"><svg class="i"><use href="#i-x"/></svg></button></div>`).join('')}</div>`
+    const body = avisos.length ? `<div class="avisos">${avisos.map((a, i) => `<div class="aviso ${esc(a.level || 'info')} ${read.has(a.id) ? '' : 'new'} ${a.upd ? 'upd' : ''}" style="--i:${Math.min(i, 8)}"><span class="lv"><svg class="i"><use href="#i-${a.upd ? 'refresh' : icon[a.level] || 'info'}"/></svg></span><div><b>${esc(a.title)}${read.has(a.id) ? '' : '<span class="nv">NOVO</span>'}</b>${a.message ? `<p>${esc(a.message)}</p>` : ''}<small>${a.createdAt ? ago(Date.parse(a.createdAt)) : ''}</small>${updAction(a)}</div><button class="del" data-del="${esc(a.id)}" aria-label="Apagar este aviso"><svg class="i"><use href="#i-x"/></svg></button></div>`).join('')}</div>`
       : '<div class="empty" style="padding:24px 8px"><div class="ic"><svg class="i"><use href="#i-bell"/></svg></div><p class="muted">Nenhum aviso no momento.</p></div>';
     const b = openSheet(`<div class="avisos-h"><h2>Avisos</h2>${avisos.length > 1 ? '<button class="link" data-a="all">Apagar todos</button>' : ''}</div>${body}<div class="btns"><button class="primary" data-a="ok">Fechar</button></div>`);
     b.querySelector('[data-a=ok]').onclick = closeSheet;
+    b.querySelectorAll('[data-upd]').forEach((x) => x.onclick = () => {
+      closeSheet();
+      if (updInfo && has(U, 'install')) { $('upd').classList.remove('hidden'); startUpdate(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else checkUpdates();   // not downloaded yet: look for it (the banner appears with the button)
+    });
     const hide = (ids) => {
       const h = hiddenSet(); ids.forEach((id) => h.add(id)); saveHidden(h);
       avisos = avisos.filter((a) => !ids.includes(a.id)); refreshBell();
