@@ -1,13 +1,13 @@
 {
-    "versionCode":  11,
-    "versionName":  "2.5.1",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.5.1/ClipForge-2.5.1.apk",
-    "sha256":  "8669753ff6a641381ac6e9ecdbb25e3224c7b4183bdc0c735f6e4541c530f483",
-    "sizeBytes":  99487173,
-    "notes":  "Quando nenhum clipe consegue ser gerado, o app agora explica o motivo em vez de mostrar \u0027Clipes prontos\u0027; pequenos refinamentos na interface. Novo: ClipForge para Windows, baixe no site.",
+    "versionCode":  12,
+    "versionName":  "2.6.0",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.0/ClipForge-2.6.0.apk",
+    "sha256":  "81ee385839793a5802f84c398e384db54ab9462725b75c4103a94e326794cd29",
+    "sizeBytes":  99841131,
+    "notes":  "Nova opção \u0027Cortar silêncios\u0027 (remove as pausas sem fala, corte mais dinâmico; opcional); idioma da fala escolhido por você (padrão português: a legenda nunca é traduzida sem você pedir); sino de avisos no topo; layout corrigido em celulares novos (sem espaço vazio no topo) e adaptado a tablets; nova fonte mais nítida; correções.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-05T16:35:17.6760483Z",
+    "publishedAt":  "2026-12-06T00:51:04.9957550Z",
     "platforms":  {
                       "windows":  {
                                       "version":  "1.0.0",
