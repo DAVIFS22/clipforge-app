@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="engine.js?v=2026.12.5-607835"></script>
+<script type="module" src="engine.js?v=2026.12.6-0546cf"></script>
 
 <style>
   :root {
@@ -459,6 +459,14 @@
   h1 { background: linear-gradient(180deg, #fff, #d4d4d8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 
+  /* ---------- botão amarelo "Comunidade" (Ajustes) */
+  .community { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; justify-content: flex-start; min-height: 76px; padding: 14px 16px; margin: 12px 0 2px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(251,191,36,.22), rgba(245,158,11,.10) 60%), var(--surface); border: 1px solid rgba(251,191,36,.5); color: #fff; overflow: hidden; }
+  .community::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.08) 50%, transparent 65%); transform: translateX(-100%); animation: comm-shine 4.5s ease-in-out infinite 1s; pointer-events: none; }
+  .community .ci { width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(140deg, #fde047, #fbbf24 55%, #f59e0b); color: #1a1205; box-shadow: 0 10px 22px -10px rgba(245,158,11,.9); }
+  .community .ct { flex: 1; min-width: 0; } .community .ct b { display: block; font-size: 1rem; color: #fde68a; } .community .ct small { display: block; color: #fef3c7; opacity: .8; font-size: .8rem; font-weight: 500; margin-top: 2px; }
+  .community .go { color: #fbbf24; }
+  @keyframes comm-shine { 0%, 65% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
   /* ---------- avisos (bell) */
   .bell { position: relative; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid var(--line2); color: #d4d4d8; order: 9; overflow: visible;
     transition: background-color .25s, border-color .25s, color .25s, transform .15s var(--ease); }
@@ -589,6 +597,7 @@
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.2c1.6.6 2.7 2.2 3 4.8"/></symbol>
     <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></symbol>
   </defs>
 </svg>
@@ -801,6 +810,11 @@
   <!-- ================= TAB: AJUSTES ================= -->
   <section id="tab-settings" class="hidden">
     <h1>Ajustes</h1>
+    <button class="community" onclick="openCommunity()" aria-label="Abrir a comunidade do ClipForge">
+          <span class="ci"><svg class="i"><use href="#i-users"/></svg></span>
+          <span class="ct"><b>Comunidade</b><small>Avisos oficiais, novidades e dicas do ClipForge</small></span>
+          <svg class="i go"><use href="#i-ext"/></svg>
+        </button>
     <div class="sgrid" style="margin-top:12px">
       <div class="col">
         <div class="card">
@@ -1449,6 +1463,10 @@
 
   // ---------- updates
   function updLater() { call(U, 'later'); $('upd').classList.add('hidden'); }
+  function openCommunity() {
+    if (has(L, 'openCommunity')) call(L, 'openCommunity');
+    else window.open('https://clipforge-app-nine.vercel.app/comunidade', '_blank', 'noopener');
+  }
   function checkUpdates() { if (!has(U, 'checkNow')) return toast('Atualizações indisponíveis nesta versão.'); call(U, 'checkNow'); toast('Verificando atualizações…'); }
   function openConnect() { if (has(A, 'openConnect')) call(A, 'openConnect'); else toast('Conexão com o PC indisponível.'); }
   function startUpdate() {
