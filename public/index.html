@@ -22,7 +22,7 @@
   html { scroll-behavior: smooth; }
   @font-face { font-family: "Inter"; src: url("/app/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
-  body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }
   a { color: inherit; }
   svg.i { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left)); }
@@ -105,6 +105,7 @@
   .cdot { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 0 rgba(251,191,36,.6); animation: cdot 2s ease-out infinite; }
   @keyframes cdot { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(251,191,36,0); } }
   @media (max-width: 640px) { .links a.comm-link { display: inline-flex !important; padding: 8px 8px; } }
+  @media (max-width: 370px) { .logo b { display: none; } .links a.cta { padding: 8px 11px; } }
   .paused, .paused *, .sc:not(.on) * { animation-play-state: paused !important; }
   .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
@@ -380,6 +381,7 @@
   .float.fa { left: -2%; top: 18%; color: #6ee7b7; } .float.fb { right: -4%; bottom: 20%; color: #d8b4fe; }
   .float.swap { opacity: 0; transform: translateY(8px) scale(.95); }
   @media (min-width: 561px) { .float.fa { left: auto; right: calc(50% + 128px); } .float.fb { right: auto; left: calc(50% + 128px); } }
+  @media (min-width: 900px) and (max-width: 1239px) { .float.fa { right: auto; left: 0; } .float.fb { left: auto; right: 0; } }
   @media (max-width: 560px) { .stage { padding: 30px 0 34px; } .float { font-size: .74rem; padding: 7px 11px; } .float.fa { left: 0; top: 0; } .float.fb { right: 0; bottom: 4px; } }
 
   /* step rail under the phone */
@@ -388,8 +390,8 @@
   .rail .ttl em { font-style: normal; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(244,63,94,.14); border: 1px solid rgba(244,63,94,.35); color: #fda4af; font-variant-numeric: tabular-nums; }
   .rail .dsc { color: var(--muted); font-size: .87rem; line-height: 1.5; min-height: 3em; margin: 6px 0 12px; }
   .rail .ttl, .rail .dsc { transition: opacity .3s, transform .4s var(--ease); } .rail.chg .ttl, .rail.chg .dsc { opacity: 0; transform: translateY(4px); }
-  .rail .dots { display: flex; gap: 6px; justify-content: center; }
-  .rail .dots button { position: relative; width: 30px; height: 6px; padding: 0; border: 0; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; cursor: pointer; }
+  .rail .dots { display: flex; gap: 6px; justify-content: center; padding: 12px 0; }
+  .rail .dots button { position: relative; width: 30px; height: 6px; padding: 0; border: 0; border-radius: 6px; background: rgba(255,255,255,.12); cursor: pointer; }
   .rail .dots button::before { content: ''; position: absolute; inset: -12px 0; }
   .rail .dots button i { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #fb7185, #f97316); border-radius: 6px; }
   .rail .dots button.done i { transform: none; }
