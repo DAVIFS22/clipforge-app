@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="engine.js?v=2026.12.6-0546cf"></script>
+<script type="module" src="engine.js?v=2026.12.9-0722dd"></script>
 
 <style>
   :root {
@@ -1465,7 +1465,7 @@
   function updLater() { call(U, 'later'); $('upd').classList.add('hidden'); }
   function openCommunity() {
     if (has(L, 'openCommunity')) call(L, 'openCommunity');
-    else window.open('https://clipforge-app-nine.vercel.app/comunidade', '_blank', 'noopener');
+    else window.open('https://clipforge-comunidade.vercel.app/', '_blank', 'noopener');
   }
   function checkUpdates() { if (!has(U, 'checkNow')) return toast('Atualizações indisponíveis nesta versão.'); call(U, 'checkNow'); toast('Verificando atualizações…'); }
   function openConnect() { if (has(A, 'openConnect')) call(A, 'openConnect'); else toast('Conexão com o PC indisponível.'); }
