@@ -9,18 +9,6 @@
     "minAndroid":  10,
     "publishedAt":  "2026-12-10T13:54:53.7442842Z",
     "platforms":  {
-                      "linux":  {
-                                    "version":  "1.1.2",
-                                    "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.2/ClipForge-1.1.2-x86_64.AppImage",
-                                    "urlTar":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.2/ClipForge-1.1.2-linux-x64.tar.gz",
-                                    "sha256":  "595b02d2c9fcefcccb8e03f1dd71c837fa0c1bbf14ef7a413bf9cc721b65256c",
-                                    "sizeBytes":  354355704,
-                                    "sha256Tar":  "81c507cfe2bc749d82aac38341cda7bcd73a229aef13fd3ffef0c9122794d138",
-                                    "sizeBytesTar":  364615261,
-                                    "notes":  "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
-                                    "mandatory":  false,
-                                    "publishedAt":  "2026-12-10T13:37:35.0473216Z"
-                                },
                       "windows":  {
                                       "version":  "1.2.3",
                                       "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.3/ClipForge-Setup-1.2.3.exe",
@@ -30,6 +18,18 @@
                                       "mandatory":  false,
                                       "minWindows":  "10",
                                       "publishedAt":  "2026-12-10T13:59:45.7976188Z"
-                                  }
+                                  },
+                      "linux":  {
+                                    "version":  "1.1.3",
+                                    "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.3/ClipForge-1.1.3-x86_64.AppImage",
+                                    "urlTar":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.3/ClipForge-1.1.3-linux-x64.tar.gz",
+                                    "sha256":  "14c8e88e388be15a0b1b9bcbfff413f76afacb45fb8ef00e3cf0008f848bd166",
+                                    "sizeBytes":  354355704,
+                                    "sha256Tar":  "75fe6a38b76efb99d16019193d683f4516fc9727a624dc64f3f476898a4d5a5c",
+                                    "sizeBytesTar":  364610967,
+                                    "notes":  "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
+                                    "mandatory":  false,
+                                    "publishedAt":  "2026-12-10T14:11:21.8924881Z"
+                                }
                   }
 }
