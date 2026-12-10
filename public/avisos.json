@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-linux-1.1.0",
+      "title": "Nova versão 1.1.0 para Linux disponível",
+      "message": "Nova qualidade Ultra (4K) com filtros de nitidez, reduÃ§Ã£o de ruÃ­do e cor; cÃ¢mera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick alÃ©m de YouTube e Twitch; chaves das IAs grÃ¡tis mais estÃ¡veis; sino e animaÃ§Ãµes melhores; muitas correÃ§Ãµes de bugs e mais velocidade.",
+      "level": "ok",
+      "platform": "linux",
+      "createdAt": "2026-12-10T01:47:04.842Z",
+      "expiresAt": "2026-12-17T01:47:04.842Z"
+    },
+    {
       "id": "upd-windows-1.2.0",
       "title": "Nova versão 1.2.0 para Windows disponível",
       "message": "Nova qualidade Ultra (4K) com filtros de nitidez, reduÃ§Ã£o de ruÃ­do e cor; cÃ¢mera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick alÃ©m de YouTube e Twitch; chaves das IAs grÃ¡tis mais estÃ¡veis; sino e animaÃ§Ãµes melhores; muitas correÃ§Ãµes de bugs e mais velocidade.",
@@ -17,15 +26,6 @@
       "platform": "android",
       "createdAt": "2026-12-10T01:33:36.172Z",
       "expiresAt": "2026-12-17T01:33:36.172Z"
-    },
-    {
-      "id": "upd-linux-1.0.1",
-      "title": "Nova versão 1.0.1 para Linux disponível",
-      "message": "Novo botão amarelo 'Comunidade' nos Ajustes: abre o site da comunidade com avisos, novidades e guias.",
-      "level": "ok",
-      "platform": "linux",
-      "createdAt": "2026-12-06T16:33:30.679Z",
-      "expiresAt": "2026-12-13T16:33:30.679Z"
     },
     {
       "id": "amxc127ft",
