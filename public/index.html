@@ -10,6 +10,7 @@
 <meta property="og:description" content="Vídeos longos viram clipes com legenda e enquadramento automático. Grátis.">
 <meta property="og:image" content="/icon.svg">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/app/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -19,9 +20,12 @@
     color-scheme: dark;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
-  @font-face { font-family: "Inter"; src: url("/app/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  /* "optional": no late font swap = no full-page relayout and no text jump; the metric-matched fallback keeps the same rhythm */
+  @font-face { font-family: "Inter"; src: url("/app/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: optional; }
+  @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Roboto"), local("Helvetica"); ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%; size-adjust: 107.1%; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
   html, body { overflow-x: clip; }
   a { color: inherit; }
   svg.i { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -29,18 +33,25 @@
 
   /* ambient background */
   .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .32; background-image: radial-gradient(closest-side, currentColor, transparent) !important; will-change: transform; }
-  .amb i:nth-child(1) { left: -20vmax; top: -40vmax; color: #f43f5e; animation: d1 24s ease-in-out infinite alternate; }
-  .amb i:nth-child(2) { right: -25vmax; top: -30vmax; color: #8b5cf6; opacity: .24; animation: d2 28s ease-in-out infinite alternate; }
-  .amb i:nth-child(3) { left: 20vmax; top: 60vh; color: #f97316; opacity: .12; animation: d1 30s ease-in-out infinite alternate-reverse; }
+  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .32; background-image: radial-gradient(closest-side, currentColor, transparent); }
+  .amb i:nth-child(1) { left: -20vmax; top: -40vmax; color: #f43f5e; }
+  .amb i:nth-child(2) { right: -25vmax; top: -30vmax; color: #8b5cf6; opacity: .24; }
+  .amb i:nth-child(3) { left: 20vmax; top: 60vh; color: #f97316; opacity: .12; }
+  /* drifting blobs only where there is GPU headroom (big screens, mouse); phones get a static glow */
+  @media (min-width: 900px) and (hover: hover) {
+    .amb i { will-change: transform; }
+    .amb i:nth-child(1) { animation: d1 24s ease-in-out infinite alternate; }
+    .amb i:nth-child(2) { animation: d2 28s ease-in-out infinite alternate; }
+    .amb i:nth-child(3) { animation: d1 30s ease-in-out infinite alternate-reverse; }
+  }
   @keyframes d1 { to { transform: translate(14vmax, 8vmax) scale(1.1); } }
   @keyframes d2 { to { transform: translate(-12vmax, 12vmax) scale(.9); } }
 
   /* nav */
   nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,15,.72); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid transparent; transition: border-color .3s; }
   nav.scrolled { border-bottom-color: var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; padding-top: env(safe-area-inset-top); }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(64px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
   .logo span { color: #fb7185; }
   .links { display: flex; gap: 4px; align-items: center; }
   .links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 600; padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
@@ -56,7 +67,7 @@
   .btn.primary { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), var(--accent); border-color: rgba(255,255,255,.2);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 32px -12px rgba(244,63,94,.85); }
   .btn.primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -12px rgba(244,63,94,1); }
-  .btn.primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 3.4s var(--ease) infinite 1.2s; }
+  #heroDl::after, .mbar .btn::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 3.4s var(--ease) infinite 1.2s; }
   .btn.ghost { background: rgba(255,255,255,.06); border-color: var(--line2); }
   .btn.ghost:hover { background: rgba(255,255,255,.1); }
   .btn.off { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--muted); cursor: default; }
@@ -75,10 +86,15 @@
   .lead { font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6; color: var(--muted); margin: 0 0 24px; max-width: 560px; }
   .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 480px) { .hero .acts .btn { width: 100%; } }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; min-height: 28px; }
+  .chip.ph { color: transparent; background: rgba(255,255,255,.035); }
   .chip { padding: 5px 11px; border-radius: 999px; font-size: .78rem; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: #d4d4d8; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
+  .hero .reveal { opacity: 1; transform: none; transition: none; animation: heroIn .8s var(--ease) both; animation-delay: var(--hd, 0ms); }
+  .hero h1.reveal, .hero .lead.reveal { animation-name: heroUp; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes heroUp { from { transform: translateY(12px); } }
 
   /* ================= hero demo: a working ClipForge phone ================= */
   .demo { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
@@ -106,7 +122,7 @@
   @keyframes cdot { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(251,191,36,0); } }
   @media (max-width: 640px) { .links a.comm-link { display: inline-flex !important; padding: 8px 8px; } }
   @media (max-width: 370px) { .logo b { display: none; } .links a.cta { padding: 8px 11px; } }
-  .paused, .paused *, .sc:not(.on) * { animation-play-state: paused !important; }
+  .paused, .paused *, .paused *::before, .paused *::after, .sc:not(.on) * { animation-play-state: paused !important; }
   .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
   /* status bar, app bar, tab bar, finger, notification */
@@ -150,6 +166,7 @@
   /* scenes */
   .sc { position: absolute; inset: 22cqw 0 0; padding: 2cqw 5cqw 22cqw; opacity: 0; transform: translateX(42%) scale(.96); transition: transform .75s var(--ease), opacity .45s ease; pointer-events: none; }
   .sc.on { opacity: 1; transform: none; }
+  .sc:not(.on):not(.out) { content-visibility: hidden; }
   .sc.out { opacity: 0; transform: translateX(-30%) scale(.92); }
   .sc.notr, .sc.notr * { transition: none !important; }
   .sc.full { inset: 0; padding: 0; z-index: 40; overflow: hidden; border-radius: 10cqw; transform: scale(.5) translateY(-12%); }
@@ -380,9 +397,9 @@
   .float svg.i { width: 16px; height: 16px; }
   .float.fa { left: -2%; top: 18%; color: #6ee7b7; } .float.fb { right: -4%; bottom: 20%; color: #d8b4fe; }
   .float.swap { opacity: 0; transform: translateY(8px) scale(.95); }
-  @media (min-width: 561px) { .float.fa { left: auto; right: calc(50% + 128px); } .float.fb { right: auto; left: calc(50% + 128px); } }
+  @media (min-width: 800px) { .float.fa { left: auto; right: calc(50% + 128px); } .float.fb { right: auto; left: calc(50% + 128px); } }
   @media (min-width: 900px) and (max-width: 1239px) { .float.fa { right: auto; left: 0; } .float.fb { left: auto; right: 0; } }
-  @media (max-width: 560px) { .stage { padding: 30px 0 34px; } .float { font-size: .74rem; padding: 7px 11px; } .float.fa { left: 0; top: 0; } .float.fb { right: 0; bottom: 4px; } }
+  @media (max-width: 799px) { .stage { padding: 30px 0 34px; } .float { font-size: .74rem; padding: 7px 11px; } .float.fa { left: 0; top: 0; } .float.fb { right: 0; bottom: 4px; } }
 
   /* step rail under the phone */
   .rail { width: min(100%, 440px); text-align: center; }
@@ -390,15 +407,17 @@
   .rail .ttl em { font-style: normal; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(244,63,94,.14); border: 1px solid rgba(244,63,94,.35); color: #fda4af; font-variant-numeric: tabular-nums; }
   .rail .dsc { color: var(--muted); font-size: .87rem; line-height: 1.5; min-height: 3em; margin: 6px 0 12px; }
   .rail .ttl, .rail .dsc { transition: opacity .3s, transform .4s var(--ease); } .rail.chg .ttl, .rail.chg .dsc { opacity: 0; transform: translateY(4px); }
-  .rail .dots { display: flex; gap: 6px; justify-content: center; padding: 12px 0; }
-  .rail .dots button { position: relative; width: 30px; height: 6px; padding: 0; border: 0; border-radius: 6px; background: rgba(255,255,255,.12); cursor: pointer; }
-  .rail .dots button::before { content: ''; position: absolute; inset: -12px 0; }
-  .rail .dots button i { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #fb7185, #f97316); border-radius: 6px; }
+  .rail .dots { display: flex; gap: 6px; justify-content: center; min-height: 30px; }
+  @media (max-width: 400px) { .rail .dsc { min-height: 4.5em; } }
+  /* 30px-tall hit area, 6px visible track */
+  .rail .dots button { position: relative; width: 30px; height: 30px; padding: 12px 0; border: 0; border-radius: 6px; background: rgba(255,255,255,.12) content-box; cursor: pointer; }
+  .rail .dots button:focus-visible { outline: 2px solid #fb7185; outline-offset: 2px; }
+  .rail .dots button i { position: absolute; inset: 12px 0; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #fb7185, #f97316); border-radius: 6px; }
   .rail .dots button.done i { transform: none; }
   .rail .dots button.on i { animation: dotfill var(--d, 4s) linear both; }
   .rail.paused .dots button.on i { animation-play-state: paused; }
   @keyframes dotfill { to { transform: none; } }
-  @media (max-width: 380px) { .rail .dots button { width: 24px; } }
+  @media (max-width: 380px) { .rail .dots { gap: 4px; } .rail .ttl { font-size: .94rem; gap: 6px; } }
 
   /* ================= "Veja funcionando": horizontal → vertical ================= */
   .ba { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 26px); }
@@ -440,26 +459,30 @@
 
   /* sections */
   section.sec { padding: clamp(40px, 7vw, 88px) 0; }
-  .paused, .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
-  #recursos, #instalar, #novidades { content-visibility: auto; contain-intrinsic-size: auto 800px; }
   /* comunidade (prévia na página inicial) */
   .comm { display: grid; gap: 14px; }
   @media (min-width: 900px) { .comm { grid-template-columns: 1fr 1fr; } }
-  .cpost { padding: 18px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: transform .25s var(--ease), border-color .25s; }
+  .cpost { min-height: 208px; padding: 18px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: transform .25s var(--ease), border-color .25s; }
   .cpost:hover { transform: translateY(-3px); border-color: rgba(244,63,94,.4); }
   .cpost .who { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .92rem; }
   .cpost .who img { width: 34px; height: 34px; border-radius: 10px; }
   .cpost .who small { color: var(--dim); font-weight: 500; }
   .cpost .vf { width: 16px; height: 16px; color: #38bdf8; }
-  .cpost p { margin: 0; color: #d4d4d8; line-height: 1.6; font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .cpost p { margin: 0; color: #d4d4d8; line-height: 1.6; font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; min-height: 6.4em; }
   .cpost .st { display: flex; gap: 14px; color: var(--muted); font-size: .82rem; margin-top: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cpost .st span { display: inline-flex; align-items: center; gap: 5px; } .cpost .st svg.i { width: 16px; height: 16px; }
+  .cpost.sk { pointer-events: none; }
+  .cpost.sk i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,.06); }
+  .cpost.sk i:first-child { width: 42%; height: 16px; margin-bottom: 6px; } .cpost.sk i:last-child { width: 64%; }
   .comm-cta { display: flex; justify-content: center; margin-top: 18px; }
+  .btn.amber { background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,0) 55%), #f59e0b; border-color: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 32px -12px rgba(245,158,11,.85); color: #1a1205; }
+  .btn.amber:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -12px rgba(245,158,11,1); }
   .official { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font-size: .82rem; font-weight: 650; color: #6ee7b7; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.25); margin-top: 18px; }
   .official svg.i { width: 16px; height: 16px; }
   footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); width: 100%; }
   footer h4 { margin: 0 0 10px; color: #fff; font-size: .85rem; }
-  footer .cols a { display: block; padding: 4px 0; }
+  footer .cols a { display: block; padding: 7px 0; }
   footer .base { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
   .sec-h { text-align: center; max-width: 640px; margin: 0 auto clamp(24px, 4vw, 44px); }
   .sec-h .k { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fb7185; }
@@ -505,6 +528,7 @@
   .feat p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
   .steps3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: s; }
   .steps3 .card { padding-top: 22px; }
+  .steps3 h3 { margin: 0 0 6px; font-size: 1.02rem; } .steps3 p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
   .steps3 .n { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: linear-gradient(140deg, #fb7185, #f97316); margin-bottom: 12px; }
 
   /* tabs (install guide) */
@@ -549,7 +573,7 @@
   .mbar.show { transform: none; }
   .mbar .btn { width: 100%; }
   @media (max-width: 760px) { .mbar { display: block; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -603,7 +627,7 @@
           <a class="btn primary" id="heroDl" href="#baixar"><svg class="i"><use href="#i-down"/></svg><span class="tx"><span id="heroDlT">Baixar grátis</span><small id="heroDlS">Android, Windows, Linux e iPhone</small></span></a>
           <a class="btn ghost" href="#baixar">Todas as plataformas</a>
         </div>
-        <div class="meta reveal" id="meta"></div>
+        <div class="meta reveal" id="meta"><span class="chip ph" aria-hidden="true">Versão 0.0.0</span><span class="chip ph" aria-hidden="true">00 de dez. de 0000</span><span class="chip">Sem anúncios</span><span class="chip">Em português</span></div>
       </div>
       <div class="demo reveal">
         <div class="stage" id="stage">
@@ -621,7 +645,7 @@
                 <p class="xs rv" style="--d:.06s">Escolha um vídeo longo. O resto é automático.</p>
                 <div class="xc pick rv" style="--d:.12s"><b class="ic"><svg class="i"><use href="#i-img"/></svg></b><div><strong>Escolher vídeo</strong><small>Da galeria ou dos arquivos</small></div></div>
                 <div class="or rv" style="--d:.16s">ou cole um link</div>
-                <div class="url rv" style="--d:.2s"><svg class="i"><use href="#i-link"/></svg><span class="ph">YouTube, Twitch…</span><span class="ty mono"><span>youtu.be/podcast-ep142</span></span><em>Colar</em></div>
+                <div class="url rv" style="--d:.2s"><svg class="i"><use href="#i-link"/></svg><span class="ph">YouTube, Twitch, Kick…</span><span class="ty mono"><span>youtu.be/podcast-ep142</span></span><em>Colar</em></div>
                 <div class="xc prev"><div class="th" data-st="duo"><s>1:42:10</s></div><div class="pm"><strong>Podcast #142 · Como tudo começou</strong><small>YouTube · 1:42:10</small><div class="dl"><i></i></div></div></div>
                 <div class="xbtn go">Continuar</div>
               </div>
@@ -718,7 +742,7 @@
             </div>
             <div class="glare"></div>
           </div>
-          <div class="float fa" id="fa"><svg class="i"><use href="#i-link"/></svg><span>YouTube, Twitch ou galeria</span></div>
+          <div class="float fa" id="fa"><svg class="i"><use href="#i-link"/></svg><span>YouTube, Twitch, Kick ou galeria</span></div>
           <div class="float fb" id="fb"><svg class="i"><use href="#i-spark"/></svg><span>Tudo automático</span></div>
         </div>
         <div class="rail" id="rail">
@@ -736,7 +760,7 @@
       <div class="ba reveal" id="ba" role="img" aria-label="Comparação: vídeo horizontal original e o clipe vertical gerado, com o enquadramento seguindo quem fala e legenda palavra por palavra">
         <div class="ba-col src">
           <div class="ba-lab"><span><b>Original</b> · 16:9</span><span class="live mono" id="baTime">12:04</span></div>
-          <div class="ba-frame src"><div class="ba-stage" id="baSrc"></div><i class="ba-face"><b>Ana</b></i><i class="ba-face"><b>Bruno</b></i><div class="ba-crop"></div></div>
+          <div class="ba-frame src"><div class="ba-stage" id="baSrc"></div><i class="ba-face" style="left:27%"><b>Ana</b></i><i class="ba-face" style="left:71%"><b>Bruno</b></i><div class="ba-crop"></div></div>
           <div class="ba-tr" id="baTr" aria-hidden="true"></div>
         </div>
         <div class="ba-mid" aria-hidden="true"><span class="arr"><svg class="i"><use href="#i-arrow"/></svg></span>ClipForge</div>
@@ -793,8 +817,8 @@
   <section class="sec" id="comunidade">
     <div class="wrap">
       <div class="sec-h reveal"><span class="k" style="color:#fbbf24">Comunidade</span><h2>Novidades direto do time</h2><p>Avisos oficiais, dicas e lançamentos. Curta e comente com a comunidade.</p></div>
-      <div class="comm" id="commList"><div class="card cpost reveal"><p class="muted">Carregando publicações…</p></div></div>
-      <div class="comm-cta reveal"><a class="btn primary" href="https://clipforge-comunidade.vercel.app/" style="background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%),#f59e0b;box-shadow:0 14px 32px -12px rgba(245,158,11,.85);color:#1a1205"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
+      <div class="comm" id="commList" aria-busy="true"><div class="card cpost sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="card cpost sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="comm-cta reveal"><a class="btn amber" href="https://clipforge-comunidade.vercel.app/"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
     </div>
   </section>
 
@@ -805,7 +829,7 @@
         <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-spark"/></svg></div><h3>Escolhe os melhores momentos</h3><p>Analisa a fala, os ganchos e a energia do áudio para achar os trechos com mais chance de prender a atenção.</p></div>
         <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-cc"/></svg></div><h3>Legendas animadas</h3><p>Transcrição automática em português com legendas palavra por palavra no estilo karaokê, caixa ou limpa.</p></div>
         <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-face"/></svg></div><h3>Enquadramento automático</h3><p>Segue o rosto de quem está falando e corta para 9:16, 4:5, 1:1 ou 16:9 sem perder ninguém.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-link"/></svg></div><h3>Links do YouTube e Twitch</h3><p>Cole o link de um vídeo, VOD ou clipe e o app baixa e corta. Também aceita vídeos da galeria.</p></div>
+        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-link"/></svg></div><h3>Links do YouTube, Twitch e Kick</h3><p>Cole o link de um vídeo, VOD ou clipe e o app baixa e corta. Também aceita vídeos da galeria.</p></div>
         <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-grid"/></svg></div><h3>Até 100 clipes por vídeo</h3><p>De 3 a 100 clipes, sem repetir trechos, em 720p, 1080p ou na qualidade máxima do original.</p></div>
         <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-cut"/></svg></div><h3>Cortar silêncios</h3><p>Novo: remove as pausas sem fala de dentro de cada clipe. O corte fica mais rápido e dinâmico, e a legenda acompanha.</p></div>
         <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-refresh"/></svg></div><h3>12 IAs grátis em rodízio</h3><p>Groq, Gemini, Cerebras e outras: quando uma chega no limite do plano grátis, a próxima assume sozinha.</p></div>
@@ -818,9 +842,9 @@
     <div class="wrap">
       <div class="sec-h reveal"><span class="k">Como funciona</span><h2>Três passos, zero edição</h2></div>
       <div class="steps3">
-        <div class="card reveal"><div class="n">1</div><h3 style="margin:0 0 6px">Escolha o vídeo</h3><p class="muted" style="margin:0;color:var(--muted);line-height:1.55">Da galeria ou colando um link do YouTube ou da Twitch.</p></div>
-        <div class="card reveal"><div class="n">2</div><h3 style="margin:0 0 6px">Ajuste do seu jeito</h3><p style="margin:0;color:var(--muted);line-height:1.55">Quantidade, duração, formato, qualidade e estilo da legenda.</p></div>
-        <div class="card reveal"><div class="n">3</div><h3 style="margin:0 0 6px">Poste</h3><p style="margin:0;color:var(--muted);line-height:1.55">Assista, baixe para a galeria ou compartilhe direto nas redes.</p></div>
+        <div class="card reveal"><div class="n">1</div><h3>Escolha o vídeo</h3><p>Da galeria ou colando um link do YouTube, da Twitch ou da Kick.</p></div>
+        <div class="card reveal"><div class="n">2</div><h3>Ajuste do seu jeito</h3><p>Quantidade, duração, formato, qualidade e estilo da legenda.</p></div>
+        <div class="card reveal"><div class="n">3</div><h3>Poste</h3><p>Assista, baixe para a galeria ou compartilhe direto nas redes.</p></div>
       </div>
     </div>
   </section>
@@ -829,7 +853,7 @@
     <div class="wrap guide">
       <div class="sec-h reveal"><span class="k">Instalação</span><h2>Como instalar</h2></div>
       <div class="tabs reveal" role="tablist">
-        <button class="on" data-t="android" role="tab">Android</button><button data-t="windows" role="tab">Windows</button><button data-t="linux" role="tab">Linux</button><button data-t="ios" role="tab">iPhone</button>
+        <button type="button" class="on" data-t="android" role="tab" aria-selected="true">Android</button><button type="button" data-t="windows" role="tab" aria-selected="false">Windows</button><button type="button" data-t="linux" role="tab" aria-selected="false">Linux</button><button type="button" data-t="ios" role="tab" aria-selected="false">iPhone</button>
       </div>
       <div class="card reveal">
         <div class="pane on" data-t="android"><ol>
@@ -914,15 +938,17 @@
 
   // reveal on scroll
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.closest('.hero') ? i * 70 : (i % 3) * 70) + 'ms'; if (io) io.observe(el); else el.classList.add('in'); });
+  document.querySelectorAll('.reveal').forEach((el, i) => { if (el.closest('.hero')) { el.style.setProperty('--hd', i * 70 + 'ms'); return; } el.style.transitionDelay = (i % 3) * 70 + 'ms'; if (io) io.observe(el); else el.classList.add('in'); });
 
   // nav border + mobile bar
-  const onScroll = () => { $('nav').classList.toggle('scrolled', scrollY > 8); const b = $('baixar').getBoundingClientRect(); $('mbar').classList.toggle('show', scrollY > 500 && (b.top > innerHeight || b.bottom < 0)); };
+  let dlSeen = false, scq = false;
+  const onScroll = () => { if (scq) return; scq = true; requestAnimationFrame(() => { scq = false; const y = scrollY; $('nav').classList.toggle('scrolled', y > 8); $('mbar').classList.toggle('show', y > 500 && !dlSeen); }); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { dlSeen = es[es.length - 1].isIntersecting; onScroll(); }).observe($('baixar'));
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // install tabs
   function guide(t) {
-    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+    document.querySelectorAll('.tabs button').forEach((b) => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     document.querySelectorAll('.guide .pane').forEach((p) => p.classList.toggle('on', p.dataset.t === t));
   }
   document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) guide(b.dataset.t); });
@@ -945,10 +971,10 @@
     const mics = type === 'duo' ? '<i class="mic" style="left:39%"></i><i class="mic" style="left:59%"></i>' : '<i class="mic" style="left:76%"></i>';
     return `<div class="studio ${type}"><i class="neon"></i><i class="shelf"></i><i class="lamp"></i>${people}<i class="desk"></i>${mics}</div>`;
   }
-  document.querySelectorAll('[data-st]').forEach((el) => el.insertAdjacentHTML('afterbegin', studio(el.dataset.st)));
-
   // ---------- hero phone: plays the real app flow, scene by scene
-  (function demo() {
+  // built after the first paint so the hero text shows (LCP) before the ~2k-node demo is constructed
+  function demo() {
+    document.querySelectorAll('#screen [data-st]').forEach((el) => el.insertAdjacentHTML('afterbegin', studio(el.dataset.st)));
     const scr = $('screen'), phone = $('phone'), stage = $('stage'), rail = $('rail'), dots = $('dots'), fing = $('fing'), bell = $('bell'), apill = $('apill'), tb = $('tb');
     const scenes = [...scr.querySelectorAll('.sc')], tabs = [...tb.querySelectorAll('span')];
     let timers = [], frames = [], cur = -1;
@@ -1004,7 +1030,7 @@
     ];
 
     const S = [
-      { t: 'Escolha o vídeo', d: 'Da galeria, do computador ou colando um link do YouTube ou da Twitch.', a: ['link', 'YouTube, Twitch ou galeria'], b: ['img', 'Vídeos de até 3 horas'], ms: 4900, tab: 0, pill: ['', 'No aparelho'],
+      { t: 'Escolha o vídeo', d: 'Da galeria, do computador ou colando um link do YouTube, da Twitch ou da Kick.', a: ['link', 'YouTube, Twitch, Kick ou galeria'], b: ['img', 'Vídeos de até 3 horas'], ms: 4900, tab: 0, pill: ['', 'No aparelho'],
         run(el) {
           at(450, () => tap(el.querySelector('.url'), () => { el.classList.add('k1'); at(120, () => el.classList.add('k2')); }));
           at(2150, () => { el.classList.add('k3'); hideF(); });
@@ -1027,7 +1053,7 @@
           ['Gemini', 'Cerebras'].forEach((n, k) => at(1500 + k * 1300, () => { pn.textContent = n; pn.classList.remove('flip'); void pn.offsetWidth; pn.classList.add('flip'); }));
           at(4000, () => { el.classList.add('k2'); el.querySelector('.ctr span').textContent = 'Concluído'; });
         } },
-      { t: 'A IA escolhe os melhores momentos', d: 'Lê a conversa inteira e dá uma nota para cada trecho — ganchos, emoção e frases de impacto — sem repetir.', a: ['spark', 'Nota de 0 a 100'], b: ['grid', 'Os melhores primeiro'], ms: 4700, tab: 0, pill: ['ai', 'IA grátis'],
+      { t: 'A IA acha os melhores trechos', d: 'Lê a conversa inteira e dá uma nota para cada trecho — ganchos, emoção e frases de impacto — sem repetir.', a: ['spark', 'Nota de 0 a 100'], b: ['grid', 'Os melhores primeiro'], ms: 4700, tab: 0, pill: ['ai', 'IA grátis'],
         reset(el) { el.querySelectorAll('.mi em').forEach((e) => { e.style.setProperty('--p', 0); e.firstChild.textContent = '0'; }); },
         run(el) {
           el.classList.add('k1');
@@ -1134,16 +1160,17 @@
       });
       hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
     }
-  })();
+  }
+  requestAnimationFrame(() => setTimeout(demo, 0));
 
   // ---------- "Veja funcionando": horizontal original → vertical clip, in sync
-  (function beforeAfter() {
+  whenNear('veja', function beforeAfter() {
     const root = $('ba'); if (!root) return;
     $('baSrc').innerHTML = studio('duo'); $('baOut').innerHTML = studio('duo');
     const gS = [...$('baSrc').querySelectorAll('.guy')], gO = [...$('baOut').querySelectorAll('.guy')], faces = [...root.querySelectorAll('.ba-face')];
     const crop = root.querySelector('.ba-crop'), view = $('baView'), cap = $('baCap'), tr = $('baTr'), tm = $('baTime');
     const LINES = [[0, 'O segredo que ninguém te conta'], [1, 'Sério? E qual é?'], [0, 'O primeiro resultado demora'], [0, 'mas quando vem, muda tudo'], [1, 'Isso vale ouro']];
-    const W = 330, GAP = 750, EV = []; let T = 0;
+    const W = 330, GAP = 750, EV = [], BASE = [.27, .71]; let T = 0, lastSec = -1;
     LINES.forEach(([sp, txt], li) => { txt.split(' ').forEach((w, k) => { EV.push({ t: T, sp, li, k }); T += W; }); T += GAP; });
     const TOTAL = T + 300, CW = 0.31640625;
     let cx = .27 - CW / 2, raf = 0, last = 0, clock = 0, line = -1, word = -1, spk = -1, capSp = [], trSp = [];
@@ -1164,12 +1191,13 @@
       [gS, gO].forEach((g) => g.forEach((p, k) => p.classList.toggle('talk', k === spk && speaking)));
       if (ev.k !== word) { word = ev.k; capSp.forEach((s, k) => { s.classList.toggle('v', k <= word); s.classList.toggle('cur', k === word); }); trSp.forEach((s, k) => { s.classList.toggle('v', k < word); s.classList.toggle('cur', k === word); }); }
       const xs = [.27 + .035 * Math.sin(t * .9), .71 + .03 * Math.sin(t * 1.3 + 1)];
-      xs.forEach((x, k) => { const v = (x * 100).toFixed(2) + '%'; gS[k].style.left = v; gO[k].style.left = v; faces[k].style.left = v; });
+      // offsets as a % of each element's own width (people 25%, face boxes 14% of the frame): transform only
+      xs.forEach((x, k) => { const d = x - BASE[k], g = (d / .25 * 100).toFixed(2) + '% 0'; gS[k].style.translate = g; gO[k].style.translate = g; faces[k].style.translate = (d / .14 * 100).toFixed(2) + '% 0'; });
       const target = Math.max(0, Math.min(1 - CW, xs[spk] - CW / 2));
       cx += (target - cx) * (1 - Math.exp(-dt / 260));
       crop.style.transform = `translateX(${(cx / CW * 100).toFixed(2)}%)`;
       view.style.transform = `translateX(${(-cx * 100).toFixed(3)}%)`;
-      const secs = 724 + Math.floor(clock / 1000); tm.textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
+      const secs = 724 + Math.floor(clock / 1000); if (secs !== lastSec) { lastSec = secs; tm.textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'); }
       if (raf) raf = requestAnimationFrame(render);
     }
     function setRun(v) {
@@ -1179,12 +1207,12 @@
     }
     clock = 900; render(performance.now());
     if (!RM) whenVisible(root, setRun, 0.1);
-  })();
+  }, '300px');
 
   // runs fn once when the section gets close to the screen (saves requests on first load)
-  function whenNear(id, fn) {
+  function whenNear(id, fn, margin) {
     const el = document.getElementById(id); if (!el || !('IntersectionObserver' in window)) return fn();
-    const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '600px 0px' });
+    const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: (margin || '600px') + ' 0px' });
     o.observe(el);
   }
   // sections out of view: pause their animations (the page had ~80 running at once)
@@ -1199,15 +1227,16 @@
       const [{ initializeApp }, fsm] = await Promise.all([import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'), import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')]);
       const app = initializeApp({ apiKey: 'AIzaSyAGQKEs36FpI_ClFwJYJX2btsyMJ2fWQFA', authDomain: 'clipforge-android.firebaseapp.com', projectId: 'clipforge-android', appId: '1:60125489526:web:7a6cd9b0a7e7892a11b257' });
       const db = fsm.getFirestore(app);
-      const snap = await fsm.getDocs(fsm.query(fsm.collection(db, 'posts'), fsm.orderBy('createdAt', 'desc'), fsm.limit(4)));
-      if (snap.empty) { box.innerHTML = '<div class="card cpost"><p>Em breve as primeiras publicações por aqui.</p></div>'; return; }
+      const snap = await fsm.getDocs(fsm.query(fsm.collection(db, 'posts'), fsm.orderBy('createdAt', 'desc'), fsm.limit(2)));
+      if (snap.empty) { box.innerHTML = '<div class="card cpost"><p>Em breve as primeiras publicações por aqui.</p></div>'; box.removeAttribute('aria-busy'); return; }
       const items = await Promise.all(snap.docs.map(async (d) => {
         const [l, c] = await Promise.all([fsm.getCountFromServer(fsm.collection(db, 'posts', d.id, 'likes')).catch(() => null), fsm.getCountFromServer(fsm.collection(db, 'posts', d.id, 'comments')).catch(() => null)]);
         return { id: d.id, ...d.data(), likes: l?.data().count || 0, cmts: c?.data().count || 0 };
       }));
       const ago = (d) => { if (!d) return ''; const m = Math.round((Date.now() - d.getTime()) / 60000); return m < 60 ? `${Math.max(1, m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`; };
-      box.innerHTML = items.slice(0, 2).map((p) => `<a class="card cpost" href="https://clipforge-comunidade.vercel.app/#post-${p.id}"><div class="who"><img src="/icon.svg" alt="">ClipForge <svg class="i vf"><use href="#i-check"/></svg><small>· ${ago(p.createdAt?.toDate?.())}</small></div><p>${esc(p.text)}</p><div class="st"><span>♥ ${p.likes}</span><span>💬 ${p.cmts}</span></div></a>`).join('');
-    } catch { box.innerHTML = '<a class="card cpost" href="https://clipforge-comunidade.vercel.app/"><p>Veja os avisos e novidades na comunidade.</p></a>'; }
+      box.innerHTML = items.slice(0, 2).map((p) => `<a class="card cpost" href="https://clipforge-comunidade.vercel.app/#post-${p.id}"><div class="who"><img src="/icon.svg" alt="">ClipForge <svg class="i vf"><use href="#i-check"/></svg><small>· ${ago(p.createdAt?.toDate?.())}</small></div><p>${esc(p.text)}</p><div class="st"><span><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>${p.likes}<span class="sr">curtidas</span></span><span><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>${p.cmts}<span class="sr">comentários</span></span></div></a>`).join('');
+      box.removeAttribute('aria-busy');
+    } catch { box.innerHTML = '<a class="card cpost" href="https://clipforge-comunidade.vercel.app/"><p>Veja os avisos e novidades na comunidade.</p></a>'; box.removeAttribute('aria-busy'); }
   });
 
   // QR code (loaded only on desktop)
@@ -1272,8 +1301,8 @@
     heroTo('android', v.apkUrl, 'Baixar para Android', [`versão ${v.versionName}`, mb].filter(Boolean).join(' · '));
     whenNear('baixar', () => qr(v.apkUrl));
     $('log').innerHTML = `<div class="card rel reveal in"><div class="h"><h3>Versão ${esc(v.versionName)}<span class="tag">ATUAL</span></h3><span class="d">${esc(fmtDate(v.publishedAt))}</span></div><p>${esc(v.notes || 'Melhorias e correções.')}</p></div>`;
-    whenNear('novidades', () => loadHistory(v.versionName));
-  }).catch(() => { $('dlAndroidS').textContent = 'ver versões no GitHub'; qr('https://github.com/DAVIFS22/clipforge-app/releases/latest'); });
+    whenNear('novidades', () => loadHistory(v.versionName), '1500px');
+  }).catch(() => { document.querySelectorAll('#meta .ph').forEach((e) => e.remove()); $('dlAndroidS').textContent = 'ver versões no GitHub'; qr('https://github.com/DAVIFS22/clipforge-app/releases/latest'); });
 
   // older releases from GitHub (best effort; the page works without it)
   function loadHistory(current) {
