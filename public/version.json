@@ -1,13 +1,13 @@
 {
-    "versionCode":  18,
-    "versionName":  "2.7.1",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.7.1/ClipForge-2.7.1.apk",
-    "sha256":  "f9e34ebf2df5b93065e7af7be968addefaf7130b8829d0ae8a481f1bf57d0f86",
-    "sizeBytes":  99902743,
-    "notes":  "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
+    "versionCode":  19,
+    "versionName":  "2.7.2",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.7.2/ClipForge-2.7.2.apk",
+    "sha256":  "55807e8654f572f198f601248b85257c6ee6cfd403e05472e9543f3716ae93d8",
+    "sizeBytes":  99932223,
+    "notes":  "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-10T01:57:37.6376723Z",
+    "publishedAt":  "2026-12-10T13:22:19.6394851Z",
     "platforms":  {
                       "linux":  {
                                     "version":  "1.1.0",
