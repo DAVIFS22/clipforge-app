@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<script type="module" src="engine.js?v=2026.12.10-50aaea"></script>
+<script type="module" src="engine.js?v=2026.12.10-8f4966"></script>
 
 <style>
   :root {
@@ -1718,10 +1718,23 @@
     let w = PL.sw, h = w / PL.ar; if (h > PL.sh) { h = PL.sh; w = h * PL.ar; }
     f.style.width = Math.round(w) + 'px'; f.style.height = Math.round(h) + 'px';
   }
-  if (window.ResizeObserver) new ResizeObserver((en) => { const r = en[0].contentRect; PL.sw = r.width; PL.sh = r.height; plFit(); }).observe($('plStage'));
+  if (window.ResizeObserver) new ResizeObserver((en) => { const r = en[0].contentRect; PL.sw = r.width; PL.sh = r.height; plFit(); plExcl(); }).observe($('plStage'));
+  // Android: keep the edge back-gesture off the scrubber row while the controls are up (full width,
+  // so a drag that starts at the screen edge seeks instead of closing the player). Cleared otherwise.
+  function plExcl() {
+    const A = window.ClipForgeAndroid; if (!A || !A.setGestureExclusion) return;
+    let k = '';
+    if (player && plEl().classList.contains('ui') && !document.hidden) {
+      const r = $('plScrub').getBoundingClientRect(), dpr = devicePixelRatio || 1;
+      if (r.height) k = [0, Math.round((r.top - 6) * dpr), Math.round(innerWidth * dpr), Math.round((r.height + 12) * dpr)].join(',');
+    }
+    if (k === PL.excl) return; PL.excl = k;
+    try { const n = k ? k.split(',').map(Number) : [0, 0, 0, 0]; A.setGestureExclusion(n[0], n[1], n[2], n[3]); } catch {}
+  }
   function plUi(on, keep) {
     const p = plEl(); clearTimeout(PL.hideT);
-    p.classList.toggle('ui', !!on);
+    p.classList.toggle('ui', !!on); plExcl();
+    if (on) setTimeout(plExcl, 320);   // again once the controls finished sliding in
     if (on && !keep && !plV().paused) PL.hideT = setTimeout(() => { if (!PL.g && !$('plScrub').classList.contains('on')) plUi(false); }, 2500);
     plLoop();
   }
@@ -1810,7 +1823,7 @@
     if (document.fullscreenElement) { try { document.exitFullscreen(); } catch {} }
     try { v.pause(); } catch {}
     clearTimeout(PL.hideT); clearTimeout(PL.spinT); clearTimeout(PL.tapT); if (PL.raf) { cancelAnimationFrame(PL.raf); PL.raf = 0; }
-    PL.g = null; p.classList.remove('show', 'drag'); document.body.classList.remove('player-on'); player = null; syncLock();
+    PL.g = null; p.classList.remove('show', 'drag'); document.body.classList.remove('player-on'); player = null; syncLock(); plExcl();
     setTimeout(() => { if (!player) {   // release the decoder and memory: only one video ever decodes
       p.classList.add('hidden'); p.classList.remove('playing', 'buf', 'err', 'ui'); $('plMain').style.transform = ''; $('plBg').style.opacity = '';
       v.removeAttribute('src'); v.removeAttribute('poster'); try { v.load(); } catch {}
@@ -1850,9 +1863,16 @@
     const scrubTo = (x) => { const d = v.duration || 0, f = at(x); PL.scrubT = f * d; setText($('plBub'), clock(PL.scrubT)); plPaint(true);
       const px = f * sr.width; $('plBub').style.marginLeft = (Math.max(0, 28 - px) - Math.max(0, 28 - (sr.width - px))) + 'px';   // keep the bubble on screen at the ends
       if (!seekRaf) seekRaf = requestAnimationFrame(() => { seekRaf = 0; if (PL.scrubT != null) try { v.currentTime = PL.scrubT; } catch {} }); };
-    sc.addEventListener('pointerdown', (e) => { if (!v.duration) return; e.stopPropagation(); sr = sc.getBoundingClientRect(); was = !v.paused; sc.classList.add('on'); try { sc.setPointerCapture(e.pointerId); } catch {} if (was) v.pause(); scrubTo(e.clientX); plUi(true, true); });
+    const scStart = (e) => { if (!v.duration) return; e.stopPropagation(); sr = sc.getBoundingClientRect(); was = !v.paused; sc.classList.add('on'); try { sc.setPointerCapture(e.pointerId); } catch {} if (was) v.pause(); scrubTo(e.clientX); plUi(true, true); };
+    sc.addEventListener('pointerdown', scStart);
+    // a touch in the controls' side padding on the scrubber row (e.g. right at the screen edge) also grabs the scrubber
+    p.querySelector('.pl-ctrl').addEventListener('pointerdown', (e) => {
+      if (e.target !== e.currentTarget || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      const r = sc.getBoundingClientRect(); if (e.clientY >= r.top - 6 && e.clientY <= r.bottom + 6) scStart(e);
+    });
     sc.addEventListener('pointermove', (e) => { if (sr) scrubTo(e.clientX); });
-    const scEnd = () => { if (!sr) return; sr = null; sc.classList.remove('on'); if (PL.scrubT != null) try { v.currentTime = PL.scrubT; } catch {} PL.scrubT = null; if (was) v.play().catch(() => {}); plUi(true); };
+    const scEnd = (e) => { if (!sr) return; if (e && e.type === 'pointerup' && v.duration) scrubTo(e.clientX);   // land where the finger lifted (the last move can lag behind it)
+      sr = null; sc.classList.remove('on'); if (PL.scrubT != null) try { v.currentTime = PL.scrubT; } catch {} PL.scrubT = null; if (was) v.play().catch(() => {}); plUi(true); };
     sc.addEventListener('pointerup', scEnd); sc.addEventListener('pointercancel', scEnd);
     sc.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); plSeek(e.key === 'ArrowLeft' ? -5 : 5); } });
     // stage gestures: tap = controls, double-tap sides = ±5 s, drag down = close, drag sideways = previous/next clip
