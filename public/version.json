@@ -1,13 +1,13 @@
 {
-    "versionCode":  16,
-    "versionName":  "2.6.4",
-    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.6.4/ClipForge-2.6.4.apk",
-    "sha256":  "c24df3f9b20e594b5e301828c96ded0623fa94cb9e825dab3bf77723d7016a32",
-    "sizeBytes":  99843791,
-    "notes":  "Novo botão amarelo \u0027Comunidade\u0027 nos Ajustes: avisos oficiais, novidades e dicas do ClipForge.",
+    "versionCode":  17,
+    "versionName":  "2.7.0",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.7.0/ClipForge-2.7.0.apk",
+    "sha256":  "56e639ad7c8843b4040514781926db8d4a5bfd5a846d58a3b37a72aac25d33c9",
+    "sizeBytes":  99899199,
+    "notes":  "Nova qualidade Ultra (4K) com filtros de nitidez, reduÃ§Ã£o de ruÃ­do e cor; cÃ¢mera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick alÃ©m de YouTube e Twitch; chaves das IAs grÃ¡tis mais estÃ¡veis; sino e animaÃ§Ãµes melhores; muitas correÃ§Ãµes de bugs e mais velocidade.",
     "mandatory":  false,
     "minAndroid":  10,
-    "publishedAt":  "2026-12-06T16:18:17.1895686Z",
+    "publishedAt":  "2026-12-10T01:33:14.7751034Z",
     "platforms":  {
                       "windows":  {
                                       "version":  "1.1.2",
