@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-android-2.7.0",
+      "title": "Nova versão 2.7.0 disponível",
+      "message": "Nova qualidade Ultra (4K) com filtros de nitidez, reduÃ§Ã£o de ruÃ­do e cor; cÃ¢mera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick alÃ©m de YouTube e Twitch; chaves das IAs grÃ¡tis mais estÃ¡veis; sino e animaÃ§Ãµes melhores; muitas correÃ§Ãµes de bugs e mais velocidade.",
+      "level": "ok",
+      "platform": "android",
+      "createdAt": "2026-12-10T01:33:36.172Z",
+      "expiresAt": "2026-12-17T01:33:36.172Z"
+    },
+    {
       "id": "upd-linux-1.0.1",
       "title": "Nova versão 1.0.1 para Linux disponível",
       "message": "Novo botão amarelo 'Comunidade' nos Ajustes: abre o site da comunidade com avisos, novidades e guias.",
@@ -19,29 +28,12 @@
       "expiresAt": "2026-12-13T16:22:11.467Z"
     },
     {
-      "id": "upd-android-2.6.4",
-      "title": "Nova versão 2.6.4 disponível",
-      "message": "Novo botão amarelo 'Comunidade' nos Ajustes: avisos oficiais, novidades e dicas do ClipForge.",
-      "level": "ok",
-      "platform": "android",
-      "createdAt": "2026-12-06T16:18:31.879Z",
-      "expiresAt": "2026-12-13T16:18:31.879Z"
-    },
-    {
       "id": "amxc127ft",
       "title": "Baixe o ClipForge só pelo site oficial",
       "message": "Para sua segurança, baixe e atualize o ClipForge apenas pelo site oficial: https://clipforge-app-nine.vercel.app — versões de outros lugares podem ser falsas ou conter vírus.",
       "level": "warn",
       "createdAt": "2026-12-06T16:00:03.881Z",
       "expiresAt": "2027-01-05T16:00:03.881Z"
-    },
-    {
-      "id": "amxb4n6jh",
-      "title": "Aviso de teste",
-      "message": "Este é um aviso de teste do ClipForge. Se você está vendo isto no sino, os avisos estão funcionando!",
-      "level": "ok",
-      "createdAt": "2026-12-06T00:52:35.165Z",
-      "expiresAt": "2026-12-08T00:52:35.165Z"
     }
   ]
 }
