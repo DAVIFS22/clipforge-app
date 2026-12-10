@@ -9,16 +9,6 @@
     "minAndroid":  10,
     "publishedAt":  "2026-12-10T01:33:14.7751034Z",
     "platforms":  {
-                      "windows":  {
-                                      "version":  "1.1.2",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.1.2/ClipForge-Setup-1.1.2.exe",
-                                      "sha256":  "25b15ea6fdee1c2f9157afc01badb6824f001396af158302dc5b4bc879a579d0",
-                                      "sizeBytes":  281911936,
-                                      "notes":  "Novo botão amarelo \u0027Comunidade\u0027 nos Ajustes: avisos oficiais, novidades e dicas do ClipForge.",
-                                      "mandatory":  false,
-                                      "minWindows":  "10",
-                                      "publishedAt":  "2026-12-06T16:21:59.3893589Z"
-                                  },
                       "linux":  {
                                     "version":  "1.0.1",
                                     "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.0.1/ClipForge-1.0.1-x86_64.AppImage",
@@ -30,6 +20,16 @@
                                     "notes":  "Novo botão amarelo \u0027Comunidade\u0027 nos Ajustes: abre o site da comunidade com avisos, novidades e guias.",
                                     "mandatory":  false,
                                     "publishedAt":  "2026-12-06T16:32:58.0068876Z"
-                                }
+                                },
+                      "windows":  {
+                                      "version":  "1.2.0",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.0/ClipForge-Setup-1.2.0.exe",
+                                      "sha256":  "67549202edd4ed5589f927efe8a2d0551eba590f82239a628074ad9aacda1bf2",
+                                      "sizeBytes":  281930235,
+                                      "notes":  "Nova qualidade Ultra (4K) com filtros de nitidez, reduÃ§Ã£o de ruÃ­do e cor; cÃ¢mera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick alÃ©m de YouTube e Twitch; chaves das IAs grÃ¡tis mais estÃ¡veis; sino e animaÃ§Ãµes melhores; muitas correÃ§Ãµes de bugs e mais velocidade.",
+                                      "mandatory":  false,
+                                      "minWindows":  "10",
+                                      "publishedAt":  "2026-12-10T01:36:43.5195814Z"
+                                  }
                   }
 }
