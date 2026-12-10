@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-android-2.7.3",
+      "title": "Nova versão 2.7.3 disponível",
+      "message": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
+      "level": "ok",
+      "platform": "android",
+      "createdAt": "2026-12-10T13:55:09.888Z",
+      "expiresAt": "2026-12-17T13:55:09.888Z"
+    },
+    {
       "id": "upd-linux-1.1.2",
       "title": "Nova versão 1.1.2 para Linux disponível",
       "message": "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
@@ -17,15 +26,6 @@
       "platform": "windows",
       "createdAt": "2026-12-10T13:29:28.310Z",
       "expiresAt": "2026-12-17T13:29:28.310Z"
-    },
-    {
-      "id": "upd-android-2.7.2",
-      "title": "Nova versão 2.7.2 disponível",
-      "message": "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
-      "level": "ok",
-      "platform": "android",
-      "createdAt": "2026-12-10T13:22:42.865Z",
-      "expiresAt": "2026-12-17T13:22:42.865Z"
     },
     {
       "id": "amxc127ft",
