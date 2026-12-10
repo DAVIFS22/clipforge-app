@@ -1,35 +1,35 @@
 {
-  "versionCode": 17,
-  "versionName": "2.7.0",
-  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.7.0/ClipForge-2.7.0.apk",
-  "sha256": "56e639ad7c8843b4040514781926db8d4a5bfd5a846d58a3b37a72aac25d33c9",
-  "sizeBytes": 99899199,
-  "notes": "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
-  "mandatory": false,
-  "minAndroid": 10,
-  "publishedAt": "2026-12-10T01:33:14.7751034Z",
-  "platforms": {
-    "windows": {
-      "version": "1.2.0",
-      "url": "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.0/ClipForge-Setup-1.2.0.exe",
-      "sha256": "67549202edd4ed5589f927efe8a2d0551eba590f82239a628074ad9aacda1bf2",
-      "sizeBytes": 281930235,
-      "notes": "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
-      "mandatory": false,
-      "minWindows": "10",
-      "publishedAt": "2026-12-10T01:36:43.5195814Z"
-    },
-    "linux": {
-      "version": "1.1.0",
-      "url": "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.0/ClipForge-1.1.0-x86_64.AppImage",
-      "urlTar": "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.0/ClipForge-1.1.0-linux-x64.tar.gz",
-      "sha256": "437c4e156a1d4a743c43af10f4db7fdb3e2f6dd08f94c5b27a686751d785b57a",
-      "sizeBytes": 354335224,
-      "sha256Tar": "6effbc6115503b601c243d02be3150b88fee8b48983362fad409c5a09e3e1147",
-      "sizeBytesTar": 364590514,
-      "notes": "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
-      "mandatory": false,
-      "publishedAt": "2026-12-10T01:46:52.8572804Z"
-    }
-  }
+    "versionCode":  18,
+    "versionName":  "2.7.1",
+    "apkUrl":  "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.7.1/ClipForge-2.7.1.apk",
+    "sha256":  "f9e34ebf2df5b93065e7af7be968addefaf7130b8829d0ae8a481f1bf57d0f86",
+    "sizeBytes":  99902743,
+    "notes":  "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
+    "mandatory":  false,
+    "minAndroid":  10,
+    "publishedAt":  "2026-12-10T01:57:37.6376723Z",
+    "platforms":  {
+                      "windows":  {
+                                      "version":  "1.2.0",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.0/ClipForge-Setup-1.2.0.exe",
+                                      "sha256":  "67549202edd4ed5589f927efe8a2d0551eba590f82239a628074ad9aacda1bf2",
+                                      "sizeBytes":  281930235,
+                                      "notes":  "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
+                                      "mandatory":  false,
+                                      "minWindows":  "10",
+                                      "publishedAt":  "2026-12-10T01:36:43.5195814Z"
+                                  },
+                      "linux":  {
+                                    "version":  "1.1.0",
+                                    "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.0/ClipForge-1.1.0-x86_64.AppImage",
+                                    "urlTar":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.0/ClipForge-1.1.0-linux-x64.tar.gz",
+                                    "sha256":  "437c4e156a1d4a743c43af10f4db7fdb3e2f6dd08f94c5b27a686751d785b57a",
+                                    "sizeBytes":  354335224,
+                                    "sha256Tar":  "6effbc6115503b601c243d02be3150b88fee8b48983362fad409c5a09e3e1147",
+                                    "sizeBytesTar":  364590514,
+                                    "notes":  "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
+                                    "mandatory":  false,
+                                    "publishedAt":  "2026-12-10T01:46:52.8572804Z"
+                                }
+                  }
 }
