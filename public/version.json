@@ -9,16 +9,6 @@
     "minAndroid":  10,
     "publishedAt":  "2026-12-10T13:54:53.7442842Z",
     "platforms":  {
-                      "windows":  {
-                                      "version":  "1.2.2",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.2/ClipForge-Setup-1.2.2.exe",
-                                      "sha256":  "4a3aab05e21cb6f3ac503280aa2dbb637799b4360a4932232255105c4c7cc1f1",
-                                      "sizeBytes":  281949242,
-                                      "notes":  "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
-                                      "mandatory":  false,
-                                      "minWindows":  "10",
-                                      "publishedAt":  "2026-12-10T13:29:08.8761984Z"
-                                  },
                       "linux":  {
                                     "version":  "1.1.2",
                                     "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.2/ClipForge-1.1.2-x86_64.AppImage",
@@ -30,6 +20,16 @@
                                     "notes":  "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
                                     "mandatory":  false,
                                     "publishedAt":  "2026-12-10T13:37:35.0473216Z"
-                                }
+                                },
+                      "windows":  {
+                                      "version":  "1.2.3",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.3/ClipForge-Setup-1.2.3.exe",
+                                      "sha256":  "be2f35e3b933c10ed5e7b90313dbac2e962c0ea0d89913c945791c275f47203b",
+                                      "sizeBytes":  281948529,
+                                      "notes":  "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
+                                      "mandatory":  false,
+                                      "minWindows":  "10",
+                                      "publishedAt":  "2026-12-10T13:59:45.7976188Z"
+                                  }
                   }
 }
