@@ -22,14 +22,14 @@
                                     "publishedAt":  "2026-12-10T01:46:52.8572804Z"
                                 },
                       "windows":  {
-                                      "version":  "1.2.1",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.1/ClipForge-Setup-1.2.1.exe",
-                                      "sha256":  "4bfb706c1075f1d2fbd5ab73957143060304f7b68b7f4e043e62d9692b2d05f9",
-                                      "sizeBytes":  281947889,
-                                      "notes":  "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
+                                      "version":  "1.2.2",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.2/ClipForge-Setup-1.2.2.exe",
+                                      "sha256":  "4a3aab05e21cb6f3ac503280aa2dbb637799b4360a4932232255105c4c7cc1f1",
+                                      "sizeBytes":  281949242,
+                                      "notes":  "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
                                       "mandatory":  false,
                                       "minWindows":  "10",
-                                      "publishedAt":  "2026-12-10T02:01:01.6527049Z"
+                                      "publishedAt":  "2026-12-10T13:29:08.8761984Z"
                                   }
                   }
 }
