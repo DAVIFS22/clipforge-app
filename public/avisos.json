@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-windows-1.2.2",
+      "title": "Nova versão 1.2.2 para Windows disponível",
+      "message": "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
+      "level": "ok",
+      "platform": "windows",
+      "createdAt": "2026-12-10T13:29:28.310Z",
+      "expiresAt": "2026-12-17T13:29:28.310Z"
+    },
+    {
       "id": "upd-android-2.7.2",
       "title": "Nova versão 2.7.2 disponível",
       "message": "Player novo para ver os clipes; nova animação na tela de geração; a barrinha de abas não desce mais ao trocar de aba; qualidade revisada: 1080p limpo, Máxima na resolução original e Ultra (4K) mais nítido e natural.",
@@ -8,15 +17,6 @@
       "platform": "android",
       "createdAt": "2026-12-10T13:22:42.865Z",
       "expiresAt": "2026-12-17T13:22:42.865Z"
-    },
-    {
-      "id": "upd-windows-1.2.1",
-      "title": "Nova versão 1.2.1 para Windows disponível",
-      "message": "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
-      "level": "ok",
-      "platform": "windows",
-      "createdAt": "2026-12-10T02:01:18.862Z",
-      "expiresAt": "2026-12-17T02:01:18.862Z"
     },
     {
       "id": "upd-linux-1.1.0",
