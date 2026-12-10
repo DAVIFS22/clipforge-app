@@ -9,16 +9,6 @@
     "minAndroid":  10,
     "publishedAt":  "2026-12-10T01:57:37.6376723Z",
     "platforms":  {
-                      "windows":  {
-                                      "version":  "1.2.0",
-                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.0/ClipForge-Setup-1.2.0.exe",
-                                      "sha256":  "67549202edd4ed5589f927efe8a2d0551eba590f82239a628074ad9aacda1bf2",
-                                      "sizeBytes":  281930235,
-                                      "notes":  "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
-                                      "mandatory":  false,
-                                      "minWindows":  "10",
-                                      "publishedAt":  "2026-12-10T01:36:43.5195814Z"
-                                  },
                       "linux":  {
                                     "version":  "1.1.0",
                                     "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/linux-v1.1.0/ClipForge-1.1.0-x86_64.AppImage",
@@ -30,6 +20,16 @@
                                     "notes":  "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
                                     "mandatory":  false,
                                     "publishedAt":  "2026-12-10T01:46:52.8572804Z"
-                                }
+                                },
+                      "windows":  {
+                                      "version":  "1.2.1",
+                                      "url":  "https://github.com/DAVIFS22/clipforge-app/releases/download/windows-v1.2.1/ClipForge-Setup-1.2.1.exe",
+                                      "sha256":  "4bfb706c1075f1d2fbd5ab73957143060304f7b68b7f4e043e62d9692b2d05f9",
+                                      "sizeBytes":  281947889,
+                                      "notes":  "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
+                                      "mandatory":  false,
+                                      "minWindows":  "10",
+                                      "publishedAt":  "2026-12-10T02:01:01.6527049Z"
+                                  }
                   }
 }
