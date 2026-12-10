@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "upd-windows-1.2.1",
+      "title": "Nova versão 1.2.1 para Windows disponível",
+      "message": "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
+      "level": "ok",
+      "platform": "windows",
+      "createdAt": "2026-12-10T02:01:18.862Z",
+      "expiresAt": "2026-12-17T02:01:18.862Z"
+    },
+    {
       "id": "upd-android-2.7.1",
       "title": "Nova versão 2.7.1 disponível",
       "message": "Correções: a barrinha de abas agora segue o dedo ao arrastar, sem pulos; dá para deslizar entre as abas; nova animação de carregamento; acentos dos avisos corrigidos.",
@@ -17,15 +26,6 @@
       "platform": "linux",
       "createdAt": "2026-12-10T01:47:04.842Z",
       "expiresAt": "2026-12-17T01:47:04.842Z"
-    },
-    {
-      "id": "upd-windows-1.2.0",
-      "title": "Nova versão 1.2.0 para Windows disponível",
-      "message": "Nova qualidade Ultra (4K) com filtros de nitidez, redução de ruído e cor; câmera segue quem fala (opcional); melhores momentos mais inteligentes com ou sem IA; links da Kick além de YouTube e Twitch; chaves das IAs grátis mais estáveis; sino e animações melhores; muitas correções de bugs e mais velocidade.",
-      "level": "ok",
-      "platform": "windows",
-      "createdAt": "2026-12-10T01:36:54.920Z",
-      "expiresAt": "2026-12-17T01:36:54.920Z"
     },
     {
       "id": "amxc127ft",
