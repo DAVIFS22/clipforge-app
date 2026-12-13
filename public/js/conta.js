@@ -69,6 +69,9 @@ function render() {
     const legacy = ME.legacyClaimOpen ? `<div class="alert alert--info mt-16">${icon('info')}<span>Você usava o ClipForge antes da versão paga? Abra o app neste aparelho e peça o acesso gratuito para 1 dispositivo${ME.legacyClaimUntil ? ' até ' + esc(fmtDate(ME.legacyClaimUntil)) : ''}.</span></div>` : '';
     $('#licBody').innerHTML = `<p class="empty">Esta conta ainda não tem licença.</p><a class="btn btn--primary mt-8" href="/#planos">Ver planos Lifetime</a>${legacy}`;
   }
+  if (ME.owner === true) {
+    $('#licBody').insertAdjacentHTML('beforeend', '<a class="btn btn--secondary mt-8" href="/painel/">Painel do dono</a>');
+  }
   const subscription = ME.subscription;
   if (subscription?.cancelAtPeriodEnd || subscription?.canCancel) {
     const controls = subscription.cancelAtPeriodEnd
