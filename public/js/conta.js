@@ -1,7 +1,7 @@
 // Minha conta: everything comes from GET /v1/me (Firebase ID token). The page never decides
 // entitlement; after any action it reloads /v1/me and shows what the server says.
 import { currentUser, signOut } from './auth.js';
-import { getMe, cancelRenewal, removeDevice, revokeSession, requestRefund, ApiError } from './api.js';
+import { appealSuspension, getMe, cancelRenewal, removeDevice, revokeSession, requestRefund, ApiError } from './api.js';
 import { CONFIG } from './config.js';
 import { $, $$, esc, brl, fmtDate, fmtDateTime, busy, icon } from './util.js';
 
@@ -25,6 +25,7 @@ async function load() {
   try {
     ME = await getMe();
   } catch (e) {
+    if (e.code === 'ACCOUNT_BLOCKED') $('#appealForm').hidden = false;
     if (e instanceof ApiError && e.status === 401) return fail('Sua sess√£o expirou. Saia e entre de novo.');
     return fail(e.message || 'N√£o foi poss√≠vel carregar sua conta agora.');
   }
@@ -75,8 +76,8 @@ function render() {
   const subscription = ME.subscription;
   if (subscription?.cancelAtPeriodEnd || subscription?.canCancel) {
     const controls = subscription.cancelAtPeriodEnd
-      ? '<p>RenovaÁ„o cancelada. Seu acesso continua atÈ o fim do perÌodo pago.</p>'
-      : '<button type="button" class="btn btn--secondary mt-8" data-cancel-renewal>Cancelar renovaÁ„o</button>';
+      ? '<p>Renova√ß√£o cancelada. Seu acesso continua at√© o fim do per√≠odo pago.</p>'
+      : '<button type="button" class="btn btn--secondary mt-8" data-cancel-renewal>Cancelar renova√ß√£o</button>';
     $('#licBody').insertAdjacentHTML('beforeend', controls);
   }
   $('#devCount').textContent = lic ? `(${devices.length} de ${lic.maxDevices})` : devices.length ? `(${devices.length})` : '';
@@ -163,7 +164,7 @@ async function reload() {
 
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-cancel-renewal]')) {
-    return confirmBox('Cancelar a renovaÁ„o?', '<p>VocÍ poder· usar o ClipForge atÈ o fim do perÌodo pago.</p>', 'Cancelar renovaÁ„o', cancelRenewal);
+    return confirmBox('Cancelar a renova√ß√£o?', '<p>Voc√™ poder√° usar o ClipForge at√© o fim do per√≠odo pago.</p>', 'Cancelar renova√ß√£o', cancelRenewal);
   }
   const rm = e.target.closest('[data-remove]');
   if (rm) return confirmBox('Remover este aparelho?', `<p><b>${esc(rm.dataset.name)}</b> sai da sua conta e libera uma vaga do plano. Se o app estiver aberto nele, ele pede login de novo. Essa troca conta no limite de trocas de 30 dias.</p>`, 'Remover aparelho', () => removeDevice(rm.dataset.remove));
@@ -182,6 +183,20 @@ document.addEventListener('click', (e) => {
       const r = await requestRefund(o.orderId);
       results.set(o.orderId, r.message || 'Reembolso solicitado. Sua licen√ßa foi cancelada.');
     });
+  }
+});
+
+$('#appealForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button');
+  submit.disabled = true;
+  try {
+    await appealSuspension(form.elements.message.value.trim());
+    $('#appealResult').textContent = 'Seu recurso est√° registrado para revis√£o.';
+  } catch (error) {
+    $('#appealResult').textContent = error.message || 'Tente novamente.';
+    submit.disabled = false;
   }
 });
 

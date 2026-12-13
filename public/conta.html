@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=202612131853">
-<script type="module" src="/js/site.js?v=202612131853"></script>
-<script type="module" src="/js/conta.js?v=202612131853"></script>
+<link rel="stylesheet" href="/css/site.css?v=202612132138">
+<script type="module" src="/js/site.js?v=202612132138"></script>
+<script type="module" src="/js/conta.js?v=202612132138"></script>
 </head>
 <body class="">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -108,7 +108,13 @@
       <div><button class="btn btn--secondary" type="button" id="acctRetry">Tentar de novo</button></div>
     </div>
 
-    <div id="acct" class="acct" hidden>
+    <form id="appealForm" class="card panel" hidden>
+      <label for="appealMessage">Conte o que aconteceu para solicitar a revisão da suspensão.</label>
+      <textarea id="appealMessage" name="message" required minlength="10" maxlength="2000"></textarea>
+      <button class="btn btn--secondary" type="submit">Enviar recurso</button>
+      <p id="appealResult" role="status"></p>
+    </form>
+    <div id="acct"  class="acct" hidden>
       <div class="acct__head">
         <div class="who">
           <div class="who__av" id="whoAv" aria-hidden="true"></div>

@@ -188,6 +188,7 @@ async function detail(root, ctx, uid) {
       (d.bans || []).length ? table([
         { label: 'Suspensão', cls: 'wrap', cell: (b) => el('span', {}, b.reason, el('span', { class: 'sub' }, `${b.source === 'auto' ? 'automática antiga' : 'decisão administrativa'}${b.expires_at ? ` · até ${fmtDateTime(b.expires_at)}` : ''}`)) },
         { label: 'Situação', cell: (b) => (b.lifted_at ? pill('Encerrado') : b.expires_at && Number(b.expires_at) <= Date.now() ? pill('Expirado · atualizar no próximo login', 'warn') : pill('Ativo', 'err')) },
+        { label: 'Recurso do titular', cls: 'wrap', cell: (b) => el('span', {}, b.appeal_text || 'Nenhum recurso recebido') },
         { label: 'Quando', cell: (b) => date(b.created_at) },
       ], d.bans) : null,
       (d.securityReports || []).length ? table([
