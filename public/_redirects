@@ -1,0 +1,8 @@
+# Short links to the home page sections (Cloudflare Pages)
+/planos         /#planos          301
+/precos         /#planos          301
+/recursos       /#recursos        301
+/como-funciona  /#como-funciona   301
+/perguntas      /#perguntas       301
+/faq            /#perguntas       301
+/comunidade     https://clipforge-comunidade.vercel.app/  302

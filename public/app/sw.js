@@ -1,47 +1,41 @@
-// ClipForge Web — service worker: the interface works offline; each build has its own cache (version below).
-const VERSION = '2026.12.10-8f4966';
+// Pauses the browser PWA until Google sign-in and server entitlement checks exist.
+const VERSION = '2026.12.13-paused';
 const CACHE = 'clipforge-web-' + VERSION;
-const SHELL = ["./","engine.js?v=2026.12.10-8f4966","whisper-worker.js","manifest.webmanifest","fonts/InterVariable.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png"];
+const SHELL = ['./'];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))));
-  // first install: take over right away; updates wait for the page ("Atualizar agora")
-  if (!self.registration.active) self.skipWaiting();
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((url) => new Request(url, { cache: 'reload' })))));
+  self.skipWaiting();
 });
-self.addEventListener('message', (e) => { if (e.data === 'skipWaiting') self.skipWaiting(); });
-self.addEventListener('activate', (e) => {
-  e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('clipforge-web-') && k !== CACHE) await caches.delete(k);
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith('clipforge-web-') && key !== CACHE) await caches.delete(key);
+    }
     await self.clients.claim();
   })());
 });
 
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
   if (url.origin !== location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  // the page: network first (new versions arrive on the next launch), cache when offline
-  if (req.mode === 'navigate') {
-    e.respondWith((async () => {
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
       try {
-        const r = await fetch(req);
-        if (r.ok && url.pathname.replace(/\/$/, '') === new URL(self.registration.scope).pathname.replace(/\/$/, '')) (await caches.open(CACHE)).put('./', r.clone());
-        return r;
+        const response = await fetch(request);
+        if (response.ok) await (await caches.open(CACHE)).put('./', response.clone());
+        return response;
       } catch {
-        const c = await caches.open(CACHE);
-        return (await c.match(req, { ignoreSearch: true })) || (await c.match('./')) || Response.error();
+        return (await (await caches.open(CACHE)).match('./')) || Response.error();
       }
     })());
     return;
   }
-  // versioned files: cache first
-  e.respondWith((async () => {
-    const c = await caches.open(CACHE);
-    const hit = await c.match(req);
-    if (hit) return hit;
-    const r = await fetch(req);
-    if (r.ok && r.type === 'basic') c.put(req, r.clone());
-    return r;
-  })());
+
+  // Retired engine assets must not be recovered from this service worker's cache.
+  event.respondWith(fetch(request, { cache: 'no-store' }));
 });

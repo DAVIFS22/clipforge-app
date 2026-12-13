@@ -3,581 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClipForge — Baixe grátis para Android, Windows, Linux e iPhone</title>
-<meta name="description" content="Transforme vídeos longos em até 100 clipes verticais com legendas e enquadramento automático. Baixe o ClipForge grátis.">
+<title>ClipForge: transforme vídeos longos em clipes</title>
+<meta name="description" content="Conheça o ClipForge, compare os planos e compre uma licença para criar clipes verticais no seu celular ou computador.">
+
 <meta name="theme-color" content="#0a0a0f">
-<meta property="og:title" content="ClipForge — clipes verticais com IA">
-<meta property="og:description" content="Vídeos longos viram clipes com legenda e enquadramento automático. Grátis.">
-<meta property="og:image" content="/icon.svg">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/app/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  :root {
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --bg: #0a0a0f; --surface: #14141b; --surface2: #1c1c25; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
-    --text: #f5f5f7; --muted: #a1a1aa; --dim: #71717a; --accent: #f43f5e; --ok: #34d399;
-    --pad: clamp(16px, 4vw, 32px);
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  /* "optional": no late font swap = no full-page relayout and no text jump; the metric-matched fallback keeps the same rhythm */
-  @font-face { font-family: "Inter"; src: url("/app/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: optional; }
-  @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Roboto"), local("Helvetica"); ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%; size-adjust: 107.1%; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
-  h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
-  html, body { overflow-x: clip; }
-  a { color: inherit; }
-  svg.i { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left)); }
-
-  /* ambient background */
-  .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .amb i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .32; background-image: radial-gradient(closest-side, currentColor, transparent); }
-  .amb i:nth-child(1) { left: -20vmax; top: -40vmax; color: #f43f5e; }
-  .amb i:nth-child(2) { right: -25vmax; top: -30vmax; color: #8b5cf6; opacity: .24; }
-  .amb i:nth-child(3) { left: 20vmax; top: 60vh; color: #f97316; opacity: .12; }
-  /* drifting blobs only where there is GPU headroom (big screens, mouse); phones get a static glow */
-  @media (min-width: 900px) and (hover: hover) {
-    .amb i { will-change: transform; }
-    .amb i:nth-child(1) { animation: d1 24s ease-in-out infinite alternate; }
-    .amb i:nth-child(2) { animation: d2 28s ease-in-out infinite alternate; }
-    .amb i:nth-child(3) { animation: d1 30s ease-in-out infinite alternate-reverse; }
-  }
-  @keyframes d1 { to { transform: translate(14vmax, 8vmax) scale(1.1); } }
-  @keyframes d2 { to { transform: translate(-12vmax, 12vmax) scale(.9); } }
-
-  /* nav */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,15,.72); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid transparent; transition: border-color .3s; }
-  nav.scrolled { border-bottom-color: var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(64px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
-  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
-  .logo span { color: #fb7185; }
-  .links { display: flex; gap: 4px; align-items: center; }
-  .links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 600; padding: 8px 12px; border-radius: 10px; transition: color .2s, background-color .2s; }
-  .links a:hover { color: #fff; background: rgba(255,255,255,.06); }
-  .links a.cta { color: #fff; background: var(--accent); }
-  .links a.cta:hover { background: #e11d48; }
-  @media (max-width: 780px) { .links a:not(.cta) { display: none; } }
-
-  /* buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 16px; text-decoration: none; font-weight: 700; font-size: 1rem;
-    border: 1px solid transparent; cursor: pointer; transition: transform .15s var(--ease), box-shadow .25s, background-color .2s; position: relative; overflow: hidden; font-family: inherit; color: #fff; }
-  .btn:active { transform: scale(.97); }
-  .btn.primary { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), var(--accent); border-color: rgba(255,255,255,.2);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 32px -12px rgba(244,63,94,.85); }
-  .btn.primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -12px rgba(244,63,94,1); }
-  #heroDl::after, .mbar .btn::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); transform: translateX(-120%); animation: sheen 3.4s var(--ease) infinite 1.2s; }
-  .btn.ghost { background: rgba(255,255,255,.06); border-color: var(--line2); }
-  .btn.ghost:hover { background: rgba(255,255,255,.1); }
-  .btn.off { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--muted); cursor: default; }
-  .btn small { display: block; font-size: .72rem; font-weight: 500; opacity: .8; }
-  .btn .tx { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-  @keyframes sheen { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-
-  /* hero */
-  .hero { display: grid; gap: clamp(28px, 5vw, 56px); align-items: center; padding: clamp(28px, 6vw, 80px) 0 clamp(28px, 5vw, 56px); }
-  @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr .9fr; } }
-  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 650; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.3); color: #6ee7b7; }
-  .badge i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: br 1.6s ease-in-out infinite; }
-  @keyframes br { 50% { opacity: .35; } }
-  h1 { font-size: clamp(2.1rem, 6.4vw, 3.9rem); line-height: 1.03; letter-spacing: -.04em; margin: 16px 0 14px; }
-  h1 em { font-style: normal; background: linear-gradient(100deg, #fb7185, #f43f5e 40%, #f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6; color: var(--muted); margin: 0 0 24px; max-width: 560px; }
-  .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; }
-  @media (max-width: 480px) { .hero .acts .btn { width: 100%; } }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; min-height: 28px; }
-  .chip.ph { color: transparent; background: rgba(255,255,255,.035); }
-  .chip { padding: 5px 11px; border-radius: 999px; font-size: .78rem; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: #d4d4d8; }
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .reveal.in { opacity: 1; transform: none; }
-  .hero .reveal { opacity: 1; transform: none; transition: none; animation: heroIn .8s var(--ease) both; animation-delay: var(--hd, 0ms); }
-  .hero h1.reveal, .hero .lead.reveal { animation-name: heroUp; }
-  @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } }
-  @keyframes heroUp { from { transform: translateY(12px); } }
-
-  /* ================= hero demo: a working ClipForge phone ================= */
-  .demo { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
-  .stage { position: relative; width: 100%; display: flex; justify-content: center; perspective: 1600px; padding: 10px 0 8px; }
-  .stage .halo { position: absolute; z-index: 0; left: 50%; top: 48%; width: min(100%, 520px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(244,63,94,.30), rgba(139,92,246,.13) 42%, transparent 68%); }
-  .stage .floor { position: absolute; z-index: 0; left: 50%; bottom: 0; width: min(70%, 300px); height: 34px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); pointer-events: none; }
-  .phone { position: relative; z-index: 2; width: min(300px, 72vw); aspect-ratio: 9 / 19.3; border-radius: 48px; padding: 9px;
-    background: linear-gradient(150deg, #4a4a5e, #1b1b23 36%, #0c0c11 72%, #2a2a35);
-    box-shadow: 0 70px 110px -45px #000, 0 34px 70px -34px rgba(244,63,94,.45), 0 0 0 1px rgba(0,0,0,.85), inset 0 0 0 1.5px rgba(255,255,255,.1), inset 0 1px 1px rgba(255,255,255,.32);
-    transform: rotateY(var(--ry, -8deg)) rotateX(var(--rx, 3deg)); }
-  .phone.idle { animation: tilt 10s ease-in-out infinite alternate; }
-  @keyframes tilt { from { transform: rotateY(-9deg) rotateX(4deg); } to { transform: rotateY(7deg) rotateX(-1deg); } }
-  .phone::before { content: ''; position: absolute; right: -3px; top: 23%; width: 3px; height: 11%; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, #22222b, #3a3a46); }
-  .phone::after { content: ''; position: absolute; left: -3px; top: 19%; width: 3px; height: 7%; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, #3a3a46, #22222b); box-shadow: 0 calc(7% + 60px) 0 #2a2a33; }
-  .phone .glare { position: absolute; z-index: 70; inset: 9px; border-radius: 39px; pointer-events: none;
-    background: linear-gradient(calc(115deg + var(--gl, 0deg)), rgba(255,255,255,.12), rgba(255,255,255,0) 30%, rgba(255,255,255,0) 72%, rgba(255,255,255,.05)); }
-
-  .screen { position: relative; width: 100%; height: 100%; border-radius: 39px; overflow: hidden; background: #0a0a0f; container-type: size; font-size: 4cqw; line-height: 1.3; isolation: isolate; -webkit-user-select: none; user-select: none; }
-  .screen::after { content: ''; position: absolute; z-index: 60; left: 50%; bottom: 1.6cqw; width: 34cqw; height: 1.2cqw; border-radius: 1cqw; background: rgba(255,255,255,.55); transform: translateX(-50%); }
-  .screen svg.i { width: 4.6cqw; height: 4.6cqw; stroke-width: 2.2; }
-  .links a.comm-link { color: #fbbf24; display: inline-flex; align-items: center; gap: 6px; }
-  .links a.comm-link:hover { color: #fde68a; background: rgba(251,191,36,.1); }
-  .cdot { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 0 rgba(251,191,36,.6); animation: cdot 2s ease-out infinite; }
-  @keyframes cdot { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(251,191,36,0); } }
-  @media (max-width: 640px) { .links a.comm-link { display: inline-flex !important; padding: 8px 8px; } }
-  @media (max-width: 370px) { .logo b { display: none; } .links a.cta { padding: 8px 11px; } }
-  .paused, .paused *, .paused *::before, .paused *::after, .sc:not(.on) * { animation-play-state: paused !important; }
-  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-
-  /* status bar, app bar, tab bar, finger, notification */
-  .sb { position: absolute; z-index: 45; top: 0; left: 0; right: 0; height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.2cqw 8cqw 0; font-size: 3.3cqw; font-weight: 700; pointer-events: none; }
-  .sb::after { content: ''; position: absolute; left: 50%; top: 2.6cqw; width: 26cqw; height: 7.4cqw; border-radius: 4cqw; background: #000; transform: translateX(-50%); }
-  .sb .ic { display: flex; gap: 1.4cqw; align-items: center; }
-  .sb .sig { display: flex; align-items: flex-end; gap: .5cqw; height: 2.6cqw; } .sb .sig i { width: .8cqw; border-radius: .3cqw; background: #fff; }
-  .sb .bat { width: 6.2cqw; height: 2.9cqw; border-radius: .9cqw; border: 1px solid rgba(255,255,255,.6); padding: .35cqw; } .sb .bat i { display: block; height: 100%; width: 78%; border-radius: .4cqw; background: #fff; }
-  .ab { position: absolute; z-index: 30; top: 11cqw; left: 0; right: 0; height: 11cqw; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; padding: 0 5cqw; background: linear-gradient(180deg, #0a0a0f 72%, rgba(10,10,15,0)); }
-  .ab .br { display: flex; align-items: center; gap: 2cqw; font-weight: 800; font-size: 4.5cqw; letter-spacing: -.02em; } .ab .br span { color: #fb7185; } .ab .br img { width: 7.2cqw; height: 7.2cqw; }
-  .ab .rt { display: flex; align-items: center; gap: 2cqw; }
-  .ab .bell { position: relative; width: 8cqw; height: 8cqw; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.07); border: 1px solid var(--line2); }
-  .ab .bell svg.i { width: 4cqw; height: 4cqw; }
-  .ab .bell b { position: absolute; top: -.8cqw; right: -.8cqw; min-width: 3.8cqw; height: 3.8cqw; border-radius: 2cqw; background: var(--accent); font-size: 2.3cqw; line-height: 3.8cqw; text-align: center; transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
-  .ab .bell.has b { transform: scale(1); } .ab .bell.has svg { animation: ring .9s ease-in-out 2; transform-origin: 50% 10%; }
-  @keyframes ring { 20% { transform: rotate(18deg); } 40% { transform: rotate(-14deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
-  .xpill { display: inline-flex; align-items: center; gap: 1cqw; padding: .9cqw 2.2cqw; border-radius: 99px; font-size: 2.6cqw; font-weight: 700; white-space: nowrap; background: rgba(52,211,153,.13); border: 1px solid rgba(52,211,153,.3); color: #6ee7b7; transition: background-color .3s, border-color .3s, color .3s; }
-  .xpill svg.i { width: 3cqw; height: 3cqw; }
-  .xpill.ai { background: rgba(168,85,247,.14); border-color: rgba(168,85,247,.38); color: #d8b4fe; }
-  .xpill.run { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.35); color: #fda4af; }
-  .xpill.run::before { content: ''; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; border: .5cqw solid currentColor; border-top-color: transparent; animation: spin .9s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .tb { position: absolute; z-index: 26; left: 4cqw; right: 4cqw; bottom: 5cqw; height: 14.5cqw; border-radius: 6cqw; padding: 1.3cqw; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(24,24,32,.97); border: 1px solid var(--line2); box-shadow: 0 3cqw 8cqw -3cqw rgba(0,0,0,.9); }
-  .tb .ind { position: absolute; top: 1.3cqw; bottom: 1.3cqw; left: 1.3cqw; width: calc((100% - 2.6cqw) / 3); border-radius: 4.6cqw; background: rgba(255,255,255,.1); transform: translateX(calc(var(--ti, 0) * 100%)); transition: transform .55s var(--ease); }
-  .tb span { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5cqw; font-size: 2.5cqw; font-weight: 700; color: var(--dim); transition: color .3s; }
-  .tb span.on { color: #fff; } .tb span.on svg { color: #fb7185; }
-  .fing { position: absolute; z-index: 55; left: 0; top: 0; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; opacity: 0; transform: translate(85cqw, 200cqw); transition: transform .62s cubic-bezier(.5,0,.2,1), opacity .3s; pointer-events: none; }
-  .fing.show { opacity: 1; }
-  .fing i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(255,255,255,.7), rgba(255,255,255,.28)); border: 2px solid rgba(255,255,255,.92); box-shadow: 0 1.6cqw 4cqw rgba(0,0,0,.55); transition: transform .14s; }
-  .fing.press i { transform: scale(.72); }
-  .fing b { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; opacity: 0; }
-  .fing.rip b { animation: rip .6s ease-out; }
-  @keyframes rip { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.5); opacity: 0; } }
-  .screen .prs { transform: scale(.94) !important; filter: brightness(1.25); transition: transform .14s, filter .14s; }
-  .notif { position: absolute; z-index: 48; left: 3cqw; right: 3cqw; top: 2cqw; display: flex; gap: 2.6cqw; align-items: center; padding: 2.8cqw 3cqw; border-radius: 5cqw; background: rgba(40,40,50,.98); border: 1px solid var(--line2); box-shadow: 0 4cqw 10cqw -3cqw #000; transform: translateY(-130%); transition: transform .6s var(--ease); }
-  .notif.show { transform: none; }
-  .notif img { width: 8.6cqw; height: 8.6cqw; border-radius: 2.4cqw; flex-shrink: 0; }
-  .notif div { min-width: 0; } .notif b { display: block; font-size: 3.1cqw; } .notif small { display: block; font-size: 2.8cqw; color: #d4d4d8; }
-  .notif em { margin-left: auto; align-self: flex-start; font-style: normal; font-size: 2.4cqw; color: var(--dim); }
-
-  /* scenes */
-  .sc { position: absolute; inset: 22cqw 0 0; padding: 2cqw 5cqw 22cqw; opacity: 0; transform: translateX(42%) scale(.96); transition: transform .75s var(--ease), opacity .45s ease; pointer-events: none; }
-  .sc.on { opacity: 1; transform: none; }
-  .sc:not(.on):not(.out) { content-visibility: hidden; }
-  .sc.out { opacity: 0; transform: translateX(-30%) scale(.92); }
-  .sc.notr, .sc.notr * { transition: none !important; }
-  .sc.full { inset: 0; padding: 0; z-index: 40; overflow: hidden; border-radius: 10cqw; transform: scale(.5) translateY(-12%); }
-  .sc.full.on { transform: none; border-radius: 0; }
-  .sc.full.out { transform: scale(1.1); }
-  .sc .rv { opacity: 0; transform: translateY(3cqw); transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0s); }
-  .sc.on .rv { opacity: 1; transform: none; }
-  .xh { font-size: 6.6cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 1cqw 0; }
-  .xs { margin: 0 0 3.4cqw; font-size: 3.15cqw; color: var(--muted); line-height: 1.4; }
-  .xc { position: relative; border-radius: 5cqw; padding: 3.6cqw; background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 45%), #14141b; border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 3cqw 6cqw -4cqw rgba(0,0,0,.8); }
-  .xl { display: flex; justify-content: space-between; gap: 2cqw; font-size: 2.45cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 3cqw 0 1.5cqw; }
-  .xl:first-child { margin-top: 0; } .xl em { font-style: normal; text-transform: none; letter-spacing: 0; color: #fda4af; }
-  .xchips { display: flex; gap: 1.3cqw; }
-  .xchips span { flex: 1; text-align: center; padding: 1.7cqw 0; border-radius: 99px; font-size: 2.9cqw; font-weight: 650; background: rgba(255,255,255,.05); border: 1px solid var(--line2); color: var(--muted); transition: background-color .3s, border-color .3s, color .3s, transform .14s; }
-  .xchips span.on { background: rgba(244,63,94,.16); border-color: rgba(244,63,94,.6); color: #fff; }
-  .xseg { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: .8cqw; padding: .8cqw; border-radius: 3.4cqw; background: rgba(0,0,0,.3); border: 1px solid var(--line); }
-  .xseg span { display: flex; align-items: center; justify-content: center; gap: 1cqw; padding: 1.7cqw 0; border-radius: 2.6cqw; font-size: 2.8cqw; font-weight: 650; color: var(--muted); border: 1px solid transparent; transition: background-color .3s, color .3s, border-color .3s; white-space: nowrap; }
-  .xseg span.on { background: #262630; color: #fff; border-color: var(--line2); box-shadow: 0 .6cqw 2cqw -1cqw rgba(0,0,0,.6); }
-  .xseg .ar { display: inline-block; border: .45cqw solid currentColor; border-radius: .5cqw; }
-  .xbtn { display: flex; align-items: center; justify-content: center; gap: 2cqw; height: 11cqw; border-radius: 3.6cqw; font-weight: 750; font-size: 3.5cqw; color: #fff;
-    background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), var(--accent); border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2.4cqw 5cqw -2.4cqw rgba(244,63,94,.9); transition: transform .14s, filter .3s, opacity .4s, background-color .3s; }
-  .xbtn.gh { background: rgba(255,255,255,.06); border-color: var(--line2); box-shadow: none; }
-  .xsw { position: relative; width: 11cqw; height: 6.6cqw; border-radius: 99px; background: #262630; border: 1px solid var(--line2); flex-shrink: 0; transition: background-color .3s; }
-  .xsw::before { content: ''; position: absolute; left: .6cqw; top: .6cqw; width: 5cqw; height: 5cqw; border-radius: 50%; background: #d4d4d8; transition: transform .35s var(--ease), background-color .3s; }
-  .xsw.on, .s2.k1 .xsw { background: var(--accent); } .xsw.on::before, .s2.k1 .xsw::before { transform: translateX(4.4cqw); background: #fff; }
-  .srow { display: flex; align-items: center; gap: 2.4cqw; margin-top: 3cqw; padding: 2.4cqw 2.6cqw; border-radius: 3.4cqw; background: rgba(255,255,255,.035); border: 1px solid var(--line); transition: border-color .4s, background-color .4s; }
-  .srow div { flex: 1; min-width: 0; } .srow b { display: block; font-size: 3.1cqw; } .srow small { display: block; font-size: 2.5cqw; color: var(--muted); }
-  .srow s { text-decoration: none; font-size: 2cqw; font-weight: 800; padding: .3cqw 1.2cqw; border-radius: 1cqw; background: var(--accent); margin-left: 1cqw; vertical-align: .3cqw; }
-  .srow.on, .s2.k1 .srow { border-color: rgba(244,63,94,.45); background: rgba(244,63,94,.07); }
-
-  /* drawn people + podcast studio (pure CSS) */
-  .studio { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(50% 45% at 80% 18%, rgba(249,115,22,.34), transparent 70%), radial-gradient(60% 55% at 12% 90%, rgba(139,92,246,.4), transparent 70%), linear-gradient(180deg, #241b36, #130f1c 78%); }
-  .studio .shelf { position: absolute; left: 6%; right: 6%; top: 30%; height: 10%; border-bottom: 2px solid rgba(0,0,0,.35);
-    background: repeating-linear-gradient(90deg, #4a3a66 0 3.5%, #34284a 3.5% 6%, #5b3f4f 6% 8.5%, transparent 8.5% 13%, #3d3157 13% 16%, transparent 16% 22%) bottom / 100% 82% no-repeat; opacity: .8; }
-  .studio .neon { position: absolute; left: 8%; top: 9%; width: 15%; height: 9%; border-radius: 1.2cqw; border: 2px solid #fb7185; box-shadow: 0 0 10px #f43f5e, inset 0 0 8px rgba(244,63,94,.7); opacity: .85; }
-  .studio.solo .neon { display: none; }
-  .studio .lamp { position: absolute; right: 9%; top: 8%; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #fde68a; box-shadow: 0 0 22px 8px rgba(253,230,138,.35); }
-  .studio .desk { position: absolute; left: 0; right: 0; bottom: 0; height: 15%; background: linear-gradient(180deg, #2e2340, #17121f); border-top: 1px solid rgba(255,255,255,.08); }
-  .studio .mic { position: absolute; bottom: 12%; width: 4.5%; height: 20%; transform: translateX(-50%); border-radius: 40% 40% 12% 12%; background: linear-gradient(90deg, #52525b, #18181b); box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
-  .studio.duo .guy { --w: 25%; }
-  .studio.solo .guy { --w: 92%; bottom: 0; }
-  .s7 .studio.solo .guy { --w: 100%; bottom: 14%; }
-  .guy { position: absolute; bottom: 12%; left: var(--x, 50%); width: var(--w, 28%); aspect-ratio: .78; transform: translateX(-50%); }
-  .guy i { position: absolute; display: block; }
-  .guy .hb { left: 50%; top: -2%; width: 62%; height: 66%; transform: translateX(-50%); border-radius: 46% 46% 22% 22%; background: var(--hr, #2b1d17); display: none; }
-  .guy.f .hb { display: block; }
-  .guy .bd { left: 2%; right: 2%; bottom: 0; height: 46%; border-radius: 48% 48% 8% 8% / 62% 62% 8% 8%; background: linear-gradient(180deg, var(--sh, #f43f5e), var(--sh2, #9f1239)); }
-  .guy .bd::before { content: ''; position: absolute; left: 50%; top: -22%; width: 22%; height: 32%; transform: translateX(-50%); border-radius: 0 0 40% 40%; background: var(--sk2, #c98a64); }
-  .guy .hd { left: 50%; top: 0; width: 50%; aspect-ratio: .84; transform: translateX(-50%); border-radius: 46% 46% 44% 44% / 50% 50% 50% 50%; background: radial-gradient(circle at 40% 36%, var(--sk1, #f3c3a0), var(--sk2, #c98a64) 80%); }
-  .guy .hd::before, .guy .hd::after { content: ''; position: absolute; top: 50%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #241510; animation: blink 4.6s infinite; }
-  .guy .hd::before { left: 29%; } .guy .hd::after { right: 29%; }
-  @keyframes blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
-  .guy .hr { left: -4%; right: -4%; top: -7%; height: 44%; border-radius: 50% 50% 24% 24% / 80% 80% 22% 22%; background: var(--hr, #2b1d17); }
-  .guy .mo { left: 50%; bottom: 17%; width: 24%; height: 6%; margin-left: -12%; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: #6b2420; transform-origin: top; }
-  .guy.talk .mo { animation: talk .24s ease-in-out infinite alternate; }
-  .guy.talk .hd { animation: nod 1.3s ease-in-out infinite alternate; }
-  @keyframes talk { to { transform: scaleY(2.4); } }
-  @keyframes nod { from { transform: translateX(-50%) rotate(-3deg); } to { transform: translateX(-50%) rotate(3deg) translateY(2%); } }
-  .guy.f { --sk1: #f6cfb2; --sk2: #d39a76; --hr: #5a2d1a; --sh: #a855f7; --sh2: #6b21a8; }
-  .guy.b { --sk1: #c48a5f; --sk2: #8d5a3a; --hr: #111; --sh: #f59e0b; --sh2: #b45309; }
-  .guy.c { --hr: #6b3f1d; --sh: #22c55e; --sh2: #15803d; }
-  .guy.d { --sk1: #8a5a3c; --sk2: #5e3a24; --hr: #0b0b0b; --sh: #6366f1; --sh2: #3730a3; }
-  .guy.e { --sk1: #f6cfb2; --sk2: #d39a76; --hr: #1c1917; --sh: #06b6d4; --sh2: #0e7490; }
-
-  /* scene 1: pick a video / paste a link */
-  .s1 .pick { display: flex; align-items: center; gap: 3cqw; padding: 4cqw 3.6cqw; border-style: dashed; border-color: rgba(251,113,133,.4); }
-  .s1 .pick .ic { width: 11cqw; height: 11cqw; border-radius: 3.4cqw; display: grid; place-items: center; background: rgba(244,63,94,.14); color: #fb7185; flex-shrink: 0; }
-  .s1 .pick strong { display: block; font-size: 3.6cqw; } .s1 .pick small { color: var(--muted); font-size: 2.8cqw; }
-  .s1 .or { display: flex; align-items: center; gap: 2cqw; margin: 3.4cqw 0; font-size: 2.6cqw; color: var(--dim); } .s1 .or::before, .s1 .or::after { content: ''; flex: 1; height: 1px; background: var(--line2); }
-  .s1 .url { display: flex; align-items: center; gap: 2cqw; height: 11cqw; padding: 0 1.4cqw 0 3cqw; border-radius: 3.4cqw; border: 1px solid var(--line2); background: rgba(0,0,0,.35); font-size: 3cqw; color: #e4e4e7; transition: border-color .3s, box-shadow .3s; }
-  .s1 .url > svg.i { color: var(--dim); width: 4cqw; height: 4cqw; }
-  .s1 .url .ph { flex: 1; min-width: 0; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .s1 .url .ty { display: none; flex: 1; min-width: 0; font-size: 2.9cqw; }
-  .s1 .url .ty span { display: inline-block; vertical-align: middle; overflow: hidden; white-space: nowrap; width: 0; border-right: 2px solid #fb7185; }
-  .s1 .url em { font-style: normal; font-size: 2.6cqw; font-weight: 700; padding: 1.4cqw 2.4cqw; border-radius: 2.4cqw; background: rgba(255,255,255,.08); }
-  .s1.k1 .url { border-color: rgba(251,113,133,.7); box-shadow: 0 0 0 1cqw rgba(244,63,94,.14); }
-  .s1.k2 .url .ph { display: none; } .s1.k2 .url .ty { display: block; }
-  .s1.k2 .url .ty span { width: 22ch; transition: width 1.1s steps(22); }
-  .s1 .prev { display: flex; gap: 3cqw; align-items: center; margin-top: 3cqw; padding: 2.6cqw; opacity: 0; transform: translateY(4cqw) scale(.96); transition: opacity .5s var(--ease), transform .6s var(--ease); }
-  .s1.k3 .prev { opacity: 1; transform: none; }
-  .s1 .prev .th { position: relative; width: 30cqw; aspect-ratio: 16/9; border-radius: 2.4cqw; overflow: hidden; flex-shrink: 0; }
-  .s1 .prev .th s { position: absolute; z-index: 3; right: 1cqw; bottom: 1cqw; text-decoration: none; font-size: 2.1cqw; font-weight: 800; padding: .2cqw 1cqw; border-radius: 1cqw; background: rgba(0,0,0,.78); }
-  .s1 .prev .pm { flex: 1; min-width: 0; } .s1 .prev strong { display: block; font-size: 3cqw; line-height: 1.25; } .s1 .prev small { font-size: 2.5cqw; color: var(--muted); }
-  .s1 .prev .dl { margin-top: 1.6cqw; height: 1.2cqw; border-radius: 1cqw; background: rgba(255,255,255,.08); overflow: hidden; }
-  .s1 .prev .dl i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #fb7185, #f97316); transition: transform 1.1s ease-out .3s; }
-  .s1.k3 .prev .dl i { transform: none; }
-  .s1 .go { margin-top: 3.6cqw; opacity: .35; filter: grayscale(.7); } .s1.k4 .go { opacity: 1; filter: none; }
-
-  /* scene 2: settings */
-  .s2 .xc { padding: 3.4cqw; }
-  .s2 .sws { display: flex; gap: 2.2cqw; margin-top: 2.2cqw; align-items: center; }
-  .s2 .sws i { width: 6cqw; height: 6cqw; border-radius: 50%; border: .5cqw solid rgba(255,255,255,.15); }
-  .s2 .sws i.on { border-color: #fff; box-shadow: 0 0 0 .8cqw rgba(255,255,255,.16); }
-  .s2 .sws small { margin-left: auto; font-size: 2.5cqw; color: var(--dim); }
-  .s2 .go { margin-top: 3.4cqw; } .s2 .go b { display: inline-block; min-width: 2.2ch; text-align: center; }
-
-  /* scene 3: transcription */
-  .s3 .ringw { display: flex; justify-content: center; margin: 0 0 2.6cqw; }
-  .s3 .ring { position: relative; width: 42cqw; aspect-ratio: 1; }
-  .s3 .ring::before { content: ''; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(244,63,94,.32), transparent 70%); animation: glow 2.4s ease-in-out infinite; }
-  .s3.k2 .ring::before { background: radial-gradient(circle, rgba(52,211,153,.34), transparent 70%); }
-  @keyframes glow { 50% { transform: scale(1.15); opacity: .6; } }
-  .s3 .ring svg { position: relative; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .s3 .ring circle { fill: none; stroke-width: 9; } .s3 .ring .trk { stroke: rgba(255,255,255,.08); }
-  .s3 .ring .val { stroke: url(#rgd); stroke-linecap: round; stroke-dasharray: 326.73; stroke-dashoffset: 326.73; transition: stroke .3s; }
-  .s3.k2 .ring .val { stroke: #34d399; }
-  .s3 .ring .ctr { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .s3 .ring .ctr b { font-size: 9cqw; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .s3 .ring .ctr span { font-size: 2.6cqw; color: var(--muted); }
-  .s3 .prov { display: flex; align-items: center; justify-content: center; gap: 2cqw; margin-bottom: 2.6cqw; } .s3 .prov small { font-size: 2.5cqw; color: var(--dim); }
-  .s3 .pn { display: inline-block; } .s3 .pn.flip { animation: flip .4s var(--ease); } @keyframes flip { from { transform: translateY(70%); opacity: 0; } }
-  .s3 .live { padding: 3cqw; }
-  .s3 .wv { display: flex; align-items: center; gap: .7cqw; height: 8cqw; }
-  .s3 .wv i { flex: 1; height: 100%; border-radius: 1cqw; background: linear-gradient(180deg, #fb7185, #f97316); transform: scaleY(.2); }
-  .s3.on .wv i { animation: wv .8s ease-in-out infinite alternate; animation-delay: var(--d); }
-  .s3.k2 .wv i { animation: none; transform: scaleY(.15); background: #34d399; }
-  @keyframes wv { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
-  .s3 .tx { margin: 2.4cqw 0 0; font-size: 3.1cqw; line-height: 1.55; color: #e4e4e7; min-height: 14cqw; }
-  .s3 .tx u { text-decoration: none; font-size: 2.3cqw; color: #a78bfa; margin-right: .6cqw; }
-  .s3 .tx span { opacity: 0; } .s3.k1 .tx span { animation: wIn .9s var(--ease) both; animation-delay: var(--d); }
-  @keyframes wIn { 0% { opacity: 0; } 25% { opacity: 1; color: #fb7185; } 100% { opacity: 1; color: #e4e4e7; } }
-  .steps { display: grid; gap: .6cqw; margin-top: 3cqw; }
-  .steps span { display: flex; align-items: center; gap: 2cqw; font-size: 2.8cqw; color: var(--dim); }
-  .steps span::before { content: ''; width: 3.6cqw; height: 3.6cqw; border-radius: 50%; border: .5cqw solid rgba(255,255,255,.18); flex-shrink: 0; }
-  .steps span.ok { color: #d4d4d8; } .steps span.ok::before { border-color: #34d399; background: #34d399 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052e1f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70% no-repeat; }
-  .steps span.run { color: #fff; } .steps span.run::before { border-color: #f43f5e; border-top-color: transparent; animation: spin .9s linear infinite; }
-
-  /* scene 4: AI scores the moments */
-  .s4 .heat { padding: 4cqw 3cqw 2cqw; }
-  .s4 .hb { position: relative; display: flex; align-items: flex-end; gap: .5cqw; height: 20cqw; }
-  .s4 .hb i { flex: 1; border-radius: .8cqw .8cqw 0 0; background: rgba(255,255,255,.14); transition: background-color .5s; }
-  .s4.k2 .hb i.h { background: linear-gradient(180deg, #fb7185, #f97316); }
-  .s4 .scan { position: absolute; top: 3cqw; bottom: 6cqw; left: 3cqw; width: 2px; background: #fff; box-shadow: 0 0 2.4cqw .6cqw rgba(255,255,255,.6); opacity: 0; }
-  .s4.k1 .scan { animation: scan 1.5s ease-in-out both; }
-  @keyframes scan { 0% { left: 3cqw; opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - 3cqw); opacity: 0; } }
-  .s4 .mk { position: absolute; z-index: 2; top: 1.4cqw; font-size: 2.4cqw; font-weight: 800; padding: .4cqw 1.6cqw; border-radius: 99px; background: #fb7185; transform: translateX(-50%) scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--d); }
-  .s4.k2 .mk { transform: translateX(-50%) scale(1); }
-  .s4 .rul { display: flex; justify-content: space-between; margin-top: 1.4cqw; font-size: 2.1cqw; color: var(--dim); }
-  .s4 .ml { display: grid; gap: 1.8cqw; margin-top: 3cqw; }
-  .s4 .mi { display: flex; align-items: center; gap: 2.6cqw; padding: 2cqw; border-radius: 3.6cqw; background: #16161e; border: 1px solid var(--line); opacity: 0; transform: translateX(8cqw); transition: opacity .45s var(--ease), transform .55s var(--ease); transition-delay: var(--d); }
-  .s4.k2 .mi { opacity: 1; transform: none; }
-  .s4 .mi .mt { position: relative; width: 9cqw; aspect-ratio: 9/14; border-radius: 1.8cqw; overflow: hidden; flex-shrink: 0; }
-  .s4 .mi .mx { flex: 1; min-width: 0; } .s4 .mi b { display: block; font-size: 2.95cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .s4 .mi small { font-size: 2.4cqw; color: var(--muted); }
-  .s4 .mi em { position: relative; flex-shrink: 0; width: 9cqw; height: 9cqw; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 2.9cqw; color: #fbbf24; background: conic-gradient(#fbbf24 calc(var(--p, 0) * 1%), rgba(255,255,255,.08) 0); }
-  .s4 .mi em::before { content: ''; position: absolute; inset: .7cqw; border-radius: 50%; background: #16161e; } .s4 .mi em span { position: relative; }
-
-  /* scene 5: cut silences */
-  .s5 .srow { margin: 0 0 3cqw; }
-  .s5 .wav { padding: 3cqw; }
-  .s5 .wl { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; font-size: 2.7cqw; color: var(--muted); margin-bottom: 2.2cqw; } .s5 .wl b { color: #fff; font-size: 3.4cqw; }
-  .s5 .wf { position: relative; display: flex; height: 22cqw; border-radius: 2cqw; background: rgba(0,0,0,.3); padding: 0 1cqw; overflow: hidden; }
-  .s5 .wf > div { position: relative; flex: var(--g) 1 0; min-width: 0; display: flex; align-items: center; gap: .45cqw; padding: 0 .2cqw; overflow: hidden; transition: flex-grow .9s var(--ease), padding .9s, opacity .6s; }
-  .s5 .wf > div i { flex: 1; min-width: .3cqw; height: var(--h); border-radius: .6cqw; background: linear-gradient(180deg, #a78bfa, #ec4899); }
-  .s5 .wf .si i { background: rgba(255,255,255,.22); }
-  .s5 .wf .si::after { content: ''; position: absolute; inset: 9% 0; border-radius: 1.4cqw; background: repeating-linear-gradient(135deg, rgba(244,63,94,.38) 0 1cqw, rgba(244,63,94,.12) 1cqw 2cqw); border: 1px solid rgba(251,113,133,.85); opacity: 0; transform: scaleY(.7); transition: opacity .4s, transform .4s var(--ease); }
-  .s5 .wf .si em { position: absolute; z-index: 2; left: 50%; top: 50%; font-style: normal; font-size: 2.2cqw; font-weight: 800; color: #fff; background: #e11d48; padding: .3cqw 1cqw; border-radius: 1cqw; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%) scale(.6); transition: opacity .35s, transform .35s var(--ease); }
-  .s5.k1 .wf .si::after { opacity: 1; transform: none; } .s5.k1 .wf .si em { opacity: 1; transform: translate(-50%, -50%); }
-  .s5.k2 .wf .si { flex-grow: 0; padding: 0; opacity: 0; }
-  .s5 .wf .ph { position: absolute; z-index: 3; top: 0; bottom: 0; left: 1cqw; width: 2px; background: #fff; box-shadow: 0 0 2cqw .4cqw rgba(255,255,255,.7); opacity: 0; }
-  .s5.k3 .wf .ph { animation: phd 1.9s linear both; } @keyframes phd { 0% { left: 1cqw; opacity: 1; } 95% { opacity: 1; } 100% { left: calc(100% - 1cqw); opacity: 0; } }
-  .s5 .cmp { display: grid; gap: 2.2cqw; margin-top: 3.4cqw; }
-  .s5 .cmp div { display: grid; grid-template-columns: 12cqw 1fr 10cqw; align-items: center; gap: 2cqw; font-size: 2.7cqw; color: var(--muted); }
-  .s5 .cmp i { height: 2.4cqw; border-radius: 2cqw; background: rgba(255,255,255,.16); transform-origin: left; transition: transform .9s var(--ease); }
-  .s5 .cmp .b i { background: linear-gradient(90deg, #fb7185, #f97316); } .s5.k2 .cmp .b i { transform: scaleX(.76); }
-  .s5 .cmp b { color: #fff; text-align: right; }
-  .s5 .sv { display: flex; justify-content: center; margin-top: 3.6cqw; }
-  .s5 .sv .xpill { font-size: 2.9cqw; padding: 1.4cqw 3cqw; opacity: 0; transform: scale(.7); transition: opacity .4s, transform .45s cubic-bezier(.3,1.6,.5,1); } .s5.k3 .sv .xpill { opacity: 1; transform: none; }
-
-  /* scene 6: auto framing */
-  .s6 { --cl: .113; --cw: .3164; --r: .5625; }
-  .s6 .wide { position: relative; aspect-ratio: 16/9; border-radius: 3.4cqw; overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 3cqw 6cqw -3cqw #000; }
-  .s6 .wide .in { position: absolute; inset: 0; }
-  .s6 .fb { position: absolute; z-index: 3; top: 27%; width: 14%; height: 32%; margin-left: -7%; border: 1.5px dashed rgba(52,211,153,.6); border-radius: 1.6cqw; opacity: 0; transition: opacity .4s, border-color .3s, box-shadow .3s; }
-  .s6.k1 .fb { opacity: 1; } .s6 .fb.act { border-style: solid; border-color: #34d399; box-shadow: 0 0 2cqw rgba(52,211,153,.55); }
-  .s6 .fb b { position: absolute; left: -1px; bottom: 100%; margin-bottom: .5cqw; font-size: 1.9cqw; font-weight: 800; padding: .1cqw .9cqw; border-radius: .7cqw; background: #34d399; color: #052e1f; white-space: nowrap; opacity: 0; transition: opacity .3s; }
-  .s6 .fb.act b { opacity: 1; }
-  .s6 .crop { position: absolute; z-index: 4; top: 0; bottom: 0; left: calc(var(--cl) * 100%); width: calc(var(--cw) * 100%); border: 2px solid #fff; border-radius: 1.4cqw; box-shadow: 0 0 0 100cqw rgba(0,0,0,.55); transition: left .9s cubic-bezier(.45,0,.2,1), width .6s var(--ease); }
-  .s6 .crop::before, .s6 .crop::after { content: ''; position: absolute; width: 3.4cqw; height: 3.4cqw; border: .7cqw solid #34d399; }
-  .s6 .crop::before { left: -.7cqw; top: -.7cqw; border-right: 0; border-bottom: 0; border-radius: 1.4cqw 0 0 0; } .s6 .crop::after { right: -.7cqw; bottom: -.7cqw; border-left: 0; border-top: 0; border-radius: 0 0 1.4cqw 0; }
-  .s6 .xseg { margin-top: 3cqw; }
-  .s6 .res { display: flex; gap: 3cqw; align-items: center; margin-top: 3cqw; }
-  .s6 .pv { position: relative; height: 40cqw; width: calc(40cqw * var(--r)); flex-shrink: 0; border-radius: 2.4cqw; overflow: hidden; border: 1px solid rgba(244,63,94,.5); box-shadow: 0 0 6cqw -2cqw rgba(244,63,94,.6); transition: width .6s var(--ease); }
-  .s6 .pv .in { position: absolute; top: 0; left: 0; height: 100%; width: 71.11cqw; transform: translateX(calc(var(--cl) * -71.11cqw)); transition: transform .9s cubic-bezier(.45,0,.2,1); }
-  .s6 .pv s { position: absolute; z-index: 3; left: 50%; bottom: 6%; transform: translateX(-50%); text-decoration: none; font-size: 2cqw; font-weight: 900; white-space: nowrap; text-shadow: 0 .3cqw 0 #000; }
-  .s6 .facts { flex: 1; min-width: 0; display: grid; gap: 1.8cqw; }
-  .s6 .facts span { display: flex; gap: 1.6cqw; align-items: center; font-size: 2.7cqw; color: #d4d4d8; } .s6 .facts svg.i { width: 3.6cqw; height: 3.6cqw; color: #34d399; }
-  .s6 .facts b { color: #fff; }
-
-  /* scene 7: the finished clip with karaoke captions */
-  .s7 .studio { transition: transform 1.4s var(--ease); } .s7 .studio.zoom { transform: scale(1.12); }
-  .s7 .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 22%, transparent 55%, rgba(0,0,0,.55)); }
-  .s7 .top7 { position: absolute; z-index: 3; top: 13cqw; left: 5cqw; right: 5cqw; display: flex; justify-content: space-between; gap: 2cqw; }
-  .s7 .cap { position: absolute; z-index: 3; left: 4cqw; right: 4cqw; bottom: 31%; text-align: center; font-weight: 900; font-size: 7.2cqw; line-height: 1.2; text-transform: uppercase; letter-spacing: -.01em; }
-  .cap span { display: inline-block; margin: .3cqw .2cqw; padding: 0 .9cqw; border-radius: 1.4cqw; color: #fff; text-shadow: 0 .5cqw 0 #000, 0 0 2.4cqw rgba(0,0,0,.85); opacity: 0; transform: translateY(2cqw) scale(.7); transition: transform .22s cubic-bezier(.3,1.6,.5,1), opacity .15s, color .12s, background-color .12s; }
-  .cap span.v { opacity: 1; transform: none; }
-  .cap.karaoke span.cur { color: var(--hl, #FFE600); transform: scale(1.16); }
-  .cap.box span.cur { background: var(--hl, #FFE600); color: #0b0b10; text-shadow: none; transform: scale(1.08); }
-  .cap.clean { font-weight: 700; text-transform: none; } .cap.clean span { text-shadow: 0 .3cqw 1.4cqw rgba(0,0,0,.9); }
-  .s7 .side { position: absolute; z-index: 3; right: 3.6cqw; bottom: 45%; display: grid; gap: 3.6cqw; justify-items: center; }
-  .s7 .side span { display: grid; justify-items: center; gap: .5cqw; font-size: 2.2cqw; font-weight: 700; }
-  .s7 .side i { width: 9.4cqw; height: 9.4cqw; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); transition: background-color .3s, transform .3s cubic-bezier(.3,1.6,.5,1); }
-  .s7 .side .lk.on i { background: #f43f5e; transform: scale(1.15); }
-  .s7 .info7 { position: absolute; z-index: 3; left: 5cqw; right: 18cqw; bottom: 11cqw; font-size: 2.8cqw; color: #e4e4e7; } .s7 .info7 b { display: block; font-size: 3.2cqw; color: #fff; }
-  .s7 .pb7 { position: absolute; z-index: 3; left: 5cqw; right: 5cqw; bottom: 7cqw; height: 1cqw; border-radius: 1cqw; background: rgba(255,255,255,.25); overflow: hidden; }
-  .s7 .pb7 b { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: #fff; } .s7.on .pb7 b { animation: pfill 5.6s linear both; }
-  @keyframes pfill { to { transform: none; } }
-
-  /* scene 8: clips ready */
-  .s8 .xh { display: flex; align-items: center; gap: 2cqw; } .s8 .xh i { width: 6.4cqw; height: 6.4cqw; border-radius: 50%; display: grid; place-items: center; background: #34d399; color: #052e1f; } .s8 .xh i svg.i { width: 4cqw; height: 4cqw; stroke-width: 3; }
-  .s8 .g8 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
-  .s8 .th { position: relative; aspect-ratio: 9/16; border-radius: 2.8cqw; overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 2cqw 5cqw -2cqw rgba(0,0,0,.8); opacity: 0; transform: translateY(4cqw) scale(.88); transition: opacity .45s var(--ease), transform .55s var(--ease); transition-delay: var(--d); }
-  .s8.on .th { opacity: 1; transform: none; }
-  .s8 .th .nt { position: absolute; z-index: 3; left: 1.2cqw; top: 1.2cqw; font-size: 2cqw; font-weight: 800; color: #fbbf24; background: rgba(0,0,0,.62); padding: .2cqw 1cqw; border-radius: 1cqw; }
-  .s8 .th s { position: absolute; z-index: 3; right: 1.2cqw; top: 1.2cqw; text-decoration: none; font-size: 2cqw; font-weight: 800; background: rgba(0,0,0,.62); padding: .2cqw 1cqw; border-radius: 1cqw; }
-  .s8 .th em { position: absolute; z-index: 3; left: 4%; right: 4%; bottom: 16%; text-align: center; font-style: normal; font-weight: 900; font-size: 2.5cqw; line-height: 1.15; text-transform: uppercase; text-shadow: 0 .4cqw 0 #000; }
-  .s8 .th em b { color: var(--hl, #FFE600); animation: kw 1.6s steps(1) infinite; animation-delay: var(--d); } @keyframes kw { 50% { color: #fff; } }
-  .s8 .acts8 { display: grid; gap: 2cqw; margin-top: 3.4cqw; }
-  .s8 .sv.ok { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), #059669; box-shadow: none; }
-  .s8 .shr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
-  .s8 .shr span { text-align: center; padding: 2.4cqw 0; border-radius: 3cqw; font-size: 2.8cqw; font-weight: 800; }
-  .s8 .shr span:nth-child(1) { background: #111; border: 1px solid #333; } .s8 .shr span:nth-child(2) { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); } .s8 .shr span:nth-child(3) { background: #e11d48; }
-  .s8 .toast8 { position: absolute; z-index: 5; left: 50%; bottom: 23cqw; display: flex; gap: 1.6cqw; align-items: center; white-space: nowrap; padding: 2cqw 3.4cqw; border-radius: 99px; font-size: 2.8cqw; font-weight: 700; background: #f5f5f7; color: #0a0a0f; box-shadow: 0 3cqw 8cqw -2cqw #000; opacity: 0; transform: translate(-50%, 4cqw); transition: opacity .35s, transform .45s var(--ease); }
-  .s8 .toast8 svg.i { width: 3.6cqw; height: 3.6cqw; color: #059669; stroke-width: 3; }
-  .s8.k1 .toast8 { opacity: 1; transform: translate(-50%, 0); }
-
-  /* chips floating around the phone (parallax + swap per scene) */
-  .float { position: absolute; z-index: 6; padding: 9px 13px; border-radius: 14px; font-size: .8rem; font-weight: 700; background: rgba(28,28,37,.95); border: 1px solid var(--line2); box-shadow: 0 18px 34px -14px #000, inset 0 1px 0 rgba(255,255,255,.08); display: flex; gap: 8px; align-items: center; white-space: nowrap;
-    translate: var(--tx, 0) var(--ty, 0); transition: opacity .4s, transform .5s var(--ease); }
-  .float svg.i { width: 16px; height: 16px; }
-  .float.fa { left: -2%; top: 18%; color: #6ee7b7; } .float.fb { right: -4%; bottom: 20%; color: #d8b4fe; }
-  .float.swap { opacity: 0; transform: translateY(8px) scale(.95); }
-  @media (min-width: 800px) { .float.fa { left: auto; right: calc(50% + 128px); } .float.fb { right: auto; left: calc(50% + 128px); } }
-  @media (min-width: 900px) and (max-width: 1239px) { .float.fa { right: auto; left: 0; } .float.fb { left: auto; right: 0; } }
-  @media (max-width: 799px) { .stage { padding: 30px 0 34px; } .float { font-size: .74rem; padding: 7px 11px; } .float.fa { left: 0; top: 0; } .float.fb { right: 0; bottom: 4px; } }
-
-  /* step rail under the phone */
-  .rail { width: min(100%, 440px); text-align: center; }
-  .rail .ttl { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 1.04rem; min-height: 1.5em; }
-  .rail .ttl em { font-style: normal; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(244,63,94,.14); border: 1px solid rgba(244,63,94,.35); color: #fda4af; font-variant-numeric: tabular-nums; }
-  .rail .dsc { color: var(--muted); font-size: .87rem; line-height: 1.5; min-height: 3em; margin: 6px 0 12px; }
-  .rail .ttl, .rail .dsc { transition: opacity .3s, transform .4s var(--ease); } .rail.chg .ttl, .rail.chg .dsc { opacity: 0; transform: translateY(4px); }
-  .rail .dots { display: flex; gap: 6px; justify-content: center; min-height: 30px; }
-  @media (max-width: 400px) { .rail .dsc { min-height: 4.5em; } }
-  /* 30px-tall hit area, 6px visible track */
-  .rail .dots button { position: relative; width: 30px; height: 30px; padding: 12px 0; border: 0; border-radius: 6px; background: rgba(255,255,255,.12) content-box; cursor: pointer; }
-  .rail .dots button:focus-visible { outline: 2px solid #fb7185; outline-offset: 2px; }
-  .rail .dots button i { position: absolute; inset: 12px 0; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #fb7185, #f97316); border-radius: 6px; }
-  .rail .dots button.done i { transform: none; }
-  .rail .dots button.on i { animation: dotfill var(--d, 4s) linear both; }
-  .rail.paused .dots button.on i { animation-play-state: paused; }
-  @keyframes dotfill { to { transform: none; } }
-  @media (max-width: 380px) { .rail .dots { gap: 4px; } .rail .ttl { font-size: .94rem; gap: 6px; } }
-
-  /* ================= "Veja funcionando": horizontal → vertical ================= */
-  .ba { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 26px); }
-  .ba-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-  .ba-col.src { flex: 256 1 0; } .ba-col.out { flex: 81 1 0; }
-  .ba-lab { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .8rem; font-weight: 700; color: var(--muted); }
-  .ba-lab b { color: #fff; } .ba-lab .live { display: inline-flex; align-items: center; gap: 6px; color: #fda4af; font-variant-numeric: tabular-nums; }
-  .ba-lab .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; animation: br 1.4s ease-in-out infinite; }
-  .ba-frame { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid var(--line2); background: #111; box-shadow: 0 30px 60px -30px #000; container-type: inline-size; }
-  .ba-frame.src { aspect-ratio: 16/9; }
-  .ba-frame.out { aspect-ratio: 9/16; border-color: rgba(244,63,94,.45); box-shadow: 0 30px 60px -30px #000, 0 0 70px -24px rgba(244,63,94,.6); }
-  .ba-stage { position: absolute; inset: 0; }
-  .ba-view { position: absolute; top: 0; left: 0; height: 100%; width: 316.05%; will-change: transform; }
-  .ba-crop { position: absolute; z-index: 4; top: 0; bottom: 0; left: 0; width: 31.64%; border: 2px solid #fff; border-radius: 10px; box-shadow: 0 0 0 200vmax rgba(0,0,0,.5); will-change: transform; }
-  .ba-crop::after { content: '9:16'; position: absolute; right: 6px; top: 6px; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.6); }
-  .ba-face { position: absolute; z-index: 3; top: 27%; width: 14%; height: 32%; margin-left: -7%; border: 1.5px dashed rgba(52,211,153,.55); border-radius: 8px; transition: border-color .3s, box-shadow .3s; }
-  .ba-face b { position: absolute; left: -1.5px; bottom: 100%; margin-bottom: 4px; font-size: clamp(9px, 1.6cqw, 12px); font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(52,211,153,.25); color: #a7f3d0; white-space: nowrap; transition: background-color .3s, color .3s; }
-  .ba-face.act { border-style: solid; border-color: #34d399; box-shadow: 0 0 14px rgba(52,211,153,.5); } .ba-face.act b { background: #34d399; color: #052e1f; }
-  .ba-tr { min-height: 2.9em; padding: 10px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: .88rem; line-height: 1.45; color: var(--dim); }
-  .ba-tr u { text-decoration: none; color: #a78bfa; font-size: .75rem; margin-right: 6px; }
-  .ba-tr span { transition: color .15s; } .ba-tr span.v { color: #e4e4e7; } .ba-tr span.cur { color: #fb7185; }
-  .ba-cap { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 20%; text-align: center; font-weight: 900; font-size: 8.6cqw; line-height: 1.2; text-transform: uppercase; }
-  .ba-frame.out .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.5)); }
-  .ba-score { position: absolute; z-index: 3; left: 6%; top: 4%; font-size: clamp(9px, 5.6cqw, 13px); font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fbbf24; }
-  .ba-mid { flex: 0 0 auto; display: grid; justify-items: center; gap: 8px; font-size: .72rem; font-weight: 800; color: #fda4af; text-align: center; }
-  .ba-mid .arr { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(140deg, #fb7185, #f97316); color: #fff; box-shadow: 0 12px 30px -10px rgba(244,63,94,.9); animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateX(5px); } }
-  .ba-facts { display: grid; gap: 12px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-  .ba-facts .card { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; }
-  .ba-facts .fi { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; background: rgba(244,63,94,.12); color: #fb7185; }
-  .ba-facts .fi svg.i { width: 19px; height: 19px; }
-  .ba-facts b { display: block; font-size: .95rem; margin-bottom: 2px; } .ba-facts span { color: var(--muted); font-size: .85rem; line-height: 1.45; }
-  @media (max-width: 820px) {
-    .ba { flex-direction: column; align-items: stretch; }
-    .ba-col.src { flex: none; width: 100%; }
-    .ba-col.out { flex: none; width: min(62vw, 300px); align-self: center; }
-    .ba-mid { align-self: center; } .ba-mid .arr { transform: rotate(90deg); animation: none; }
-  }
-
-  /* sections */
-  section.sec { padding: clamp(40px, 7vw, 88px) 0; }
-  /* comunidade (prévia na página inicial) */
-  .comm { display: grid; gap: 14px; }
-  @media (min-width: 900px) { .comm { grid-template-columns: 1fr 1fr; } }
-  .cpost { min-height: 208px; padding: 18px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: transform .25s var(--ease), border-color .25s; }
-  .cpost:hover { transform: translateY(-3px); border-color: rgba(244,63,94,.4); }
-  .cpost .who { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .92rem; }
-  .cpost .who img { width: 34px; height: 34px; border-radius: 10px; }
-  .cpost .who small { color: var(--dim); font-weight: 500; }
-  .cpost .vf { width: 16px; height: 16px; color: #38bdf8; }
-  .cpost p { margin: 0; color: #d4d4d8; line-height: 1.6; font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; min-height: 6.4em; }
-  .cpost .st { display: flex; gap: 14px; color: var(--muted); font-size: .82rem; margin-top: auto; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .cpost .st span { display: inline-flex; align-items: center; gap: 5px; } .cpost .st svg.i { width: 16px; height: 16px; }
-  .cpost.sk { pointer-events: none; }
-  .cpost.sk i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,.06); }
-  .cpost.sk i:first-child { width: 42%; height: 16px; margin-bottom: 6px; } .cpost.sk i:last-child { width: 64%; }
-  .comm-cta { display: flex; justify-content: center; margin-top: 18px; }
-  .btn.amber { background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,0) 55%), #f59e0b; border-color: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 32px -12px rgba(245,158,11,.85); color: #1a1205; }
-  .btn.amber:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -12px rgba(245,158,11,1); }
-  .official { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font-size: .82rem; font-weight: 650; color: #6ee7b7; background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.25); margin-top: 18px; }
-  .official svg.i { width: 16px; height: 16px; }
-  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); width: 100%; }
-  footer h4 { margin: 0 0 10px; color: #fff; font-size: .85rem; }
-  footer .cols a { display: block; padding: 7px 0; }
-  footer .base { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
-  .sec-h { text-align: center; max-width: 640px; margin: 0 auto clamp(24px, 4vw, 44px); }
-  .sec-h .k { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fb7185; }
-  .sec-h h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.03em; margin: 8px 0 10px; line-height: 1.1; }
-  .sec-h p { color: var(--muted); margin: 0; line-height: 1.6; }
-  .card { position: relative; border-radius: 24px; padding: clamp(18px, 3vw, 26px);
-    background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 45%), var(--surface); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
-
-  /* download platforms */
-  .plats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-  .plat .btn .tx > span:first-child { white-space: nowrap; }
-  .plat { display: flex; flex-direction: column; gap: 14px; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
-  .plat:hover { transform: translateY(-4px); border-color: var(--line2); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); }
-  .plat.me { border-color: rgba(244,63,94,.5); box-shadow: 0 0 0 1px rgba(244,63,94,.25), 0 24px 50px -28px rgba(244,63,94,.6); }
-  .plat .top { display: flex; align-items: center; gap: 14px; }
-  .plat .pi { width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
-  .plat .pi svg { width: 28px; height: 28px; }
-  .plat.android .pi { background: linear-gradient(140deg, #4ade80, #16a34a); }
-  .plat.windows .pi { background: linear-gradient(140deg, #38bdf8, #2563eb); }
-  .plat.ios .pi { background: linear-gradient(140deg, #e4e4e7, #71717a); color: #111; }
-  .plat.linux .pi { background: linear-gradient(140deg, #fde047, #ca8a04); color: #111; }
-  .plat .btn.alt { min-height: 44px; margin-top: -6px; font-size: .9rem; }
-  .btn[hidden], .pnote[hidden] { display: none !important; }
-  .plat h3 { margin: 0; font-size: 1.2rem; }
-  .plat .st { font-size: .75rem; font-weight: 700; margin-top: 3px; display: inline-flex; align-items: center; gap: 6px; }
-  .plat .st.ok { color: #6ee7b7; } .plat .st.soon { color: #fbbf24; }
-  .plat .st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .plat p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; flex: 1; }
-  .plat .btn { width: 100%; }
-  .plat .req { font-size: .75rem; color: var(--dim); text-align: center; margin-top: -4px; }
-  .mine { position: absolute; top: -11px; right: 18px; padding: 4px 10px; border-radius: 999px; font-size: .7rem; font-weight: 800; background: var(--accent); color: #fff; letter-spacing: .02em; }
-  .qr { display: none; align-items: center; gap: 16px; margin-top: 18px; }
-  .qr.show { display: flex; }
-  .qr .box { width: 116px; height: 116px; padding: 8px; border-radius: 14px; background: #fff; flex-shrink: 0; }
-  .qr .box img, .qr .box canvas { width: 100% !important; height: 100% !important; display: block; }
-  .qr p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
-  .qr b { color: var(--text); }
-
-  /* features */
-  .feats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-  .feat .fi { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(244,63,94,.12); color: #fb7185; margin-bottom: 14px; }
-  .feat h3 { margin: 0 0 6px; font-size: 1.02rem; }
-  .feat p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
-  .steps3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: s; }
-  .steps3 .card { padding-top: 22px; }
-  .steps3 h3 { margin: 0 0 6px; font-size: 1.02rem; } .steps3 p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
-  .steps3 .n { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: linear-gradient(140deg, #fb7185, #f97316); margin-bottom: 12px; }
-
-  /* tabs (install guide) */
-  .tabs { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.3); border: 1px solid var(--line); margin: 0 auto 18px; position: relative; }
-  .tabs button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-weight: 650; font-size: .9rem; cursor: pointer; transition: color .2s, background-color .2s; }
-  .tabs button.on { background: rgba(255,255,255,.1); color: #fff; }
-  .guide { max-width: 720px; margin: 0 auto; text-align: center; }
-  .guide ol { text-align: left; margin: 0; padding-left: 22px; line-height: 1.8; color: #d4d4d8; }
-  .guide .pnote { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; text-align: left; font-size: .88rem; line-height: 1.5; color: #fde68a; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); }
-  .guide code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .82em; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,.08); border: 1px solid var(--line); word-break: break-word; }
-  @media (max-width: 420px) { .tabs button { padding: 0 10px; font-size: .84rem; } }
-  @media (max-width: 360px) { .tabs button { padding: 0 7px; font-size: .8rem; } }
-  .tabs { max-width: 100%; }
-  .guide .pane { display: none; } .guide .pane.on { display: block; animation: up .4s var(--ease) both; }
-  @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-  /* changelog */
-  .log { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
-  .rel .h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .rel h3 { margin: 0; font-size: 1.05rem; }
-  .rel .d { font-size: .78rem; color: var(--dim); }
-  .rel .tag { font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(52,211,153,.12); color: #6ee7b7; margin-left: 8px; vertical-align: 2px; }
-  .rel p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
-  .rel a { color: #fda4af; font-size: .85rem; font-weight: 600; text-decoration: none; display: inline-block; margin-top: 8px; }
-
-  /* faq */
-  .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
-  .faq details { border-radius: 18px; background: var(--surface); border: 1px solid var(--line); padding: 0 18px; transition: border-color .25s; }
-  .faq details[open] { border-color: var(--line2); }
-  .faq summary { list-style: none; cursor: pointer; min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 650; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary svg { transition: transform .3s var(--ease); color: var(--muted); }
-  .faq details[open] summary svg { transform: rotate(45deg); }
-  .faq details p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: .92rem; }
-
-  footer { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--dim); font-size: .82rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-  footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: #fff; }
-
-  /* sticky mobile download bar */
-  .mbar { position: fixed; z-index: 9; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; transform: translateY(140%); transition: transform .45s var(--ease); }
-  .mbar.show { transform: none; }
-  .mbar .btn { width: 100%; }
-  @media (max-width: 760px) { .mbar { display: block; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
-</style>
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ClipForge">
+<meta property="og:title" content="ClipForge: transforme vídeos longos em clipes">
+<meta property="og:description" content="Conheça o ClipForge, compare os planos e compre uma licença para criar clipes verticais no seu celular ou computador.">
+<meta property="og:image" content="/img/app-work.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202612131837">
+<link rel="stylesheet" href="/css/demo.css?v=202612131837">
+<script type="module" src="/js/site.js?v=202612131837"></script>
+<script type="module" src="/js/pricing.js?v=202612131837"></script>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<body class="">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10v6M19 10v6M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM9 18v3M15 18v3M7 9a5 5 0 0 1 10 0M8.5 4.5L10 6.5M15.5 4.5L14 6.5"/><path d="M10 7h.01M14 7h.01"/></symbol>
   <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5l8-1.2v7.2H3zM13 4l8-1.2v8.7h-8zM3 13h8v7.2l-8-1.2zM13 13h8v8.2L13 20z"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C7 7.2 5.5 8.1 4.7 9.6 3 12.5 4.2 16.8 5.9 19.2c.8 1.2 1.7 2.5 3 2.4 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1-2.8-3.9zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.7-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></symbol>
@@ -604,717 +51,352 @@
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-linux" viewBox="0 0 24 24"><path d="M12 2.5c-2.2 0-3.5 1.8-3.5 4.3 0 1.3-.4 2.3-1.3 3.6C5.8 12.4 5 14.3 5 16.2c0 1.1.2 2 .7 2.7M12 2.5c2.2 0 3.5 1.8 3.5 4.3 0 1.3.4 2.3 1.3 3.6 1.4 2 2.2 3.9 2.2 5.8 0 1.1-.2 2-.7 2.7"/><path d="M9.6 10.6c.8.9 1.5 1.3 2.4 1.3s1.6-.4 2.4-1.3M10.5 6.6h.01M13.5 6.6h.01"/><path d="M5.7 18.9c-1 .3-1.7.9-1.5 1.6.3.9 2.6.7 4.2.4.9-.2 1.3-.9 1-1.7l-.7-1.7c-.4-.9-1.5-1-2.2-.3zM18.3 18.9c1 .3 1.7.9 1.5 1.6-.3.9-2.6.7-4.2.4-.9-.2-1.3-.9-1-1.7l.7-1.7c.4-.9 1.5-1 2.2-.3zM9.5 21h5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="10" rx="2"/><path d="M5 19h7"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.5 2.9 3.5 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-google" viewBox="0 0 48 48"><path fill="#FFC107" stroke="none" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" stroke="none" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" stroke="none" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" stroke="none" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
 </defs></svg>
 
-<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<nav id="nav"><div class="wrap">
-  <a class="logo" href="#"><img src="/icon.svg" width="34" height="34" alt=""><b>Clip<span>Forge</span></b></a>
-  <div class="links">
-    <a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="https://clipforge-comunidade.vercel.app/" class="comm-link"><span class="cdot"></span>Comunidade</a><a href="#faq">Dúvidas</a>
-    <a class="cta" href="#baixar">Baixar</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="/" aria-label="ClipForge, página inicial"><img src="/img/icon.svg" width="32" height="32" alt=""><b>Clip<span>Forge</span></b></a>
+    <nav class="nav__links" aria-label="Principal"><a class="nav__link" href="/#recursos">Recursos</a><a class="nav__link" href="/#como-funciona">Como funciona</a><a class="nav__link" href="/#planos">Planos</a><a class="nav__link" href="https://clipforge-comunidade.vercel.app/" rel="noopener">Avisos</a></nav>
+    <div class="nav__end">
+      <a class="btn btn--quiet btn--sm nav__account" href="/entrar" data-account-link>Entrar</a>
+      <a class="btn btn--primary btn--sm nav__buy" href="/#planos" data-lifetime-cta>Comprar Lifetime</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-menu-open><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
-</div></nav>
-
-<main>
+</header>
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <div class="wrap">
-    <section class="hero">
+    <div class="sheet__top">
+      <a class="logo" href="/"><img src="/img/icon.svg" width="32" height="32" alt=""><b>Clip<span>Forge</span></b></a>
+      <button class="menu-btn" type="button" aria-label="Fechar menu" data-menu-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <nav class="sheet__nav" aria-label="Menu"><a class="sheet__link" href="/#recursos">Recursos</a><a class="sheet__link" href="/#como-funciona">Como funciona</a><a class="sheet__link" href="/#planos">Planos</a><a class="sheet__link" href="https://clipforge-comunidade.vercel.app/" rel="noopener">Avisos oficiais</a><a class="sheet__link" href="/#perguntas">Perguntas frequentes</a><a class="sheet__link" href="/conta">Minha conta e compras</a></nav>
+    <div class="sheet__acts">
+      <a class="btn btn--primary btn--lg" href="/#planos" data-lifetime-cta>Comprar Lifetime</a>
+      <a class="btn btn--secondary btn--lg" href="/entrar" data-account-link>Entrar</a>
+    </div>
+  </div>
+</div>
+
+<main id="conteudo" tabindex="-1">
+<section class="hero" data-enter aria-labelledby="hero-h">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="hero__fact e-0"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Até 100 clipes por vídeo, sem trechos repetidos</p>
+      <h1 class="h1 e-1" id="hero-h"><span class="grad">Clipes verticais</span> automáticos para quem grava vídeos longos</h1>
+      <p class="lead e-2">O ClipForge transcreve o vídeo, escolhe os melhores momentos, enquadra quem está falando e coloca legenda palavra por palavra. Tudo roda no seu celular ou computador: o vídeo fica no seu aparelho.</p>
+      <div class="hero__acts e-3">
+        <a class="btn btn--primary btn--lg" href="#planos" data-lifetime-cta>Comprar Lifetime<svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--secondary btn--lg" href="/como-funciona">Como funciona</a>
+      </div>
+      <p class="hero__meta e-3"><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Android</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Windows</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Linux</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>iPhone (web app)</span></p>
+      <div class="offer offer--hero e-4" data-offer>
+        <div class="offer__row">
+  <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+  <p class="offer__text" data-offer-text><b>Oferta de Lifetime por um mês.</b> Compre dentro da janela indicada e mantenha sua licença vitalícia, sem renovação automática.</p>
+</div>
+<div class="countdown" data-countdown>
+  <span class="countdown__label">A oferta termina em</span>
+  <div class="countdown__cells" role="timer" aria-live="off">
+    <span class="countdown__cell"><b data-cd-d>0</b><small>dias</small></span>
+    <span class="countdown__cell"><b data-cd-h>00</b><small>horas</small></span>
+    <span class="countdown__cell"><b data-cd-m>00</b><small>min</small></span>
+    <span class="countdown__cell"><b data-cd-s>00</b><small>seg</small></span>
+  </div>
+  <span class="countdown__end" data-cd-end></span>
+</div>
+
+      </div>
+    </div>
+    <div class="demo e-media">
+      <div class="product-demo" aria-labelledby="productDemoTitle">
+  <div class="product-demo__copy"><b id="productDemoTitle">Veja o ClipForge em ação</b><span>Demonstração ilustrativa · 10,5 segundos</span></div>
+  <video controls playsinline preload="metadata" poster="/media/clipforge-demo-poster.webp" aria-label="Demonstração do ClipForge: configurar, acompanhar e salvar clipes">
+    <source src="/media/clipforge-demo.mp4" type="video/mp4">
+    Seu navegador não conseguiu reproduzir a demonstração. A ilustração abaixo mostra as mesmas etapas.
+  </video>
+  <small class="product-demo__credit">Demonstração visual ilustrativa; telas, percentuais e clipes são exemplos e podem variar.</small>
+  <small class="product-demo__credit">Filmagem de exemplo: Sample Glad / Pexels. A pessoa retratada não endossa o ClipForge.</small>
+</div>
+<figure class="flow-illustration" aria-labelledby="flowTitle flowCaption">
+  <div class="flow-window">
+    <div class="flow-window__bar" aria-hidden="true"><i></i><i></i><i></i><span>ClipForge · fluxo ilustrado</span></div>
+    <div class="flow-canvas" aria-hidden="true">
+      <div class="flow-node flow-node--source">
+        <span class="flow-icon"><svg class="i"><use href="#i-film"/></svg></span>
+        <b>Seu vídeo</b><small>no aparelho</small>
+        <div class="source-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <span class="flow-link flow-link--one"><i></i></span>
+      <div class="flow-node flow-node--process">
+        <span class="flow-icon"><svg class="i"><use href="#i-spark"/></svg></span>
+        <b>Processamento</b><small>transcrição · seleção · edição</small>
+        <div class="process-bar"><i></i></div>
+      </div>
+      <span class="flow-link flow-link--two"><i></i></span>
+      <div class="flow-output">
+        <div class="clip-card clip-card--a"><i></i><span>legenda</span></div>
+        <div class="clip-card clip-card--b"><i></i><span>legenda</span></div>
+        <div class="clip-card clip-card--c"><i></i><span>legenda</span></div>
+        <b>Seus clipes</b>
+      </div>
+    </div>
+    <div class="flow-footer"><svg class="i"><use href="#i-lock"/></svg><span>O vídeo é processado no seu aparelho</span><span class="flow-footer__dot"></span><span>Os clipes ficam com você</span></div>
+  </div>
+  <figcaption id="flowCaption"><strong id="flowTitle">Do vídeo aos clipes, dentro do ClipForge.</strong> Ilustração do fluxo do produto; não é gravação de tela.</figcaption>
+</figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="recursos" aria-labelledby="rec-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Recursos</span>
+      <h2 class="h2" id="rec-h">O app que corta, enquadra e legenda.</h2>
+      <p class="lead">Telas reais do ClipForge: você escolhe o vídeo e os ajustes, acompanha o progresso e assiste aos clipes prontos no próprio app.</p>
+    </div>
+    <div class="showcase">
+      <div class="shot">
+        <div class="shot__frame"><img src="/img/app-create.webp" width="600" height="1298" alt="Tela Ajustar clipes do ClipForge: quantidade de 3 a 100 clipes, duração, formato 9:16, 4:5, 1:1 ou 16:9 e qualidade de 720p a Ultra 4K" loading="lazy" decoding="async"></div>
+        <div class="shot__text"><h3>Escolhe quantos clipes e o formato</h3><p>De 3 a 100 clipes, curtos ou longos, em 9:16, 4:5, 1:1 ou 16:9.</p></div>
+      </div>
+      <div class="shot">
+        <div class="shot__frame"><img src="/img/app-work.webp" width="600" height="1298" alt="Tela de progresso do ClipForge renderizando o clipe 3 de 5, com as etapas preparando, transcrevendo e escolhendo momentos concluídas e o botão Cancelar" loading="lazy" decoding="async"></div>
+        <div class="shot__text"><h3>Mostra cada etapa do trabalho</h3><p>Transcrição, escolha dos momentos e renderização, com opção de cancelar.</p></div>
+      </div>
+      <div class="shot">
+        <div class="shot__frame"><img src="/img/app-player.webp" width="600" height="1298" alt="Player do ClipForge tocando um clipe vertical com legenda em estilo karaokê e botões Baixar, Compartilhar, Renomear e Excluir" loading="lazy" decoding="async"></div>
+        <div class="shot__text"><h3>Toca, salva e compartilha</h3><p>Biblioteca de clipes com player, salvar na galeria e compartilhar.</p></div>
+      </div>
+      <div class="shot">
+        <div class="shot__frame"><img src="/img/app-settings.webp" width="600" height="1298" alt="Ajustes do ClipForge com a qualidade Ultra 4K selecionada, idioma da fala, Cortar silêncios, Câmera segue quem está falando e Momentos mais inteligentes com IA" loading="lazy" decoding="async"></div>
+        <div class="shot__text"><h3>Exporta até Ultra (4K)</h3><p>Filtros de nitidez, redução de ruído e cor antes de exportar.</p></div>
+      </div>
+    </div>
+
+    <div class="features">
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><h3 class="h3">Abre arquivo ou link</h3><p>Escolha um vídeo do aparelho ou cole um link do YouTube, da Twitch ou da Kick. O áudio original é mantido, nunca dublado.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-cc"/></svg></span><h3 class="h3">Transcreve no aparelho</h3><p>Whisper ou Vosk rodando no próprio aparelho. Chaves grátis de IA são opcionais e deixam a transcrição mais rápida.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span><h3 class="h3">Escolhe os melhores momentos</h3><p>Até 100 clipes por vídeo, sem repetir trechos. “Momentos mais inteligentes com IA” é opcional.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span><h3 class="h3">Legenda palavra por palavra</h3><p>Estilos karaokê, limpo ou caixa branca, com a cor e a posição que você escolher.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-face"/></svg></span><h3 class="h3">Enquadra quem está falando</h3><p>O corte vertical segue o rosto. Com “Câmera segue quem fala”, troca para quem está com a palavra.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-cut"/></svg></span><h3 class="h3">Corta os silêncios</h3><p>Opcional: tira as pausas sem fala de dentro de cada clipe, e a legenda acompanha.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></span><h3 class="h3">Exporta em 720p até 4K</h3><p>Qualidades 720p, 1080p, Máxima e Ultra (4K), com filtros de melhoria de imagem.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><h3 class="h3">Mantém o idioma original</h3><p>A fala e a legenda ficam no idioma do vídeo. Nada é traduzido automaticamente.</p></article>
+      <article class="card feature"><span class="feature__ic"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><h3 class="h3">Avisa e se atualiza</h3><p>O sino traz avisos e novidades, e o app baixa as atualizações sozinho.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como-funciona" aria-labelledby="como-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Como funciona</span>
+      <h2 class="h2" id="como-h">Da escolha do plano ao primeiro clipe.</h2>
+      <p class="lead">Conheça o produto, escolha o plano e conclua o pagamento seguro. Depois, entre com a mesma conta no ClipForge.</p>
+    </div>
+    <ol class="steps">
+      <li class="card step"><span class="step__n">1</span><h3 class="h3">Veja o fluxo</h3><p>Use a ilustração como guia visual: vídeo local, processamento e clipes prontos. Ela não é uma gravação do app.</p></li>
+      <li class="card step"><span class="step__n">2</span><h3 class="h3">Escolha seu plano</h3><p>Veja o acesso vitalício e as opções de assinatura que estiverem ativas para contratação.</p></li>
+      <li class="card step"><span class="step__n">3</span><h3 class="h3">Entre com Google</h3><p>Use a mesma conta Google no aplicativo. O servidor confirma a licença antes de liberar os recursos premium.</p></li>
+      <li class="card step"><span class="step__n">4</span><h3 class="h3">Pague no ClipForge Pay</h3><p>O preço vem do servidor e o pagamento é processado pelo Stripe.</p></li>
+      <li class="card step"><span class="step__n">5</span><h3 class="h3">Confirme sua licença</h3><p>Depois da confirmação do pagamento, entre no app com a mesma conta Google ou aprove o código em <a class="link" href="/conectar">/conectar</a>.</p></li>
+      <li class="card step"><span class="step__n">6</span><h3 class="h3">Crie seus clipes</h3><p>Escolha um vídeo no aparelho, ajuste formato e legenda e inicie o processamento.</p></li>
+    </ol>
+    <div class="card privacy">
       <div>
-        <span class="badge reveal"><i></i><span id="verBadge">Grátis · versão nova disponível</span></span>
-        <h1 class="reveal">Vídeos longos viram <em>clipes virais</em> em minutos</h1>
-        <p class="lead reveal">O ClipForge encontra os melhores momentos, enquadra quem está falando e coloca legendas animadas — até 100 clipes por vídeo, prontos para Reels, Shorts e TikTok.</p>
-        <div class="acts reveal">
-          <a class="btn primary" id="heroDl" href="#baixar"><svg class="i"><use href="#i-down"/></svg><span class="tx"><span id="heroDlT">Baixar grátis</span><small id="heroDlS">Android, Windows, Linux e iPhone</small></span></a>
-          <a class="btn ghost" href="#baixar">Todas as plataformas</a>
-        </div>
-        <div class="meta reveal" id="meta"><span class="chip ph" aria-hidden="true">Versão 0.0.0</span><span class="chip ph" aria-hidden="true">00 de dez. de 0000</span><span class="chip">Sem anúncios</span><span class="chip">Em português</span></div>
+        <h3 class="h3">O processamento é local</h3>
+        <p class="muted mt-8">O ClipForge faz a transcrição, a escolha dos momentos e a renderização no seu aparelho. Nenhum vídeo é enviado para o ClipForge.</p>
       </div>
-      <div class="demo reveal">
-        <div class="stage" id="stage">
-          <div class="halo" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
-          <div class="phone idle" id="phone" role="img" aria-label="Demonstração animada do ClipForge: escolher o vídeo, ajustar, transcrever, a IA escolher os momentos, cortar silêncios, enquadrar o rosto, legendar e salvar os clipes">
-            <div class="screen" id="screen" aria-hidden="true">
-              <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs></svg>
-              <div class="sb"><span>9:41</span><span class="ic"><span class="sig"><i style="height:40%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:100%"></i></span><span class="bat"><i></i></span></span></div>
-              <div class="notif" id="notif"><img src="/icon.svg" alt=""><div><b>ClipForge</b><small>Seus 10 clipes estão prontos!</small></div><em>agora</em></div>
-              <div class="ab"><div class="br"><img src="/icon.svg" alt=""><b>Clip<span>Forge</span></b></div><div class="rt"><span class="xpill" id="apill">No aparelho</span><span class="bell" id="bell"><svg class="i"><use href="#i-bell"/></svg><b>1</b></span></div></div>
-
-              <!-- 1: escolher o vídeo -->
-              <div class="sc s1">
-                <div class="xh rv">Criar clipes</div>
-                <p class="xs rv" style="--d:.06s">Escolha um vídeo longo. O resto é automático.</p>
-                <div class="xc pick rv" style="--d:.12s"><b class="ic"><svg class="i"><use href="#i-img"/></svg></b><div><strong>Escolher vídeo</strong><small>Da galeria ou dos arquivos</small></div></div>
-                <div class="or rv" style="--d:.16s">ou cole um link</div>
-                <div class="url rv" style="--d:.2s"><svg class="i"><use href="#i-link"/></svg><span class="ph">YouTube, Twitch, Kick…</span><span class="ty mono"><span>youtu.be/podcast-ep142</span></span><em>Colar</em></div>
-                <div class="xc prev"><div class="th" data-st="duo"><s>1:42:10</s></div><div class="pm"><strong>Podcast #142 · Como tudo começou</strong><small>YouTube · 1:42:10</small><div class="dl"><i></i></div></div></div>
-                <div class="xbtn go">Continuar</div>
-              </div>
-
-              <!-- 2: ajustes -->
-              <div class="sc s2">
-                <div class="xh rv">Como quer seus clipes?</div>
-                <div class="xc rv" style="--d:.08s">
-                  <div class="xl">Quantidade <em class="qn">3 clipes</em></div>
-                  <div class="xchips q"><span class="on">3</span><span>5</span><span>10</span><span>20</span><span>50</span><span>100</span></div>
-                  <div class="xl">Formato</div>
-                  <div class="xseg" style="--n:4"><span class="on"><i class="ar" style="width:1.8cqw;height:3.1cqw"></i>9:16</span><span><i class="ar" style="width:2.4cqw;height:3cqw"></i>4:5</span><span><i class="ar" style="width:2.8cqw;height:2.8cqw"></i>1:1</span><span><i class="ar" style="width:3.4cqw;height:2cqw"></i>16:9</span></div>
-                  <div class="xl">Legenda</div>
-                  <div class="xseg"><span class="on">Karaokê</span><span>Caixa</span><span>Limpa</span></div>
-                  <div class="sws"><i class="on" style="background:#FFE600"></i><i style="background:#22d3ee"></i><i style="background:#34d399"></i><i style="background:#fb7185"></i><i style="background:#fff"></i><small>cor de destaque</small></div>
-                  <div class="srow"><div><b>Cortar silêncios<s>NOVO</s></b><small>Remove as pausas sem fala</small></div><i class="xsw"></i></div>
-                  <div class="xl">Qualidade</div>
-                  <div class="xseg"><span>720p</span><span class="on">1080p</span><span>Máxima</span></div>
-                </div>
-                <div class="xbtn go rv" style="--d:.14s"><svg class="i"><use href="#i-spark"/></svg><span>Gerar <b class="gn">3</b> clipes</span></div>
-              </div>
-
-              <!-- 3: transcrição -->
-              <div class="sc s3">
-                <div class="xh rv">Gerando seus clipes</div>
-                <p class="xs rv" style="--d:.05s">Podcast #142 · 1:42:10</p>
-                <div class="ringw"><div class="ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52"/></svg><div class="ctr"><b class="pc">0%</b><span>Transcrevendo</span></div></div></div>
-                <div class="prov"><span class="xpill ai"><svg class="i"><use href="#i-spark"/></svg>IA grátis: <span class="pn">Groq</span></span><small>12 IAs em rodízio</small></div>
-                <div class="xc live"><div class="wv"></div><p class="tx"></p></div>
-                <div class="steps"><span class="ok">Baixando o vídeo</span><span class="run">Transcrevendo a fala</span><span>Escolhendo os momentos</span><span>Cortando e legendando</span></div>
-              </div>
-
-              <!-- 4: melhores momentos -->
-              <div class="sc s4">
-                <div class="xh rv">A IA achou os melhores momentos</div>
-                <p class="xs rv" style="--d:.05s">Nota para cada trecho: gancho, emoção e ritmo.</p>
-                <div class="xc heat rv" style="--d:.1s"><div class="hb"></div><span class="scan"></span><div class="rul mono"><span>0:00</span><span>0:30:00</span><span>1:00:00</span><span>1:42:10</span></div></div>
-                <div class="ml">
-                  <div class="mi" style="--d:.15s"><div class="mt" data-st="solo b"></div><div class="mx"><b>O segredo que ninguém conta</b><small>12:04 · 0:44 · gancho forte</small></div><em data-v="96"><span>0</span></em></div>
-                  <div class="mi" style="--d:.3s"><div class="mt" data-st="solo f"></div><div class="mx"><b>Por que eu quase desisti</b><small>38:51 · 0:52 · emoção</small></div><em data-v="92"><span>0</span></em></div>
-                  <div class="mi" style="--d:.45s"><div class="mt" data-st="solo c"></div><div class="mx"><b>O primeiro resultado demora</b><small>1:07:22 · 0:38 · frase de impacto</small></div><em data-v="88"><span>0</span></em></div>
-                </div>
-              </div>
-
-              <!-- 5: cortar silêncios -->
-              <div class="sc s5">
-                <div class="xh rv">Cortando os silêncios</div>
-                <p class="xs rv" style="--d:.05s">Pausas sem fala saem do clipe. A legenda acompanha.</p>
-                <div class="srow on rv" style="--d:.08s"><div><b>Cortar silêncios<s>NOVO</s></b><small>Corte mais rápido e dinâmico</small></div><i class="xsw on"></i></div>
-                <div class="xc wav rv" style="--d:.12s"><div class="wl"><span>Clipe 1 · O segredo…</span><b class="mono t0">0:58</b></div><div class="wf"><span class="ph"></span></div></div>
-                <div class="cmp rv" style="--d:.16s"><div><span>Antes</span><i></i><b class="mono">0:58</b></div><div class="b"><span>Depois</span><i></i><b class="mono t1">0:58</b></div></div>
-                <div class="sv"><span class="xpill"><svg class="i"><use href="#i-cut"/></svg>−14s de pausas removidas</span></div>
-              </div>
-
-              <!-- 6: enquadramento -->
-              <div class="sc s6">
-                <div class="xh rv">Enquadramento automático</div>
-                <p class="xs rv" style="--d:.05s">O corte segue o rosto de quem está falando.</p>
-                <div class="wide rv" style="--d:.1s"><div class="in" data-st="duo"></div><i class="fb" style="left:27%"><b>Ana · falando</b></i><i class="fb" style="left:71%"><b>Bruno · falando</b></i><div class="crop"></div></div>
-                <div class="xseg rat rv" style="--n:4;--d:.14s"><span class="on">9:16</span><span>4:5</span><span>1:1</span><span>16:9</span></div>
-                <div class="res rv" style="--d:.18s"><div class="pv"><div class="in" data-st="duo"></div><s>RESULTADO</s></div>
-                  <div class="facts"><span><svg class="i"><use href="#i-face"/></svg>Rosto: <b>98%</b></span><span><svg class="i"><use href="#i-mic"/></svg><b class="who">Ana</b> falando</span><span><svg class="i"><use href="#i-grid"/></svg>Formato <b class="rt">9:16</b></span></div></div>
-              </div>
-
-              <!-- 7: clipe pronto com legenda -->
-              <div class="sc s7 full">
-                <div class="in" data-st="solo f" style="position:absolute;inset:0"></div>
-                <div class="shade"></div>
-                <div class="top7"><span class="xpill">Clipe 1 de 10 · 0:44</span><span class="xpill ai stl">Karaokê</span></div>
-                <div class="side"><span class="lk"><i><svg class="i"><use href="#i-heart"/></svg></i>12 mil</span><span><i><svg class="i"><use href="#i-msg"/></svg></i>348</span><span><i><svg class="i"><use href="#i-share"/></svg></i>Enviar</span></div>
-                <div class="cap karaoke"></div>
-                <div class="info7"><b>@seucanal</b>O segredo que ninguém conta</div>
-                <div class="pb7"><b></b></div>
-              </div>
-
-              <!-- 8: clipes prontos -->
-              <div class="sc s8">
-                <div class="xh rv"><i><svg class="i"><use href="#i-check"/></svg></i>10 clipes prontos</div>
-                <p class="xs rv" style="--d:.05s">Ordenados pela nota da IA · 1080p</p>
-                <div class="g8">
-                  <div class="th" style="--d:.1s" data-st="solo f"><b class="nt">96</b><s>0:44</s><em>O <b>SEGREDO</b></em></div>
-                  <div class="th" style="--d:.18s;--hl:#22d3ee" data-st="solo b"><b class="nt">92</b><s>0:52</s><em>QUASE <b>DESISTI</b></em></div>
-                  <div class="th" style="--d:.26s" data-st="solo c"><b class="nt">88</b><s>0:38</s><em>O <b>PRIMEIRO</b></em></div>
-                  <div class="th" style="--d:.34s;--hl:#34d399" data-st="solo d"><b class="nt">85</b><s>0:41</s><em>FAÇA <b>ISSO</b></em></div>
-                  <div class="th" style="--d:.42s" data-st="solo e"><b class="nt">83</b><s>0:29</s><em>NINGUÉM <b>FALA</b></em></div>
-                  <div class="th" style="--d:.5s;--hl:#fb7185" data-st="solo b"><b class="nt">81</b><s>0:47</s><em>MUDA <b>TUDO</b></em></div>
-                </div>
-                <div class="acts8"><div class="xbtn sv"><svg class="i"><use href="#i-down"/></svg><span>Salvar todos na galeria</span></div><div class="shr"><span>TikTok</span><span>Reels</span><span>Shorts</span></div></div>
-                <div class="toast8"><svg class="i"><use href="#i-check"/></svg>10 clipes salvos na galeria</div>
-              </div>
-
-              <div class="tb" id="tb"><i class="ind"></i><span class="on"><svg class="i"><use href="#i-new"/></svg>Criar</span><span><svg class="i"><use href="#i-film"/></svg>Meus clipes</span><span><svg class="i"><use href="#i-gear"/></svg>Ajustes</span></div>
-              <div class="fing" id="fing"><i></i><b></b></div>
-            </div>
-            <div class="glare"></div>
-          </div>
-          <div class="float fa" id="fa"><svg class="i"><use href="#i-link"/></svg><span>YouTube, Twitch, Kick ou galeria</span></div>
-          <div class="float fb" id="fb"><svg class="i"><use href="#i-spark"/></svg><span>Tudo automático</span></div>
-        </div>
-        <div class="rail" id="rail">
-          <div class="ttl" id="railT"></div>
-          <div class="dsc" id="railD"></div>
-          <div class="dots" id="dots"></div>
-        </div>
-      </div>
-    </section>
+      <ul class="privacy__list">
+        <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Vídeos, áudio e clipes</b> ficam no seu celular ou computador.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span><b>Chaves de IA são opcionais.</b> Se você ativar, o áudio ou a transcrição vão direto para o provedor que você escolheu.</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>O servidor guarda só</b> a conta, a licença, os aparelhos autorizados e as compras.</span></li>
+      </ul>
+    </div>
   </div>
+</section>
 
-  <section class="sec" id="veja">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Veja funcionando</span><h2>Do horizontal para o vertical, sozinho</h2><p>À esquerda, o vídeo original. À direita, o clipe que o ClipForge gera: o corte segue quem está falando e a legenda acompanha cada palavra.</p></div>
-      <div class="ba reveal" id="ba" role="img" aria-label="Comparação: vídeo horizontal original e o clipe vertical gerado, com o enquadramento seguindo quem fala e legenda palavra por palavra">
-        <div class="ba-col src">
-          <div class="ba-lab"><span><b>Original</b> · 16:9</span><span class="live mono" id="baTime">12:04</span></div>
-          <div class="ba-frame src"><div class="ba-stage" id="baSrc"></div><i class="ba-face" style="left:27%"><b>Ana</b></i><i class="ba-face" style="left:71%"><b>Bruno</b></i><div class="ba-crop"></div></div>
-          <div class="ba-tr" id="baTr" aria-hidden="true"></div>
-        </div>
-        <div class="ba-mid" aria-hidden="true"><span class="arr"><svg class="i"><use href="#i-arrow"/></svg></span>ClipForge</div>
-        <div class="ba-col out">
-          <div class="ba-lab"><span><b>Clipe</b> · 9:16</span><span>1080p</span></div>
-          <div class="ba-frame out"><div class="ba-view" id="baView"><div class="ba-stage" id="baOut"></div></div><div class="shade"></div><span class="ba-score">Nota 96</span><div class="ba-cap cap karaoke" id="baCap"></div></div>
-        </div>
+<section class="section section--alt" id="planos" aria-labelledby="planos-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Planos e preços</span>
+      <h2 class="h2" id="planos-h"><span data-mode-lifetime>Planos Lifetime. <span class="muted">Pagamento único, sem mensalidade.</span></span><span data-mode-sub hidden>Planos mensal e anual. <span class="muted">De 1 a 5 dispositivos.</span></span></h2>
+      <p class="lead" data-mode-lifetime>Escolha em quantos aparelhos vai usar o ClipForge. As atualizações estão incluídas e o preço por dispositivo cai nos planos maiores.</p>
+      <p class="lead" data-mode-sub hidden>Escolha em quantos aparelhos vai usar o ClipForge. O anual custa o equivalente a 8 mensalidades: use 12 meses e economize 33%.</p>
+    </div>
+    <div class="pricing-top">
+      <div class="offer" data-offer>
+        <div class="offer__row">
+  <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+  <p class="offer__text" data-offer-text><b>Oferta de Lifetime por um mês.</b> Compre dentro da janela indicada e mantenha sua licença vitalícia, sem renovação automática.</p>
+</div>
+<div class="countdown" data-countdown>
+  <span class="countdown__label">A oferta termina em</span>
+  <div class="countdown__cells" role="timer" aria-live="off">
+    <span class="countdown__cell"><b data-cd-d>0</b><small>dias</small></span>
+    <span class="countdown__cell"><b data-cd-h>00</b><small>horas</small></span>
+    <span class="countdown__cell"><b data-cd-m>00</b><small>min</small></span>
+    <span class="countdown__cell"><b data-cd-s>00</b><small>seg</small></span>
+  </div>
+  <span class="countdown__end" data-cd-end></span>
+</div>
+
       </div>
-      <div class="ba-facts">
-        <div class="card reveal"><span class="fi"><svg class="i"><use href="#i-face"/></svg></span><div><b>Segue o rosto</b><span>Detecta quem fala e move o corte suavemente, quadro a quadro.</span></div></div>
-        <div class="card reveal"><span class="fi"><svg class="i"><use href="#i-cc"/></svg></span><div><b>Legenda palavra por palavra</b><span>Karaokê, caixa ou limpa, na cor que você escolher.</span></div></div>
-        <div class="card reveal"><span class="fi"><svg class="i"><use href="#i-cut"/></svg></span><div><b>Sem pausas mortas</b><span>Com “Cortar silêncios”, o clipe fica mais curto e dinâmico.</span></div></div>
+      <div class="guarantee">
+  <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+  <p data-guarantee-text><b>Garantia de 7 dias:</b> se não gostar, você pode pedir o reembolso em até 7 dias após a compra, direto no app ou no site. O dinheiro volta automaticamente e a licença é cancelada na hora.</p>
+</div>
+
+    </div>
+    <div class="seg" id="planTabs" role="group" aria-label="Cobrança" hidden><button type="button" data-interval="month" aria-pressed="false">Mensal</button><button type="button" data-interval="year" aria-pressed="true">Anual <span class="seg__save">economize 33%</span></button></div>
+    <div class="plans" id="plans" aria-live="polite">
+      <div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div>
+    </div>
+    <p class="plans-state" id="plansState"></p>
+    <div class="plans-notes">
+      <div class="note" data-mode-lifetime><svg class="i" aria-hidden="true"><use href="#i-up"/></svg><p><b>Upgrade pela diferença.</b> Precisa de mais aparelhos depois? Você paga só a diferença para o plano maior.</p></div>
+      <div class="note"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg><p><b>Uma vaga por aparelho.</b> Cada celular ou computador autorizado ocupa uma vaga. Remova um aparelho em Minha conta para liberar a vaga.</p></div>
+      <div class="note"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg><p><b>Pagamento pelo Stripe.</b> O checkout ClipForge Pay confirma o valor e processa o pagamento. Os dados do cartão são tratados pelo processador.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="perguntas" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Perguntas frequentes</span>
+      <h2 class="h2" id="faq-h">Perguntas sobre o ClipForge e o Lifetime</h2>
+    </div>
+    <div class="faq">
+      <div class="faq__item"><h3>O meu vídeo é enviado para algum servidor?</h3><p>Não. O ClipForge processa o vídeo no seu aparelho e não envia vídeos para o ClipForge. Se você ativar chaves de IA opcionais, o áudio ou a transcrição vão direto para o provedor que você escolheu, sob as regras dele.</p></div>
+      <div class="faq__item"><h3>O que quer dizer Lifetime (vitalício)?</h3><p>Você paga uma vez e usa sem mensalidade enquanto o ClipForge for oferecido, com as atualizações e correções lançadas para clientes Lifetime. Os detalhes estão nos <a class="link" href="/termos#lifetime">Termos de Uso</a>.</p></div>
+      <div class="faq__item"><h3>O que acontece quando a oferta de um mês acabar?</h3><p>O Lifetime deixa de ser vendido até uma nova janela ser anunciada. Planos mensal e anual serão exibidos quando estiverem disponíveis para contratação. Quem comprou o Lifetime mantém sua licença sem renovação.</p></div>
+      <div class="faq__item"><h3>E se eu não gostar?</h3><p>Consulte a <a class="link" href="/reembolso">Política de Reembolso</a> e veja em Minha conta se sua compra está dentro do prazo para pedir reembolso.</p></div>
+      <div class="faq__item"><h3>Posso trocar de celular ou computador?</h3><p>Sim. Em Minha conta você remove o aparelho antigo e entra com a mesma conta no novo. Para evitar abuso, há um limite de trocas a cada 30 dias.</p></div>
+      <div class="faq__item"><h3>Posso aumentar o número de dispositivos depois?</h3><p>Sim. Escolha um plano com mais dispositivos e pague só a diferença em relação ao que já pagou.</p></div>
+      <div class="faq__item"><h3>Preciso de internet para usar?</h3><p>Para entrar na conta, baixar vídeos por link e confirmar a licença. Depois de confirmada, o app continua funcionando sem internet por até 7 dias.</p></div>
+      <div class="faq__item"><h3>Funciona no iPhone?</h3><p>Sim, como web app, com menos recursos que as versões de Android e computador. No iPhone não é possível abrir vídeos por link.</p></div>
+      <div class="faq__item"><h3>Onde acompanho compra ou acesso?</h3><p>Entre em <a class="link" href="/conta">Minha conta</a> para consultar licença, aparelhos autorizados, compras e pedidos de reembolso. O atendimento atual é feito por essa área de autoatendimento; não há um canal ou prazo de suporte publicado.</p></div>
+      <div class="faq__item"><h3>Eu já usava o ClipForge grátis. Preciso pagar?</h3><p>Quem instalou o app antes do lançamento da versão paga pode manter o uso gratuito em 1 dispositivo, desde que faça o pedido pelo app em até 60 dias depois do lançamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 class="h2" id="close-h">Compre uma vez e use o ClipForge sem mensalidade</h2>
+    <p class="lead">Escolha de 1 a 5 dispositivos. Se não gostar, peça o reembolso em até 7 dias.</p>
+    <div class="close__acts">
+      <a class="btn btn--primary btn--lg" href="#planos" data-lifetime-cta>Comprar Lifetime<svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--secondary btn--lg" href="/conta">Minha conta e compras</a>
+    </div>
+  </div>
+</section>
+
+<dialog class="dlg" id="buyDlg" aria-labelledby="buyTitle">
+  <div class="dlg__body">
+    <h2 id="buyTitle">Comprar <span id="buyName">Lifetime</span></h2>
+    <dl class="sum kv">
+      <div><dt>Plano</dt><dd id="buyDevices"></dd></div>
+      <div><dt>Tipo</dt><dd id="buyType"></dd></div>
+      <div><dt>Valor</dt><dd class="tnum" id="buyPrice"></dd></div>
+    </dl>
+    <div class="guarantee">
+  <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+  <p data-guarantee-text><b>Garantia de 7 dias:</b> se não gostar, você pode pedir o reembolso em até 7 dias após a compra, direto no app ou no site. O dinheiro volta automaticamente e a licença é cancelada na hora.</p>
+</div>
+
+    <p id="buyChecking" class="muted">Verificando sua conta…</p>
+    <div id="buyAnon" hidden>
+      <p>Para comprar, entre na sua conta ou crie uma. É com ela que você entra no app depois.</p>
+      <div class="dlg__acts mt-16">
+        <a class="btn btn--secondary" id="buyLogin" href="/entrar">Entrar</a>
+        <a class="btn btn--primary" id="buySignup" href="/criar-conta">Criar conta</a>
       </div>
     </div>
-  </section>
-
-  <section class="sec" id="baixar">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Downloads</span><h2>Baixe para o seu aparelho</h2><p>Escolha sua plataforma. O ClipForge é grátis e se atualiza sozinho.</p><span class="official"><svg class="i"><use href="#i-check"/></svg>Site oficial — baixe e atualize só por aqui</span></div>
-      <div class="plats">
-        <div class="card plat android reveal" data-p="android">
-          <div class="top"><div class="pi"><svg class="i"><use href="#i-android"/></svg></div><div><h3>Android</h3><span class="st ok">Disponível</span></div></div>
-          <p>App completo: gera os clipes no próprio celular, com legendas, enquadramento automático e IAs grátis opcionais para acelerar.</p>
-          <a class="btn primary" id="dlAndroid" href="https://github.com/DAVIFS22/clipforge-app/releases/latest"><svg class="i"><use href="#i-down"/></svg><span class="tx"><span id="dlAndroidT">Baixar APK</span><small id="dlAndroidS">carregando versão…</small></span></a>
-          <div class="req">Android 10 ou mais recente</div>
-        </div>
-        <div class="card plat windows reveal" data-p="windows">
-          <div class="top"><div class="pi"><svg class="i"><use href="#i-windows"/></svg></div><div><h3>Windows (PC)</h3><span class="st soon" id="winSt">Em breve</span></div></div>
-          <p id="winP">Versão para computador com processamento mais rápido para vídeos longos. Enquanto isso, você pode baixar o APK no PC e enviar para o celular.</p>
-          <a class="btn off" id="dlWin" aria-disabled="true"><svg class="i"><use href="#i-bell"/></svg><span class="tx"><span id="dlWinT">Em breve</span><small id="dlWinS">avisaremos aqui quando sair</small></span></a>
-          <div class="req" id="winReq">Windows 10 ou 11 · 64 bits</div>
-        </div>
-        <div class="card plat linux reveal" data-p="linux">
-          <div class="top"><div class="pi"><svg class="i"><use href="#i-linux"/></svg></div><div><h3>Linux</h3><span class="st soon" id="lnxSt">Em breve</span></div></div>
-          <p id="lnxP">A versão de computador para Linux, com a mesma interface do PC. Vem em AppImage, que abre direto em quase qualquer distribuição, e em .tar.gz.</p>
-          <a class="btn off" id="dlLnx" aria-disabled="true"><svg class="i"><use href="#i-bell"/></svg><span class="tx"><span id="dlLnxT">Em breve</span><small id="dlLnxS">avisaremos aqui quando sair</small></span></a>
-          <a class="btn ghost alt" id="dlLnxTar" hidden><svg class="i"><use href="#i-down"/></svg><span>Baixar .tar.gz</span></a>
-          <div class="req">64 bits · a maioria das distribuições</div>
-        </div>
-        <div class="card plat ios reveal" data-p="ios">
-          <div class="top"><div class="pi"><svg class="i"><use href="#i-apple"/></svg></div><div><h3>iPhone e iPad</h3><span class="st soon" id="iosSt">Em breve</span></div></div>
-          <p id="iosP">Web app instalável: abra no Safari e adicione à Tela de Início. Fica com ícone e abre em tela cheia, como um app.</p>
-          <a class="btn off" id="dlIos" aria-disabled="true"><svg class="i"><use href="#i-bell"/></svg><span class="tx"><span id="dlIosT">Em breve</span><small id="dlIosS">web app para iPhone e iPad</small></span></a>
-          <div class="req">iPhone e iPad · pelo Safari</div>
-        </div>
-      </div>
-      <div class="card qr reveal" id="qr">
-        <div class="box" id="qrBox"></div>
-        <p><b>Está no computador?</b><br>Aponte a câmera do celular Android para o código e baixe direto no telefone.</p>
+    <div id="buyAuthed" class="form" hidden>
+      <p>Comprando como <b id="buyWho"></b>. Você vai para o <b>ClipForge Pay</b>, processado pelo Stripe. Os meios de pagamento e o valor final aparecem no checkout.</p>
+      <p class="muted" id="buyUpgrade">Já tem Lifetime com menos aparelhos? O pagamento cobra só a diferença.</p>
+      <label class="check" id="buyAcceptBox"><input type="checkbox" id="buyAccept" required><span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a>, a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e a <a href="/reembolso" target="_blank" rel="noopener">Política de Reembolso</a>.</span></label>
+      <div class="alert alert--info" id="buyHandoff" role="status" hidden><span class="spin" aria-hidden="true"></span><span>Abrindo o ClipForge Pay…</span></div>
+      <div class="alert alert--err" id="buyErr" role="alert" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span id="buyErrText"></span></div>
+      <div class="dlg__acts">
+        <button class="btn btn--secondary" type="button" data-dlg-close>Voltar</button>
+        <button class="btn btn--primary" type="button" id="buyGo"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Ir para o pagamento</button>
       </div>
     </div>
-  </section>
+    <div class="dlg__acts" id="buyAnonClose"><button class="btn btn--quiet btn--sm" type="button" data-dlg-close>Fechar</button></div>
+  </div>
+</dialog>
 
-  <section class="sec" id="comunidade">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k" style="color:#fbbf24">Comunidade</span><h2>Novidades direto do time</h2><p>Avisos oficiais, dicas e lançamentos. Curta e comente com a comunidade.</p></div>
-      <div class="comm" id="commList" aria-busy="true"><div class="card cpost sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="card cpost sk" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-      <div class="comm-cta reveal"><a class="btn amber" href="https://clipforge-comunidade.vercel.app/"><svg class="i"><use href="#i-spark"/></svg>Abrir a comunidade</a></div>
-    </div>
-  </section>
-
-  <section class="sec" id="recursos">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Recursos</span><h2>Tudo o que um bom corte precisa</h2><p>Sem editor, sem timeline. Você escolhe o vídeo e quantos clipes quer.</p></div>
-      <div class="feats">
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-spark"/></svg></div><h3>Escolhe os melhores momentos</h3><p>Analisa a fala, os ganchos e a energia do áudio para achar os trechos com mais chance de prender a atenção.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-cc"/></svg></div><h3>Legendas animadas</h3><p>Transcrição automática em português com legendas palavra por palavra no estilo karaokê, caixa ou limpa.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-face"/></svg></div><h3>Enquadramento automático</h3><p>Segue o rosto de quem está falando e corta para 9:16, 4:5, 1:1 ou 16:9 sem perder ninguém.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-link"/></svg></div><h3>Links do YouTube, Twitch e Kick</h3><p>Cole o link de um vídeo, VOD ou clipe e o app baixa e corta. Também aceita vídeos da galeria.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-grid"/></svg></div><h3>Até 100 clipes por vídeo</h3><p>De 3 a 100 clipes, sem repetir trechos, em 720p, 1080p ou na qualidade máxima do original.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-cut"/></svg></div><h3>Cortar silêncios</h3><p>Novo: remove as pausas sem fala de dentro de cada clipe. O corte fica mais rápido e dinâmico, e a legenda acompanha.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-refresh"/></svg></div><h3>12 IAs grátis em rodízio</h3><p>Groq, Gemini, Cerebras e outras: quando uma chega no limite do plano grátis, a próxima assume sozinha.</p></div>
-        <div class="card feat reveal"><div class="fi"><svg class="i"><use href="#i-lock"/></svg></div><h3>Privado por padrão</h3><p>Tudo roda no seu aparelho. IAs grátis são opcionais — só são usadas se você colocar a sua chave.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Como funciona</span><h2>Três passos, zero edição</h2></div>
-      <div class="steps3">
-        <div class="card reveal"><div class="n">1</div><h3>Escolha o vídeo</h3><p>Da galeria ou colando um link do YouTube, da Twitch ou da Kick.</p></div>
-        <div class="card reveal"><div class="n">2</div><h3>Ajuste do seu jeito</h3><p>Quantidade, duração, formato, qualidade e estilo da legenda.</p></div>
-        <div class="card reveal"><div class="n">3</div><h3>Poste</h3><p>Assista, baixe para a galeria ou compartilhe direto nas redes.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="instalar">
-    <div class="wrap guide">
-      <div class="sec-h reveal"><span class="k">Instalação</span><h2>Como instalar</h2></div>
-      <div class="tabs reveal" role="tablist">
-        <button type="button" class="on" data-t="android" role="tab" aria-selected="true">Android</button><button type="button" data-t="windows" role="tab" aria-selected="false">Windows</button><button type="button" data-t="linux" role="tab" aria-selected="false">Linux</button><button type="button" data-t="ios" role="tab" aria-selected="false">iPhone</button>
-      </div>
-      <div class="card reveal">
-        <div class="pane on" data-t="android"><ol>
-          <li>Toque em <b>Baixar APK</b> e abra o arquivo quando terminar.</li>
-          <li>Se o Android pedir, permita <b>“Instalar apps desconhecidos”</b> para o navegador.</li>
-          <li>Toque em <b>Instalar</b> e abra o ClipForge.</li>
-          <li>Pronto: o próprio app avisa quando sair uma versão nova — é só tocar em <b>Atualizar agora</b>.</li>
-        </ol></div>
-        <div class="pane" data-t="windows"><ol id="winSteps">
-          <li>A versão para Windows ainda não foi lançada.</li>
-          <li>Quando sair, o botão <b>Baixar para Windows</b> aparece aqui nesta página.</li>
-          <li>Enquanto isso, use o QR code acima para instalar no seu celular Android.</li>
-        </ol></div>
-        <div class="pane" data-t="linux">
-          <p class="pnote" id="lnxNote">A versão para Linux está chegando. O botão de download aparece no cartão acima assim que ela sair.</p>
-          <ol>
-            <li><b>AppImage</b> (mais fácil): baixe o arquivo, clique nele com o botão direito → <b>Propriedades → Permissões</b> e marque <b>“Permitir executar como programa”</b>. Ou, no terminal: <code>chmod +x ClipForge-*.AppImage</code></li>
-            <li>Dê dois cliques no arquivo para abrir. Se não abrir, instale o FUSE: <code>sudo apt install libfuse2</code> (no Ubuntu 24.04: <code>libfuse2t64</code>).</li>
-            <li><b>.tar.gz</b>: extraia o arquivo, abra o terminal dentro da pasta e rode <code>./install.sh</code>.</li>
-          </ol>
-        </div>
-        <div class="pane" data-t="ios">
-          <p class="pnote" id="iosNote">A versão para iPhone está chegando. O botão no cartão acima ativa sozinho quando ela estiver no ar.</p>
-          <ol>
-            <li>No iPhone ou iPad, abra <b>clipforge-app-nine.vercel.app/app</b> no <b>Safari</b> (ou toque no botão do cartão acima).</li>
-            <li>Toque em <b>Compartilhar</b> — o quadrado com a seta para cima.</li>
-            <li>Role a lista e toque em <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</li>
-            <li>Abra o ClipForge pelo ícone na tela de início: ele roda em tela cheia, como um app.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="novidades">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Novidades</span><h2>O que mudou</h2><p>Cada versão chega para todos pelo próprio app.</p></div>
-      <div class="log" id="log"><div class="card rel"><p>Carregando novidades…</p></div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-h reveal"><span class="k">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-      <div class="faq">
-        <details class="reveal"><summary>O ClipForge é grátis?<svg class="i"><use href="#i-plus"/></svg></summary><p>Sim. O app é grátis e gera os clipes no seu aparelho. As IAs extras também são de planos grátis e opcionais.</p></details>
-        <details class="reveal"><summary>É seguro instalar o APK?<svg class="i"><use href="#i-plus"/></svg></summary><p>Sim, desde que você baixe por esta página. Todas as versões são assinadas com a mesma chave; o Android recusa atualizações que não sejam nossas.</p></details>
-        <details class="reveal"><summary>Por que não está na Play Store?<svg class="i"><use href="#i-plus"/></svg></summary><p>Por enquanto a distribuição é direta por aqui, o que permite atualizações mais rápidas. O app avisa sozinho quando há versão nova.</p></details>
-        <details class="reveal"><summary>Meus vídeos são enviados para algum servidor?<svg class="i"><use href="#i-plus"/></svg></summary><p>Não. O processamento é no seu aparelho. Só se você ativar uma IA grátis com sua própria chave é que o áudio ou o texto do vídeo vai para o provedor escolhido.</p></details>
-        <details class="reveal"><summary>Quanto tempo demora?<svg class="i"><use href="#i-plus"/></svg></summary><p>Depende do celular e do tamanho do vídeo. Com uma IA grátis conectada, a transcrição de vídeos longos fica bem mais rápida. Gerar de novo do mesmo vídeo reaproveita a transcrição.</p></details>
-        <details class="reveal"><summary>Funciona no meu celular?<svg class="i"><use href="#i-plus"/></svg></summary><p>Funciona no Android 10 ou mais recente, no Windows 10 e 11, no Linux 64 bits e no iPhone ou iPad como web app (pelo Safari). Em aparelhos mais simples, prefira a qualidade 720p.</p></details>
-      </div>
-    </div>
-  </section>
 </main>
-
-<footer><div class="wrap" style="flex-direction:column;align-items:stretch">
-  <div class="cols">
-    <div><a class="logo" href="#" style="margin-bottom:8px"><img src="/icon.svg" width="28" height="28" alt=""><b>Clip<span>Forge</span></b></a><p style="margin:0;line-height:1.6">Clipes verticais com legenda e enquadramento automático. Grátis.</p></div>
-    <div><h4>Baixar</h4><a href="#baixar">Android</a><a href="#baixar">Windows</a><a href="#baixar">Linux</a><a href="/app/">iPhone e iPad</a></div>
-    <div><h4>ClipForge</h4><a href="https://clipforge-comunidade.vercel.app/">Comunidade</a><a href="#novidades">Novidades</a><a href="#faq">Dúvidas</a><a href="https://github.com/DAVIFS22/clipforge-app/releases">Todas as versões</a></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="/"><img src="/img/icon.svg" width="32" height="32" alt=""><b>Clip<span>Forge</span></b></a>
+        <p>Clipes verticais com legenda a partir de vídeos longos, processados no seu celular ou computador.</p>
+      </div>
+      <div>
+        <h2>Produto</h2>
+        <ul>
+          <li><a href="/#recursos">Recursos</a></li>
+          <li><a href="/#planos">Planos e preços</a></li>
+          <li><a href="https://clipforge-comunidade.vercel.app/" rel="noopener">Avisos oficiais</a></li>
+          <li><a href="/downloads">Área de downloads para clientes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Conta</h2>
+        <ul>
+          <li><a href="/entrar">Entrar</a></li>
+          <li><a href="/criar-conta">Criar conta</a></li>
+          <li><a href="/entrar">Entrar com Google</a></li>
+          <li><a href="/conta">Minha conta</a></li>
+          <li><a href="/#perguntas">Perguntas frequentes</a></li>
+          <li><a href="/conta">Ajuda com conta e compras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/termos">Termos de Uso e Licença</a></li>
+          <li><a href="/privacidade">Política de Privacidade</a></li>
+          <li><a href="/reembolso">Reembolso e Cancelamento</a></li>
+          <li><a href="/uso-aceitavel">Uso Aceitável e Comunidade</a></li>
+          <li><a href="/cookies">Política de Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© <span data-year>2026</span> ClipForge</span>
+      <!-- IDENTIFICAÇÃO DO FORNECEDOR: o Decreto 7.962/2013 (art. 2º) exige que o comércio eletrônico mostre, em local de destaque e de fácil visualização, o nome completo e o CPF/CNPJ do fornecedor e o endereço físico e eletrônico. O fornecedor é PESSOA FÍSICA (CPF). O dono decide como exibir (CPF completo ou não, endereço completo ou cidade/UF) — revisar com advogado. -->
+      <span>Fornecedor: [NOME COMPLETO] · CPF [CPF] · [ENDEREÇO — cidade/UF ao menos]</span>
+      <span>Contato: [E-MAIL DE CONTATO]</span>
+    </div>
   </div>
-  <div class="base"><span>© ClipForge · Este é o <b style="color:#d4d4d8">site oficial</b>: baixe e atualize só por aqui.</span><span>Use apenas vídeos que você tem direito de editar e publicar.</span></div>
-</div></footer>
+</footer>
 
-<div class="mbar" id="mbar"><a class="btn primary" id="mbarBtn" href="#baixar"><svg class="i"><use href="#i-down"/></svg><span id="mbarT">Baixar grátis</span></a></div>
-
-<script>
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const ua = navigator.userAgent || '';
-  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isAndroid = /Android/i.test(ua);
-  const isWin = /Windows/i.test(ua);
-  const isLinux = !isAndroid && !isIOS && /Linux|X11/i.test(ua) && !/CrOS/.test(ua);
-  const mine = isAndroid ? 'android' : isIOS ? 'ios' : isWin ? 'windows' : isLinux ? 'linux' : null;
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // highlight the visitor's platform
-  if (mine) { const c = document.querySelector(`.plat[data-p="${mine}"]`); if (c) { c.classList.add('me'); c.insertAdjacentHTML('afterbegin', '<span class="mine">SEU APARELHO</span>'); } }
-  if (!isAndroid && !isIOS) $('qr').classList.add('show');
-
-  // reveal on scroll
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
-  document.querySelectorAll('.reveal').forEach((el, i) => { if (el.closest('.hero')) { el.style.setProperty('--hd', i * 70 + 'ms'); return; } el.style.transitionDelay = (i % 3) * 70 + 'ms'; if (io) io.observe(el); else el.classList.add('in'); });
-
-  // nav border + mobile bar
-  let dlSeen = false, scq = false;
-  const onScroll = () => { if (scq) return; scq = true; requestAnimationFrame(() => { scq = false; const y = scrollY; $('nav').classList.toggle('scrolled', y > 8); $('mbar').classList.toggle('show', y > 500 && !dlSeen); }); };
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { dlSeen = es[es.length - 1].isIntersecting; onScroll(); }).observe($('baixar'));
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // install tabs
-  function guide(t) {
-    document.querySelectorAll('.tabs button').forEach((b) => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    document.querySelectorAll('.guide .pane').forEach((p) => p.classList.toggle('on', p.dataset.t === t));
-  }
-  document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) guide(b.dataset.t); });
-  if (mine) guide(mine);
-
-  // watch an element: run(true) when on screen and the tab is visible, run(false) otherwise
-  function whenVisible(el, run, threshold) {
-    let inView = false, on = null;
-    const upd = () => { const v = inView && !document.hidden; if (v !== on) { on = v; run(v); } };
-    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; upd(); }, { threshold: threshold || 0.15 }).observe(el);
-    else { inView = true; upd(); }
-    document.addEventListener('visibilitychange', upd);
-  }
-
-  // ---------- drawn podcast studio (people + set), used by both demos
-  const GUY = (cls, x) => `<div class="guy ${cls}" style="--x:${x}%"><i class="hb"></i><i class="bd"></i><i class="hd"><i class="hr"></i><i class="mo"></i></i></div>`;
-  function studio(kind) {
-    const [type, who] = kind.split(' ');
-    const people = type === 'duo' ? GUY('f', 27) + GUY('', 71) : GUY(who || '', 50);
-    const mics = type === 'duo' ? '<i class="mic" style="left:39%"></i><i class="mic" style="left:59%"></i>' : '<i class="mic" style="left:76%"></i>';
-    return `<div class="studio ${type}"><i class="neon"></i><i class="shelf"></i><i class="lamp"></i>${people}<i class="desk"></i>${mics}</div>`;
-  }
-  // ---------- hero phone: plays the real app flow, scene by scene
-  // built after the first paint so the hero text shows (LCP) before the ~2k-node demo is constructed
-  function demo() {
-    document.querySelectorAll('#screen [data-st]').forEach((el) => el.insertAdjacentHTML('afterbegin', studio(el.dataset.st)));
-    const scr = $('screen'), phone = $('phone'), stage = $('stage'), rail = $('rail'), dots = $('dots'), fing = $('fing'), bell = $('bell'), apill = $('apill'), tb = $('tb');
-    const scenes = [...scr.querySelectorAll('.sc')], tabs = [...tb.querySelectorAll('span')];
-    let timers = [], frames = [], cur = -1;
-    const at = (ms, fn) => { timers.push(setTimeout(fn, RM ? 0 : ms)); };
-    const tween = (ms, fn) => {
-      if (RM) { fn(1); return; }
-      const t0 = performance.now();
-      const step = (t) => { const p = Math.min(1, (t - t0) / ms); fn(p); if (p < 1) frames.push(requestAnimationFrame(step)); };
-      frames.push(requestAnimationFrame(step));
-    };
-    const stopAll = () => { timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); timers = []; frames = []; };
-    const ease = (p) => 1 - Math.pow(1 - p, 3);
-    const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
-
-    // finger: moves to an element (layout offsets, so the 3D tilt does not matter) and taps it
-    function pos(el) { let x = el.offsetWidth / 2, y = el.offsetHeight / 2, e = el; while (e && e !== scr) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; }
-    function tap(el, after) {
-      const [x, y] = pos(el);
-      fing.classList.remove('rip'); fing.style.transform = `translate(${x}px, ${y}px)`; fing.classList.add('show');
-      at(640, () => {
-        fing.classList.add('press', 'rip'); el.classList.add('prs');
-        at(170, () => { fing.classList.remove('press'); el.classList.remove('prs'); if (after) after(); });
-      });
-    }
-    const hideF = () => fing.classList.remove('show');
-
-    // scene builders (bars, words) — built once
-    const rnd = (i) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
-    const s3 = scenes[2], s4 = scenes[3], s5 = scenes[4], s6 = scenes[5], s7 = scenes[6];
-    s3.querySelector('.wv').innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="--d:${(-rnd(i) * .8).toFixed(2)}s"></i>`).join('');
-    const WORDS = 'então o segredo que ninguém te conta é que o primeiro resultado demora mas quando vem muda tudo'.split(' ');
-    s3.querySelector('.tx').innerHTML = '<u class="mono">[12:04]</u>' + WORDS.map((w, i) => `<span style="--d:${(.2 + i * .19).toFixed(2)}s">${w} </span>`).join('');
-    const HOT = [[5, 9], [15, 18], [28, 32]];
-    s4.querySelector('.hb').innerHTML = Array.from({ length: 36 }, (_, i) => { const hot = HOT.some(([a, b]) => i >= a && i <= b); const h = hot ? 60 + rnd(i) * 40 : 18 + rnd(i + 7) * 42; return `<i class="${hot ? 'h' : ''}" style="height:${h.toFixed(0)}%"></i>`; }).join('')
-      + [[7, 92, .1], [16.5, 88, .25], [30, 96, .4]].map(([b, v, d]) => `<span class="mk" style="left:${((b + .5) / 36 * 100).toFixed(1)}%;--d:${d}s">${v}</span>`).join('');
-    const SEG = [['sp', 6], ['si', 2.6, '1,2s'], ['sp', 5], ['si', 2.4, '0,9s'], ['sp', 4], ['sp', 3], ['si', 3.2, '1,6s'], ['sp', 5]];
-    let bi = 0;
-    s5.querySelector('.wf').insertAdjacentHTML('afterbegin', SEG.map(([k, g, lab]) => `<div class="${k}" style="--g:${g}">${Array.from({ length: Math.round(g * 3) }, () => { bi++; const h = k === 'si' ? 4 + rnd(bi) * 6 : 22 + rnd(bi) * 74; return `<i style="--h:${h.toFixed(0)}%"></i>`; }).join('')}${lab ? `<em>${lab}</em>` : ''}</div>`).join(''));
-
-    const RAT = [['9:16', 9 / 16], ['4:5', 4 / 5], ['1:1', 1], ['16:9', 16 / 9]], SPK = [.27, .71], NAMES = ['Ana', 'Bruno'];
-    function frame(sp, ri) {
-      const r = RAT[ri][1], w = Math.min(1, r * 9 / 16), l = Math.max(0, Math.min(1 - w, SPK[sp] - w / 2));
-      s6.style.setProperty('--cl', l.toFixed(4)); s6.style.setProperty('--cw', w.toFixed(4)); s6.style.setProperty('--r', Math.min(r, 1).toFixed(4));
-      s6.querySelectorAll('.studio').forEach((st) => st.querySelectorAll('.guy').forEach((g, k) => g.classList.toggle('talk', k === sp)));
-      s6.querySelectorAll('.fb').forEach((f, k) => f.classList.toggle('act', k === sp));
-      s6.querySelectorAll('.rat span').forEach((s, k) => s.classList.toggle('on', k === ri));
-      s6.querySelector('.who').textContent = NAMES[sp]; s6.querySelector('.rt').textContent = RAT[ri][0];
-    }
-    const PH = [
-      { st: 'karaoke', name: 'Karaokê', hl: '#FFE600', l: [['O', 'SEGREDO', 'QUE'], ['NINGUÉM', 'TE', 'CONTA']], zoom: 1 },
-      { st: 'box', name: 'Caixa', hl: '#22d3ee', l: [['É', 'QUE', 'O'], ['PRIMEIRO', 'RESULTADO']] },
-      { st: 'clean', name: 'Limpa', l: [['Demora, mas quando'], ['vem, muda tudo.']], all: 1 },
-    ];
-
-    const S = [
-      { t: 'Escolha o vídeo', d: 'Da galeria, do computador ou colando um link do YouTube, da Twitch ou da Kick.', a: ['link', 'YouTube, Twitch, Kick ou galeria'], b: ['img', 'Vídeos de até 3 horas'], ms: 4900, tab: 0, pill: ['', 'No aparelho'],
-        run(el) {
-          at(450, () => tap(el.querySelector('.url'), () => { el.classList.add('k1'); at(120, () => el.classList.add('k2')); }));
-          at(2150, () => { el.classList.add('k3'); hideF(); });
-          at(3350, () => { el.classList.add('k4'); tap(el.querySelector('.go')); });
-        } },
-      { t: 'Ajuste do seu jeito', d: 'Quantos clipes (até 100), formato, estilo e cor da legenda, qualidade — e o novo Cortar silêncios.', a: ['grid', 'De 3 a 100 clipes'], b: ['cut', 'Novo: cortar silêncios'], ms: 4500, tab: 0, pill: ['', 'No aparelho'],
-        reset(el) { el.querySelectorAll('.q span').forEach((s, k) => s.classList.toggle('on', k === 0)); el.querySelector('.qn').textContent = '3 clipes'; el.querySelector('.gn').textContent = '3'; },
-        run(el) {
-          const q = el.querySelectorAll('.q span');
-          at(500, () => tap(q[2], () => { q.forEach((s, k) => s.classList.toggle('on', k === 2)); el.querySelector('.qn').textContent = '10 clipes'; el.querySelector('.gn').textContent = '10'; }));
-          at(1750, () => tap(el.querySelector('.xsw'), () => el.classList.add('k1')));
-          at(3050, () => tap(el.querySelector('.go')));
-        } },
-      { t: 'Transcreve cada palavra', d: 'No próprio aparelho ou com IAs grátis (Groq, Gemini e outras): se uma chega no limite, a próxima assume.', a: ['cc', 'Palavra por palavra'], b: ['spark', '12 IAs grátis em rodízio'], ms: 4800, tab: 0, pill: ['ai', 'IA grátis'],
-        reset(el) { el.querySelector('.pc').textContent = '0%'; el.querySelector('.val').style.strokeDashoffset = 326.73; el.querySelector('.pn').textContent = 'Groq'; el.querySelector('.ctr span').textContent = 'Transcrevendo'; },
-        run(el) {
-          const pc = el.querySelector('.pc'), val = el.querySelector('.val'), pn = el.querySelector('.pn');
-          el.classList.add('k1');
-          tween(3900, (p) => { const e = ease(p); pc.textContent = Math.round(e * 100) + '%'; val.style.strokeDashoffset = (326.73 * (1 - e)).toFixed(1); });
-          ['Gemini', 'Cerebras'].forEach((n, k) => at(1500 + k * 1300, () => { pn.textContent = n; pn.classList.remove('flip'); void pn.offsetWidth; pn.classList.add('flip'); }));
-          at(4000, () => { el.classList.add('k2'); el.querySelector('.ctr span').textContent = 'Concluído'; });
-        } },
-      { t: 'A IA acha os melhores trechos', d: 'Lê a conversa inteira e dá uma nota para cada trecho — ganchos, emoção e frases de impacto — sem repetir.', a: ['spark', 'Nota de 0 a 100'], b: ['grid', 'Os melhores primeiro'], ms: 4700, tab: 0, pill: ['ai', 'IA grátis'],
-        reset(el) { el.querySelectorAll('.mi em').forEach((e) => { e.style.setProperty('--p', 0); e.firstChild.textContent = '0'; }); },
-        run(el) {
-          el.classList.add('k1');
-          at(1450, () => {
-            el.classList.add('k2');
-            const ems = [...el.querySelectorAll('.mi em')];
-            tween(1200, (p) => { const e = ease(p); ems.forEach((m) => { const v = Math.round(e * m.dataset.v); m.style.setProperty('--p', v); m.firstChild.textContent = v; }); });
-          });
-        } },
-      { t: 'Corta os silêncios', d: 'Novo: as pausas sem fala saem de dentro do clipe e o corte fica dinâmico. A legenda acompanha.', a: ['cut', 'Pausas removidas'], b: ['cc', 'Legenda sincronizada'], ms: 5000, tab: 0, pill: ['run', 'Cortando'],
-        reset(el) { el.querySelector('.t0').textContent = '0:58'; el.querySelector('.t1').textContent = '0:58'; },
-        run(el) {
-          at(500, () => el.classList.add('k1'));
-          at(1700, () => { el.classList.add('k2'); tween(950, (p) => { const t = mmss(58 - 14 * ease(p)); el.querySelector('.t0').textContent = t; el.querySelector('.t1').textContent = t; }); });
-          at(2900, () => el.classList.add('k3'));
-        } },
-      { t: 'Enquadra quem está falando', d: 'O corte vertical segue o rosto de quem fala, quadro a quadro — em 9:16, 4:5, 1:1 ou 16:9.', a: ['face', 'Rosto detectado'], b: ['grid', '9:16 · 4:5 · 1:1 · 16:9'], ms: 5600, tab: 0, pill: ['run', 'Enquadrando'],
-        reset() { frame(0, 0); },
-        run(el) {
-          at(350, () => el.classList.add('k1'));
-          at(1300, () => frame(1, 0));
-          at(2600, () => frame(0, 0));
-          at(3500, () => tap(el.querySelectorAll('.rat span')[1], () => frame(0, 1)));
-          at(4500, () => { hideF(); frame(0, 2); });
-        } },
-      { t: 'Legendas que prendem', d: 'Palavra por palavra, no estilo karaokê, caixa ou limpa, com a cor de destaque que você escolher.', a: ['cc', 'Karaokê · Caixa · Limpa'], b: ['spark', 'Cor de destaque'], ms: 5800, tab: 0, pill: ['', 'Pronto'],
-        reset(el) { el.querySelector('.cap').innerHTML = ''; el.querySelector('.lk').classList.remove('on'); el.querySelector('.studio').classList.remove('zoom'); },
-        run(el) {
-          const cap = el.querySelector('.cap'), stl = el.querySelector('.stl'), st = el.querySelector('.studio'), guy = el.querySelector('.guy');
-          guy.classList.add('talk');
-          let t = 350;
-          PH.forEach((ph) => {
-            const words = ph.l.flat();
-            at(t, () => {
-              cap.className = 'cap ' + ph.st; cap.style.setProperty('--hl', ph.hl || '#fff'); stl.textContent = ph.name;
-              cap.innerHTML = ph.l.map((line) => '<div>' + line.map((w) => `<span>${w}</span>`).join(' ') + '</div>').join('');
-              const sp = [...cap.querySelectorAll('span')];
-              if (ph.all) { sp.forEach((s) => s.classList.add('v')); return; }
-              sp.forEach((s, k) => at(k * 290, () => { if (sp[k - 1]) sp[k - 1].classList.remove('cur'); s.classList.add('v', 'cur'); if (ph.zoom && k === 1) st.classList.add('zoom'); if (ph.zoom && k === 4) st.classList.remove('zoom'); }));
-            });
-            t += ph.all ? 1500 : words.length * 290 + 550;
-          });
-          at(1900, () => el.querySelector('.lk').classList.add('on'));
-        } },
-      { t: 'Pronto para postar', d: 'O sino avisa quando termina. Salve na galeria ou compartilhe direto no TikTok, Reels e Shorts.', a: ['bell', 'Aviso quando termina'], b: ['down', '720p · 1080p · máxima'], ms: 5400, tab: 1, pill: ['', 'Pronto'],
-        reset(el) { el.querySelector('.sv').classList.remove('ok'); el.querySelector('.sv span').textContent = 'Salvar todos na galeria'; },
-        run(el) {
-          at(250, () => { $('notif').classList.add('show'); bell.classList.add('has'); });
-          at(2100, () => $('notif').classList.remove('show'));
-          at(2500, () => tap(el.querySelector('.sv'), () => { el.classList.add('k1'); el.querySelector('.sv').classList.add('ok'); el.querySelector('.sv span').textContent = 'Salvos na galeria'; }));
-          at(4400, hideF);
-        } },
-    ];
-
-    S.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Passo ' + (i + 1) + ': ' + s.t); b.innerHTML = '<i></i>'; b.onclick = () => go(i); dots.appendChild(b); });
-    function chip(el, [ic, tx]) { el.classList.add('swap'); setTimeout(() => { el.querySelector('use').setAttribute('href', '#i-' + ic); el.querySelector('span').textContent = tx; el.classList.remove('swap'); }, 260); }
-
-    function go(i) {
-      stopAll();
-      const prev = cur; cur = (i + S.length) % S.length; const s = S[cur], el = scenes[cur];
-      scenes.forEach((e, k) => {
-        if (k === cur) return;
-        if (k === prev && prev !== -1) { e.classList.remove('on'); e.classList.add('out'); }
-        else { e.classList.add('notr'); e.classList.remove('on', 'out'); }
-      });
-      el.classList.add('notr'); el.classList.remove('on', 'out', 'k1', 'k2', 'k3', 'k4');
-      if (s.reset) s.reset(el);
-      void el.offsetWidth;
-      scenes.forEach((e) => e.classList.remove('notr'));
-      el.classList.add('on');
-      if (cur === 0) bell.classList.remove('has');
-      $('notif').classList.remove('show'); hideF(); fing.classList.remove('press', 'rip');
-      tb.style.setProperty('--ti', s.tab); tabs.forEach((t, k) => t.classList.toggle('on', k === s.tab));
-      apill.className = 'xpill ' + s.pill[0]; apill.textContent = s.pill[1];
-      [...dots.children].forEach((b, k) => { b.classList.toggle('done', k < cur); b.classList.remove('on'); if (k === cur) { b.style.setProperty('--d', s.ms + 'ms'); void b.offsetWidth; b.classList.add('on'); } });
-      rail.classList.add('chg');
-      setTimeout(() => { $('railT').innerHTML = `<em>${cur + 1}/${S.length}</em>${esc(s.t)}`; $('railD').textContent = s.d; rail.classList.remove('chg'); }, prev === -1 ? 0 : 200);
-      chip($('fa'), s.a); chip($('fb'), s.b);
-      s.run(el);
-      timers.push(setTimeout(() => go(cur + 1), s.ms));
-    }
-    function setLive(v) {
-      rail.classList.toggle('paused', !v); scr.classList.toggle('paused', !v); phone.classList.toggle('paused', !v);
-      if (v) go(cur < 0 ? 0 : cur); else stopAll();
-    }
-    go(0); stopAll();
-    whenVisible(stage, setLive, 0.2);
-
-    // depth: phone tilts toward the mouse, chips float at a different depth (desktop only)
-    if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const hero = stage.closest('.hero'); let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-      const loop = () => {
-        x += (tx - x) * .08; y += (ty - y) * .08;
-        phone.style.setProperty('--ry', (-4 + x * 14).toFixed(2) + 'deg'); phone.style.setProperty('--rx', (2 - y * 10).toFixed(2) + 'deg'); phone.style.setProperty('--gl', (x * 30).toFixed(1) + 'deg');
-        $('fa').style.setProperty('--tx', (x * -18).toFixed(1) + 'px'); $('fa').style.setProperty('--ty', (y * -12).toFixed(1) + 'px');
-        $('fb').style.setProperty('--tx', (x * 22).toFixed(1) + 'px'); $('fb').style.setProperty('--ty', (y * 14).toFixed(1) + 'px');
-        raf = Math.abs(tx - x) + Math.abs(ty - y) > .002 ? requestAnimationFrame(loop) : 0;
-      };
-      hero.addEventListener('pointermove', (e) => {
-        const r = stage.getBoundingClientRect();
-        tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * .9)));
-        ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * .9)));
-        phone.classList.remove('idle'); if (!raf) raf = requestAnimationFrame(loop);
-      });
-      hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
-    }
-  }
-  requestAnimationFrame(() => setTimeout(demo, 0));
-
-  // ---------- "Veja funcionando": horizontal original → vertical clip, in sync
-  whenNear('veja', function beforeAfter() {
-    const root = $('ba'); if (!root) return;
-    $('baSrc').innerHTML = studio('duo'); $('baOut').innerHTML = studio('duo');
-    const gS = [...$('baSrc').querySelectorAll('.guy')], gO = [...$('baOut').querySelectorAll('.guy')], faces = [...root.querySelectorAll('.ba-face')];
-    const crop = root.querySelector('.ba-crop'), view = $('baView'), cap = $('baCap'), tr = $('baTr'), tm = $('baTime');
-    const LINES = [[0, 'O segredo que ninguém te conta'], [1, 'Sério? E qual é?'], [0, 'O primeiro resultado demora'], [0, 'mas quando vem, muda tudo'], [1, 'Isso vale ouro']];
-    const W = 330, GAP = 750, EV = [], BASE = [.27, .71]; let T = 0, lastSec = -1;
-    LINES.forEach(([sp, txt], li) => { txt.split(' ').forEach((w, k) => { EV.push({ t: T, sp, li, k }); T += W; }); T += GAP; });
-    const TOTAL = T + 300, CW = 0.31640625;
-    let cx = .27 - CW / 2, raf = 0, last = 0, clock = 0, line = -1, word = -1, spk = -1, capSp = [], trSp = [];
-    function setLine(li) {
-      const words = LINES[li][1].split(' ');
-      const chunks = words.length > 4 ? [words.slice(0, 3), words.slice(3)] : [words];
-      cap.innerHTML = chunks.map((c) => '<div>' + c.map((w) => `<span>${esc(w)}</span>`).join(' ') + '</div>').join('');
-      tr.innerHTML = `<u class="mono">${LINES[li][0] ? 'Bruno' : 'Ana'}</u>` + words.map((w) => `<span>${esc(w)}</span>`).join(' ');
-      capSp = [...cap.querySelectorAll('span')]; trSp = [...tr.querySelectorAll('span')];
-    }
-    function render(now) {
-      const dt = Math.min(64, now - (last || now)); last = now; clock = (clock + dt) % TOTAL;
-      const t = clock / 1000;
-      let ev = EV[0]; for (const e of EV) { if (e.t <= clock) ev = e; else break; }
-      const speaking = clock < ev.t + W;
-      if (ev.li !== line) { line = ev.li; word = -1; setLine(line); }
-      if (ev.sp !== spk) { spk = ev.sp; faces.forEach((f, k) => f.classList.toggle('act', k === spk)); }
-      [gS, gO].forEach((g) => g.forEach((p, k) => p.classList.toggle('talk', k === spk && speaking)));
-      if (ev.k !== word) { word = ev.k; capSp.forEach((s, k) => { s.classList.toggle('v', k <= word); s.classList.toggle('cur', k === word); }); trSp.forEach((s, k) => { s.classList.toggle('v', k < word); s.classList.toggle('cur', k === word); }); }
-      const xs = [.27 + .035 * Math.sin(t * .9), .71 + .03 * Math.sin(t * 1.3 + 1)];
-      // offsets as a % of each element's own width (people 25%, face boxes 14% of the frame): transform only
-      xs.forEach((x, k) => { const d = x - BASE[k], g = (d / .25 * 100).toFixed(2) + '% 0'; gS[k].style.translate = g; gO[k].style.translate = g; faces[k].style.translate = (d / .14 * 100).toFixed(2) + '% 0'; });
-      const target = Math.max(0, Math.min(1 - CW, xs[spk] - CW / 2));
-      cx += (target - cx) * (1 - Math.exp(-dt / 260));
-      crop.style.transform = `translateX(${(cx / CW * 100).toFixed(2)}%)`;
-      view.style.transform = `translateX(${(-cx * 100).toFixed(3)}%)`;
-      const secs = 724 + Math.floor(clock / 1000); if (secs !== lastSec) { lastSec = secs; tm.textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'); }
-      if (raf) raf = requestAnimationFrame(render);
-    }
-    function setRun(v) {
-      root.classList.toggle('paused', !v);
-      if (v && !RM) { if (!raf) { last = 0; raf = requestAnimationFrame(render); } }
-      else { cancelAnimationFrame(raf); raf = 0; }
-    }
-    clock = 900; render(performance.now());
-    if (!RM) whenVisible(root, setRun, 0.1);
-  }, '300px');
-
-  // runs fn once when the section gets close to the screen (saves requests on first load)
-  function whenNear(id, fn, margin) {
-    const el = document.getElementById(id); if (!el || !('IntersectionObserver' in window)) return fn();
-    const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: (margin || '600px') + ' 0px' });
-    o.observe(el);
-  }
-  // sections out of view: pause their animations (the page had ~80 running at once)
-  if ('IntersectionObserver' in window) {
-    const po = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '100px 0px' });
-    document.querySelectorAll('section.hero, section.sec').forEach((el) => po.observe(el));
-  }
-  // community preview: Firebase is only loaded when the section is about to appear
-  whenNear('comunidade', async () => {
-    const box = document.getElementById('commList');
-    try {
-      const [{ initializeApp }, fsm] = await Promise.all([import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'), import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')]);
-      const app = initializeApp({ apiKey: 'AIzaSyAGQKEs36FpI_ClFwJYJX2btsyMJ2fWQFA', authDomain: 'clipforge-android.firebaseapp.com', projectId: 'clipforge-android', appId: '1:60125489526:web:7a6cd9b0a7e7892a11b257' });
-      const db = fsm.getFirestore(app);
-      const snap = await fsm.getDocs(fsm.query(fsm.collection(db, 'posts'), fsm.orderBy('createdAt', 'desc'), fsm.limit(2)));
-      if (snap.empty) { box.innerHTML = '<div class="card cpost"><p>Em breve as primeiras publicações por aqui.</p></div>'; box.removeAttribute('aria-busy'); return; }
-      const items = await Promise.all(snap.docs.map(async (d) => {
-        const [l, c] = await Promise.all([fsm.getCountFromServer(fsm.collection(db, 'posts', d.id, 'likes')).catch(() => null), fsm.getCountFromServer(fsm.collection(db, 'posts', d.id, 'comments')).catch(() => null)]);
-        return { id: d.id, ...d.data(), likes: l?.data().count || 0, cmts: c?.data().count || 0 };
-      }));
-      const ago = (d) => { if (!d) return ''; const m = Math.round((Date.now() - d.getTime()) / 60000); return m < 60 ? `${Math.max(1, m)} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`; };
-      box.innerHTML = items.slice(0, 2).map((p) => `<a class="card cpost" href="https://clipforge-comunidade.vercel.app/#post-${p.id}"><div class="who"><img src="/icon.svg" alt="">ClipForge <svg class="i vf"><use href="#i-check"/></svg><small>· ${ago(p.createdAt?.toDate?.())}</small></div><p>${esc(p.text)}</p><div class="st"><span><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>${p.likes}<span class="sr">curtidas</span></span><span><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>${p.cmts}<span class="sr">comentários</span></span></div></a>`).join('');
-      box.removeAttribute('aria-busy');
-    } catch { box.innerHTML = '<a class="card cpost" href="https://clipforge-comunidade.vercel.app/"><p>Veja os avisos e novidades na comunidade.</p></a>'; box.removeAttribute('aria-busy'); }
-  });
-
-  // QR code (loaded only on desktop)
-  function qr(url) {
-    if (!$('qr').classList.contains('show')) return;
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
-    s.onload = () => { $('qrBox').innerHTML = ''; new QRCode($('qrBox'), { text: url, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M }); };
-    document.head.appendChild(s);
-  }
-
-  // platforms (filled from version.json / the web app manifest; missing ones keep "Em breve")
-  const fmtDate = (d) => d ? new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
-  const mbOf = (b) => b ? Math.round(b / 1048576) + ' MB' : '';
-  const IOS_APP = 'https://clipforge-app-nine.vercel.app/app/';
-  const PL = { windows: { k: 'Win', t: 'Baixar instalador' }, linux: { k: 'Lnx', t: 'Baixar AppImage' }, ios: { k: 'Ios', t: 'Abrir o web app', ic: '#i-plus' } };
-  function heroTo(p, url, label, sub) {
-    if (p !== mine || !url) return;
-    $('heroDl').href = url; $('mbarBtn').href = url;
-    $('heroDlT').textContent = label; $('heroDlS').textContent = sub; $('mbarT').textContent = label;
-  }
-  function enable(p, url, sub) {
-    const c = PL[p], a = $('dl' + c.k);
-    a.className = 'btn primary'; a.href = url; a.removeAttribute('aria-disabled');
-    a.querySelector('use').setAttribute('href', c.ic || '#i-down');
-    $('dl' + c.k + 'T').textContent = c.t; $('dl' + c.k + 'S').textContent = sub;
-    const st = $(c.k.toLowerCase() + 'St'); st.className = 'st ok'; st.textContent = 'Disponível';
-  }
-  function setPlat(p, info) {
-    if (!info || !info.url) return;
-    const sub = [info.version && 'versão ' + info.version, mbOf(info.sizeBytes)].filter(Boolean).join(' · ') || 'grátis';
-    enable(p, info.url, sub);
-    if (p === 'windows') {
-      $('winP').textContent = 'Versão para computador: processa vídeos longos mais rápido usando a potência do PC.';
-      $('winSteps').innerHTML = '<li>Clique em <b>Baixar para Windows</b>.</li><li>Abra o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações → Executar assim mesmo</b>.</li><li>Siga a instalação e abra o ClipForge pelo atalho na área de trabalho.</li>';
-      heroTo(p, info.url, 'Baixar para Windows', sub);
-    }
-    if (p === 'linux') {
-      $('lnxP').textContent = 'Versão de computador para Linux, com a mesma interface do PC. O AppImage abre direto em quase qualquer distribuição; o .tar.gz instala pelo terminal.';
-      $('lnxNote').hidden = true;
-      if (info.urlTar) { const t = $('dlLnxTar'); t.href = info.urlTar; t.hidden = false; }
-      heroTo(p, info.url, 'Baixar para Linux', 'AppImage · ' + sub);
-    }
-  }
-  // iPhone: the web app goes live when /app/ exists on the site
-  fetch('/app/manifest.webmanifest', { cache: 'no-store' }).then((r) => {
-    if (!r.ok || /text\/html/i.test(r.headers.get('content-type') || '')) return;
-    enable('ios', IOS_APP, 'web app · grátis');
-    $('iosNote').hidden = true;
-    heroTo('ios', IOS_APP, 'Abrir no iPhone', 'web app · grátis');
-  }).catch(() => {});
-
-  fetch('/version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((v) => {
-    const mb = mbOf(v.sizeBytes);
-    $('dlAndroid').href = v.apkUrl;
-    $('dlAndroidT').textContent = 'Baixar APK';
-    $('dlAndroidS').textContent = [`versão ${v.versionName}`, mb].filter(Boolean).join(' · ');
-    $('verBadge').textContent = `Grátis · versão ${v.versionName} disponível`;
-    $('meta').innerHTML = [`Versão ${v.versionName}`, fmtDate(v.publishedAt), 'Sem anúncios', 'Em português'].filter(Boolean).map((t) => `<span class="chip">${esc(t)}</span>`).join('');
-    const pl = v.platforms || {};
-    setPlat('windows', pl.windows); setPlat('linux', pl.linux);
-    heroTo('android', v.apkUrl, 'Baixar para Android', [`versão ${v.versionName}`, mb].filter(Boolean).join(' · '));
-    whenNear('baixar', () => qr(v.apkUrl));
-    $('log').innerHTML = `<div class="card rel reveal in"><div class="h"><h3>Versão ${esc(v.versionName)}<span class="tag">ATUAL</span></h3><span class="d">${esc(fmtDate(v.publishedAt))}</span></div><p>${esc(v.notes || 'Melhorias e correções.')}</p></div>`;
-    whenNear('novidades', () => loadHistory(v.versionName), '1500px');
-  }).catch(() => { document.querySelectorAll('#meta .ph').forEach((e) => e.remove()); $('dlAndroidS').textContent = 'ver versões no GitHub'; qr('https://github.com/DAVIFS22/clipforge-app/releases/latest'); });
-
-  // older releases from GitHub (best effort; the page works without it)
-  function loadHistory(current) {
-    fetch('https://api.github.com/repos/DAVIFS22/clipforge-app/releases?per_page=6').then((r) => r.ok ? r.json() : []).then((rels) => {
-      const old = (rels || []).filter((r) => !r.draft && r.tag_name !== 'v' + current).slice(0, 4);
-      if (!old.length) return;
-      $('log').insertAdjacentHTML('beforeend', old.map((r) => {
-        const body = String(r.body || '').replace(/[#*_`>]/g, '').trim().split('\n').filter(Boolean).slice(0, 4).join(' ');
-        return `<div class="card rel reveal in"><div class="h"><h3>${esc(r.name || r.tag_name)}</h3><span class="d">${esc(fmtDate(r.published_at))}</span></div>${body ? `<p>${esc(body.length > 420 ? body.slice(0, 420) + '…' : body)}</p>` : ''}</div>`;
-      }).join('') + `<a class="btn ghost" style="justify-self:center;margin-top:6px" href="https://github.com/DAVIFS22/clipforge-app/releases">Ver todas as versões</a>`);
-    }).catch(() => {});
-  }
-</script>
 </body>
 </html>
