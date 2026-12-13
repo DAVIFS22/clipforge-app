@@ -1,6 +1,7 @@
 // Hero demo: plays the real ClipForge app flow scene by scene (ported from the downloads site).
 // Pauses off-screen and when the tab is hidden; under reduced motion each scene shows its end state.
-const $ = (id) => document.getElementById(id);
+const tour = document.querySelector('#product-tour')?.shadowRoot;
+const $ = (id) => tour?.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function whenVisible(el, run, threshold) {
@@ -16,13 +17,13 @@ function whenVisible(el, run, threshold) {
   function studio(kind) {
     const [type, who] = kind.split(' ');
     const people = type === 'duo' ? GUY('f', 27) + GUY('', 71) : GUY(who || '', 50);
-    const mics = type === 'duo' ? '<i class="mic" style="left:39%"></i><i class="mic" style="left:59%"></i>' : '<i class="mic" style="left:76%"></i>';
-    return `<div class="studio ${type}"><i class="neon"></i><i class="shelf"></i><i class="lamp"></i>${people}<i class="desk"></i>${mics}</div>`;
+    return `<div class="studio ${type}"><video muted loop playsinline preload="none" src="/media/pexels-podcast-clip.mp4"></video>${people}</div>`;
+
   }
   // ---------- hero phone: plays the real app flow, scene by scene
   // built after the first paint so the hero text shows (LCP) before the ~2k-node demo is constructed
   function demo() {
-    document.querySelectorAll('#screen [data-st]').forEach((el) => el.insertAdjacentHTML('afterbegin', studio(el.dataset.st)));
+    tour.querySelectorAll('#screen [data-st]').forEach((el) => el.insertAdjacentHTML('afterbegin', studio(el.dataset.st)));
     const scr = $('screen'), phone = $('phone'), stage = $('stage'), rail = $('rail'), dots = $('dots'), fing = $('fing'), bell = $('bell'), apill = $('apill'), tb = $('tb');
     const scenes = [...scr.querySelectorAll('.sc')], tabs = [...tb.querySelectorAll('span')];
     let timers = [], frames = [], cur = -1;
@@ -180,8 +181,12 @@ function whenVisible(el, run, threshold) {
       rail.classList.add('chg');
       setTimeout(() => { $('railT').innerHTML = `<em>${cur + 1}/${S.length}</em>${esc(s.t)}`; $('railD').textContent = s.d; rail.classList.remove('chg'); }, prev === -1 ? 0 : 200);
       chip($('fa'), s.a); chip($('fb'), s.b);
+      scr.querySelectorAll('video').forEach(video => {
+        if (el.contains(video) && !RM) video.play().catch(() => {});
+        else video.pause();
+      });
       s.run(el);
-      timers.push(setTimeout(() => go(cur + 1), s.ms));
+      if (!RM) timers.push(setTimeout(() => go(cur + 1), s.ms));
     }
     function setLive(v) {
       rail.classList.toggle('paused', !v); scr.classList.toggle('paused', !v); phone.classList.toggle('paused', !v);
