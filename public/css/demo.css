@@ -57,3 +57,11 @@
 .product-demo__note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.09); color: #b6b6c0; font-size: .72rem; line-height: 1.45; }
 .product-demo__credit { max-width: none; margin: 5px 0 0; text-align: left; }
 @media (max-width: 480px) { .product-demo__body { grid-template-columns: minmax(0,1fr); }.product-demo__screen { width: min(100%,230px); margin: auto; }.product-demo__steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }.product-demo__steps li { display: grid; gap: 3px; }.product-demo__steps small { font-size: .69rem; } }
+/* The sales film is landscape; show it at full card width on phones as well. */
+.product-demo { max-width: 680px; }
+.product-demo__body { display: block; }
+.product-demo__screen { width: 100%; padding: 6px; border-radius: 19px; }
+.product-demo__screen video { display: block; width: 100%; max-height: none; aspect-ratio: 16/9; border-radius: 13px; object-fit: cover; }
+.product-demo__steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding-top: 18px; }
+.product-demo__steps li { display: grid; gap: 5px; }
+@media (max-width: 480px) { .product-demo__screen { width: 100%; }.product-demo__steps { gap: 8px; }.product-demo__steps small { font-size: .7rem; } }
