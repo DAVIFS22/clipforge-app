@@ -63,6 +63,7 @@ export async function getVersionManifest() {
 
 // ---------------------------------------------------------------- account (Firebase ID token)
 
+export const cancelRenewal = () => api('/v1/me/subscription/cancel', { method: 'POST', auth: true, body: {} });
 export const getMe = () => api('/v1/me', { auth: true });
 export const getHistory = () => api('/v1/me/history', { auth: true });
 export const removeDevice = (id) => api(`/v1/devices/${encodeURIComponent(id)}/remove`, { method: 'POST', auth: true, body: {} });

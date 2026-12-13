@@ -1,7 +1,7 @@
 // Minha conta: everything comes from GET /v1/me (Firebase ID token). The page never decides
 // entitlement; after any action it reloads /v1/me and shows what the server says.
 import { currentUser, signOut } from './auth.js';
-import { getMe, removeDevice, revokeSession, requestRefund, ApiError } from './api.js';
+import { getMe, cancelRenewal, removeDevice, revokeSession, requestRefund, ApiError } from './api.js';
 import { CONFIG } from './config.js';
 import { $, $$, esc, brl, fmtDate, fmtDateTime, busy, icon } from './util.js';
 
@@ -54,7 +54,7 @@ function render() {
   // ---- license
   if (lic) {
     const st = LIC_STATUS[lic.status] || ['off', lic.status];
-    const kind = lic.kind === 'lifetime' ? 'Vital√≠cio, pagamento √∫nico' : lic.kind === 'subscription' ? `Mensal${lic.expiresAt ? ', v√°lido at√© ' + fmtDate(lic.expiresAt) : ''}` : lic.kind;
+    const kind = lic.kind === 'lifetime' ? 'Vital√≠cio, pagamento √∫nico' : lic.kind === 'subscription' ? `Assinatura${lic.expiresAt ? ', v√°lido at√© ' + fmtDate(lic.expiresAt) : ''}` : lic.kind;
     const src = { purchase: 'Compra', legacy: 'Usu√°rio antigo (gratuito)', admin: 'Concedida pelo suporte', subscription: 'Assinatura' }[lic.source] || lic.source;
     $('#licBody').innerHTML = `<dl class="kv">
       <div><dt>Plano</dt><dd>${esc(lic.planName || (plan && plan.name) || lic.planId)}</dd></div>
@@ -68,6 +68,13 @@ function render() {
   } else {
     const legacy = ME.legacyClaimOpen ? `<div class="alert alert--info mt-16">${icon('info')}<span>Voc√™ usava o ClipForge antes da vers√£o paga? Abra o app neste aparelho e pe√ßa o acesso gratuito para 1 dispositivo${ME.legacyClaimUntil ? ' at√© ' + esc(fmtDate(ME.legacyClaimUntil)) : ''}.</span></div>` : '';
     $('#licBody').innerHTML = `<p class="empty">Esta conta ainda n√£o tem licen√ßa.</p><a class="btn btn--primary mt-8" href="/#planos">Ver planos Lifetime</a>${legacy}`;
+  }
+  const subscription = ME.subscription;
+  if (subscription?.cancelAtPeriodEnd || subscription?.canCancel) {
+    const controls = subscription.cancelAtPeriodEnd
+      ? '<p>RenovaÁ„o cancelada. Seu acesso continua atÈ o fim do perÌodo pago.</p>'
+      : '<button type="button" class="btn btn--secondary mt-8" data-cancel-renewal>Cancelar renovaÁ„o</button>';
+    $('#licBody').insertAdjacentHTML('beforeend', controls);
   }
   $('#devCount').textContent = lic ? `(${devices.length} de ${lic.maxDevices})` : devices.length ? `(${devices.length})` : '';
 
@@ -152,6 +159,9 @@ async function reload() {
 }
 
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-cancel-renewal]')) {
+    return confirmBox('Cancelar a renovaÁ„o?', '<p>VocÍ poder· usar o ClipForge atÈ o fim do perÌodo pago.</p>', 'Cancelar renovaÁ„o', cancelRenewal);
+  }
   const rm = e.target.closest('[data-remove]');
   if (rm) return confirmBox('Remover este aparelho?', `<p><b>${esc(rm.dataset.name)}</b> sai da sua conta e libera uma vaga do plano. Se o app estiver aberto nele, ele pede login de novo. Essa troca conta no limite de trocas de 30 dias.</p>`, 'Remover aparelho', () => removeDevice(rm.dataset.remove));
   const rv = e.target.closest('[data-revoke]');
