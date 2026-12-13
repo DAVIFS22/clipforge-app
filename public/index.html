@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=202612131852">
-<link rel="stylesheet" href="/css/demo.css?v=202612131852">
-<script type="module" src="/js/site.js?v=202612131852"></script>
-<script type="module" src="/js/pricing.js?v=202612131852"></script>
+<link rel="stylesheet" href="/css/site.css?v=202612131853">
+<link rel="stylesheet" href="/css/demo.css?v=202612131853">
+<script type="module" src="/js/site.js?v=202612131853"></script>
+<script type="module" src="/js/pricing.js?v=202612131853"></script>
 </head>
 <body class="">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -134,11 +134,16 @@
     <span>Veja o caminho do vídeo até a exportação.</span>
   </div>
   <div class="product-demo__body">
-    <div class="product-demo__screen">
-      <video autoplay muted loop playsinline controls preload="auto" poster="/media/clipforge-demo-poster.webp" aria-label="Demonstração ilustrativa do ClipForge, da escolha do vídeo à exportação dos clipes">
-        <source src="/media/clipforge-demo.mp4" type="video/mp4">
-        Seu navegador não conseguiu reproduzir a demonstração.
-      </video>
+    <div class="product-demo__screen" aria-label="Animação com vídeo de exemplo e telas reais do ClipForge">
+      <div class="product-demo__motion">
+        <div class="product-demo__source"><video autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de exemplo usado na demonstração"><source src="/media/pexels-podcast-clip.mp4" type="video/mp4"></video><span>Vídeo de exemplo</span></div>
+        <div class="product-demo__arrow" aria-hidden="true">→</div>
+        <div class="product-demo__app" aria-label="Telas reais do aplicativo">
+          <img src="/img/app-create.webp" width="600" height="1298" alt="Ajustes de clipes do ClipForge" decoding="async">
+          <img src="/img/app-work.webp" width="600" height="1298" alt="Processamento de clipes no ClipForge" decoding="async">
+          <img src="/img/app-player.webp" width="600" height="1298" alt="Clipe pronto com legenda no player do ClipForge" decoding="async">
+        </div>
+      </div>
     </div>
     <ol class="product-demo__steps" aria-label="Etapas mostradas no vídeo">
       <li><span>01</span><div><b>Escolha</b><small>Importe um vídeo do aparelho ou use um link.</small></div></li>
