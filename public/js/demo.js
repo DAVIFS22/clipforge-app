@@ -188,7 +188,21 @@ function whenVisible(el, run, threshold) {
       s.run(el);
       if (!RM) timers.push(setTimeout(() => go(cur + 1), s.ms));
     }
+    let manuallyPaused = false;
+    const pause = document.createElement('button');
+    pause.type = 'button';
+    pause.textContent = 'Pausar demonstração';
+    pause.style.cssText = 'min-height:44px;padding:8px 16px;border:1px solid #52525b;border-radius:10px;background:#18181b;color:#f4f4f5;margin-top:12px;cursor:pointer';
+    rail.appendChild(pause);
+    pause.addEventListener('click', () => {
+      manuallyPaused = !manuallyPaused;
+      pause.textContent = manuallyPaused ? 'Continuar demonstração' : 'Pausar demonstração';
+      pause.setAttribute('aria-pressed', String(manuallyPaused));
+      setLive(!manuallyPaused);
+    });
     function setLive(v) {
+      v = v && !manuallyPaused;
+      if (!v) scr.querySelectorAll('video').forEach(video => video.pause());
       rail.classList.toggle('paused', !v); scr.classList.toggle('paused', !v); phone.classList.toggle('paused', !v);
       if (v) go(cur < 0 ? 0 : cur); else stopAll();
     }

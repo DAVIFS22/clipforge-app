@@ -103,7 +103,7 @@ async function load() {
     return;
   }
   renderGrid();
-  state.textContent = d.snapshot
+  state.textContent = !checkoutReady
     ? 'Os preços exibidos são a tabela publicada, mas o servidor de pagamento não está disponível. O checkout será liberado quando a confirmação de preços e a conexão do Stripe estiverem ativas.'
     : '';
   const want = new URLSearchParams(location.search).get('comprar');
