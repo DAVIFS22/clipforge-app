@@ -86,7 +86,7 @@ function setMode(lifetime) {
 
 async function load() {
   let d = await getPlans();
-  checkoutReady = !d.snapshot;
+  checkoutReady = !d.snapshot && d.checkoutReady === true;
   if (d.snapshot) d = snapshotOffer(d);
   PLANS = (d.plans || []).filter((p) => p.currency === 'BRL' || !p.currency);
   const offer = d.offer || {};

@@ -66,6 +66,8 @@ export async function getVersionManifest() {
 export const cancelRenewal = () => api('/v1/me/subscription/cancel', { method: 'POST', auth: true, body: {} });
 export const appealSuspension = (message) => api('/v1/security/appeal', { method: 'POST', auth: true, body: { message } });
 export const getMe = () => api('/v1/me', { auth: true });
+export const getPrivateDownloads = () => api('/v1/downloads', { auth: true });
+export const createDownloadTicket = (platform) => api(`/v1/downloads/${encodeURIComponent(platform)}/ticket`, { method: 'POST', auth: true, body: {} });
 export const getHistory = () => api('/v1/me/history', { auth: true });
 export const removeDevice = (id) => api(`/v1/devices/${encodeURIComponent(id)}/remove`, { method: 'POST', auth: true, body: {} });
 export const revokeSession = (id) => api(`/v1/sessions/${encodeURIComponent(id)}/revoke`, { method: 'POST', auth: true, body: {} });

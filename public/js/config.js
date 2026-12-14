@@ -7,7 +7,7 @@ const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
 export const CONFIG = {
   // Commercial API (workers/api). Production URL still to be decided by the owner.
-  API_BASE: LOCAL ? 'http://127.0.0.1:8787' : 'https://api.clipforge.app',
+  API_BASE: LOCAL ? 'http://127.0.0.1:8787' : 'https://clipforge-api.clipforge-davifs22.workers.dev',
   // ClipForge Pay (workers/pay): browser checkout API + hosted checkout page.
   PAY_BASE: LOCAL ? 'http://localhost:8788' : 'https://pay.clipforge.app',
   // Release manifest kept by the release script (Android + platforms.windows/linux).

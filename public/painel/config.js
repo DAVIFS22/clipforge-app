@@ -3,7 +3,7 @@
 // de dono é decidido pela API (OWNER_UIDS), nunca pelo navegador.
 export const CONFIG = {
   // Base da API comercial (workers/api). Em produção, troque pelo domínio da API.
-  apiBase: ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8787' : 'https://api.clipforge.app',
+  apiBase: ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8787' : 'https://clipforge-api.clipforge-davifs22.workers.dev',
 
   // Painel do ClipForge Pay (saldos, saque, transações).
   payAdminUrl: 'https://pay.clipforge.app/admin',

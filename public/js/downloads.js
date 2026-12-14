@@ -1,4 +1,4 @@
-import { getMe } from './api.js';
+import { getMe, getPrivateDownloads, createDownloadTicket } from './api.js';
 import { currentUser } from './auth.js';
 
 const title = document.querySelector('#accessTitle');
@@ -32,7 +32,14 @@ try {
       state('Esta conta ainda não tem uma licença ativa', 'Depois da confirmação do pagamento, consulte novamente com a mesma conta usada no checkout.',
         button('Ver planos', '/#planos', true) + button('Minha conta', '/conta'));
     } else {
-      state('Licença confirmada', 'Escolha sua plataforma abaixo. Os instaladores serão liberados aqui quando a entrega privada estiver pronta.');
+      state('Licença confirmada', 'Escolha sua plataforma para baixar a versão disponível.');
+      const available = await getPrivateDownloads();
+      for (const card of platforms.querySelectorAll('[data-platform]')) {
+        const release = available.releases.find((item) => item.platform === card.dataset.platform);
+        const downloadButton = card.querySelector('button');
+        downloadButton.disabled = !release;
+        downloadButton.textContent = release ? `Baixar ${release.version}` : 'Versão em preparação';
+      }
       platforms.hidden = false;
     }
     }
@@ -41,3 +48,19 @@ try {
   state('Não foi possível confirmar a licença', 'Tente novamente mais tarde ou abra Minha conta. Nenhum link de instalação foi liberado.',
     button('Minha conta', '/conta', true) + button('Tentar novamente', '/downloads'));
 }
+
+platforms.addEventListener('click', async (event) => {
+  const downloadButton = event.target.closest('[data-platform] button');
+  if (!downloadButton || downloadButton.disabled) return;
+  downloadButton.disabled = true;
+  message.textContent = 'Preparando seu download…';
+  try {
+    const ticket = await createDownloadTicket(downloadButton.closest('[data-platform]').dataset.platform);
+    location.assign(ticket.url);
+    message.textContent = 'Download autorizado. Se ele for interrompido, clique novamente para obter um novo acesso.';
+  } catch (error) {
+    message.textContent = error.message || 'Não foi possível iniciar o download. Tente novamente.';
+  } finally {
+    downloadButton.disabled = false;
+  }
+});
