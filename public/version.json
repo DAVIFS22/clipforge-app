@@ -1,14 +1,14 @@
 {
-  "versionCode": 24,
-  "versionName": "2.8.3",
-  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.3/ClipForge-2.8.3.apk",
+  "versionCode": 25,
+  "versionName": "2.8.4",
+  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.4/ClipForge-2.8.4.apk",
   "downloadAvailable": true,
-  "sha256": "daf43e8ef797b28e46df5382cb8c92608bee3cc2ccb5864fddad842293252260",
-  "sizeBytes": 114422625,
-  "notes": "Android: login com Google no app, Minha conta, planos e histórico de compras. Atualização opcional. Checkout de produção ainda indisponível.",
+  "sha256": "1b085e8b6a58c829712f06fe4ae18fc486b59ee7829322ce3a946ccf4b541536",
+  "sizeBytes": 114426197,
+  "notes": "Abertura com logo animada e entrada pelo Google. Minha assinatura no app mostra o plano atual e o estado da renovação. Atualização opcional.",
   "mandatory": false,
   "minAndroid": 10,
-  "publishedAt": "2026-12-15T03:05:32.2202289Z",
+  "publishedAt": "2026-12-15T03:16:35.9468410Z",
   "platforms": {
     "windows": {
       "version": "1.2.3",
