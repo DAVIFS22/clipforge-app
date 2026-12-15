@@ -1,13 +1,14 @@
 {
   "avisos": [
     {
-      "id": "clipforge-android-2.8.0-private-release",
-      "title": "ClipForge 2.8.0 chegou ao Android",
-      "message": "Nova interface, conta e planos integrados ao site e edicao de video no proprio aparelho. Para baixar, abra https://clipforge-app-nine.vercel.app/downloads e entre com a conta Google que tem uma licenca ativa. A instalacao e opcional.",
+      "id": "clipforge-android-2.8.1-private-release",
+      "title": "ClipForge 2.8.1 para Android",
+      "message": "Se a sua versao ainda nao mostra o botao Atualizar, abra https://clipforge-app-nine.vercel.app/downloads, entre com a conta Google licenciada e instale por cima, sem desinstalar. A partir da 2.8.1, os avisos das proximas versoes privadas terao o botao Atualizar.",
       "level": "info",
       "platform": "android",
-      "createdAt": "2026-12-15T02:03:07.0687443Z",
-      "expiresAt": "2026-12-29T02:03:07.0687443Z"
+      "privateUpdateVersion": "2.8.1",
+      "createdAt": "2026-12-15T02:15:41.7472317Z",
+      "expiresAt": "2026-12-29T02:15:41.7472317Z"
     },
     {
       "id": "upd-linux-1.1.3",
