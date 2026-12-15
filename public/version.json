@@ -1,14 +1,14 @@
 {
-  "versionCode": 29,
-  "versionName": "2.8.8",
-  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.8/ClipForge-2.8.8.apk",
+  "versionCode": 30,
+  "versionName": "2.8.9",
+  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.9/ClipForge-2.8.9.apk",
   "downloadAvailable": true,
-  "sha256": "a5d2c7edf82431bec0fb484c027d434d513eec46409be74ee42798ff49c3c240",
-  "sizeBytes": 114429353,
-  "notes": "Troca de conta corrigida. Para criar novos clipes, o Android exige licença ativa. Contas sem licença veem os planos. Atualização opcional.",
+  "sha256": "34b1927b8c3071ac96a1888a384a5c05e2678a0710fa40b3b6fe1a272f279e9d",
+  "sizeBytes": 114431061,
+  "notes": "Mensal e Anual no mesmo cartão; Vitalício separado. Escolha os aparelhos no próprio cartão. Atualização opcional.",
   "mandatory": false,
   "minAndroid": 10,
-  "publishedAt": "2026-12-15T03:36:12.3120505Z",
+  "publishedAt": "2026-12-15T03:46:53.9939242Z",
   "platforms": {
     "windows": {
       "version": "1.2.3",
