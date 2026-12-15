@@ -1,14 +1,14 @@
 {
-  "versionCode": 26,
-  "versionName": "2.8.5",
-  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.5/ClipForge-2.8.5.apk",
+  "versionCode": 27,
+  "versionName": "2.8.6",
+  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.6/ClipForge-2.8.6.apk",
   "downloadAvailable": true,
-  "sha256": "676e77d7559f21a4ab8d1bee9109dbab1b7135f53d97c62b49fdd154b0b56636",
-  "sizeBytes": 114426677,
-  "notes": "Nova tela de planos para contas sem licença. Compare as opções e escolha quando quiser. Atualização opcional.",
+  "sha256": "1cfa9715c42518b39600cc8c6b05bc800f17764acfc16ec9e864b0149e4c1e8d",
+  "sizeBytes": 114427629,
+  "notes": "Mensal em destaque. Minha assinatura explica o Vitalício, a renovação e as opções de upgrade. Atualização opcional.",
   "mandatory": false,
   "minAndroid": 10,
-  "publishedAt": "2026-12-15T03:20:11.7780948Z",
+  "publishedAt": "2026-12-15T03:23:00.8225702Z",
   "platforms": {
     "windows": {
       "version": "1.2.3",
