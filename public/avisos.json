@@ -1,13 +1,13 @@
 {
   "avisos": [
     {
-      "id": "upd-android-2.8.6",
-      "title": "ClipForge 2.8.6 para Android",
-      "message": "Mensal em destaque e opções de upgrade em Minha assinatura. Toque em Atualizar.",
+      "id": "upd-android-2.8.7",
+      "title": "ClipForge 2.8.7 para Android",
+      "message": "Novos detalhes dos planos e opção Cancelar em Minha assinatura. Toque em Atualizar.",
       "level": "ok",
       "platform": "android",
-      "createdAt": "2026-12-15T03:23:00.8225702Z",
-      "expiresAt": "2026-12-29T03:23:00.8225702Z"
+      "createdAt": "2026-12-15T03:25:02.1729215Z",
+      "expiresAt": "2026-12-29T03:25:02.1729215Z"
     },
     {
       "id": "upd-linux-1.1.3",

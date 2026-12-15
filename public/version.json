@@ -1,14 +1,14 @@
 {
-  "versionCode": 27,
-  "versionName": "2.8.6",
-  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.6/ClipForge-2.8.6.apk",
+  "versionCode": 28,
+  "versionName": "2.8.7",
+  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.7/ClipForge-2.8.7.apk",
   "downloadAvailable": true,
-  "sha256": "1cfa9715c42518b39600cc8c6b05bc800f17764acfc16ec9e864b0149e4c1e8d",
-  "sizeBytes": 114427629,
-  "notes": "Mensal em destaque. Minha assinatura explica o Vitalício, a renovação e as opções de upgrade. Atualização opcional.",
+  "sha256": "34b74257f3798e602cdf4ab31eb3fbf533c6ff0a0fe159709c0731e6a9433b61",
+  "sizeBytes": 114428401,
+  "notes": "Cartões de planos abrem detalhes e Minha assinatura reúne as opções de cancelamento. Mensal em destaque. Atualização opcional.",
   "mandatory": false,
   "minAndroid": 10,
-  "publishedAt": "2026-12-15T03:23:00.8225702Z",
+  "publishedAt": "2026-12-15T03:25:02.1729215Z",
   "platforms": {
     "windows": {
       "version": "1.2.3",
