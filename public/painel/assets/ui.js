@@ -118,12 +118,12 @@ export function errorState(err, retry) {
  */
 export function table(columns, rows, { empty = ['Nada por aqui', ''], onRow, rowKey, expand } = {}) {
   if (!rows || !rows.length) return emptyState(...empty);
-  const tbody = el('tbody');
+  const tbody = el('tbody', { role: 'rowgroup' });
   for (const r of rows) {
-    const tr = el('tr', { class: onRow || expand ? 'clickable' : '', tabindex: onRow || expand ? '0' : null, dataset: rowKey ? { key: rowKey(r) } : undefined });
+    const tr = el('tr', { role: 'row', class: onRow || expand ? 'clickable' : '', tabindex: onRow || expand ? '0' : null, dataset: rowKey ? { key: rowKey(r) } : undefined });
     for (const c of columns) {
       const v = c.cell(r);
-      tr.append(el('td', { class: [c.cls, c.r ? 'r' : ''].filter(Boolean).join(' ') || null }, v == null || v === '' ? '—' : v));
+      tr.append(el('td', { role: 'cell', class: [c.cls, c.r ? 'r' : ''].filter(Boolean).join(' ') || null }, el('span', { class: 'cell-label', 'aria-hidden': 'true' }, c.label), el('div', { class: 'cell-value' }, v == null || v === '' ? '-' : v)));
     }
     if (onRow || expand) {
       const go = (e) => {
@@ -131,7 +131,7 @@ export function table(columns, rows, { empty = ['Nada por aqui', ''], onRow, row
         if (expand) {
           const next = tr.nextElementSibling;
           if (next && next.classList.contains('details')) { next.remove(); tr.setAttribute('aria-expanded', 'false'); return; }
-          tr.after(el('tr', { class: 'details' }, el('td', { colspan: String(columns.length) }, expand(r))));
+          tr.after(el('tr', { role: 'row', class: 'details' }, el('td', { role: 'cell', colspan: String(columns.length) }, expand(r))));
           tr.setAttribute('aria-expanded', 'true');
         } else onRow(r);
       };
@@ -140,7 +140,7 @@ export function table(columns, rows, { empty = ['Nada por aqui', ''], onRow, row
     }
     tbody.append(tr);
   }
-  return el('div', { class: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, columns.map((c) => el('th', { class: c.r ? 'r' : null, scope: 'col' }, c.label)))), tbody));
+  return el('div', { class: 'table-wrap' }, el('table', { role: 'table' }, el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, columns.map((c) => el('th', { role: 'columnheader', class: c.r ? 'r' : null, scope: 'col' }, c.label)))), tbody));
 }
 
 export function jsonBlock(v) {

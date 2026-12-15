@@ -409,3 +409,73 @@ dialog.modal.closing::backdrop { opacity: 0; transition-duration: 140ms; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .btn:active, .chip:active { transform: none; }
 }
+
+/* Responsive owner panel: keep all eight sections visible without a swipe. */
+@media (max-width: 1023px) {
+  .side {
+    position: static;
+    gap: 8px 12px;
+    padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+    background: var(--surface);
+    backdrop-filter: none;
+  }
+  .nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; overflow: visible; }
+  .nav a { height: auto; min-height: 44px; min-width: 0; padding: 6px 8px; white-space: normal; }
+  .nav a span { min-width: 0; overflow-wrap: anywhere; }
+  .side-foot .btn { height: 44px; min-width: 44px; }
+  .view { padding-bottom: max(64px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 690px) {
+  body { font-size: 16px; }
+  .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav a { font-size: 14px; }
+  .view { gap: 14px; padding-inline: max(12px, env(safe-area-inset-left)); }
+  .page-head { align-items: flex-start; }
+  .page-head > .grow { flex: 1 0 100%; }
+  .page-head p, .card-head p, .field, .note, .banner { font-size: 14px; }
+  .card-head h2 { font-size: 16px; }
+  .kpis { gap: 8px; }
+  .kpi { padding: 12px; }
+  .kpi span, .kpi small, .kpi strong { white-space: normal; overflow-wrap: anywhere; }
+  .kpi strong { font-size: clamp(17px, 4.7vw, 22px); }
+  .plans-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .plan .foot { flex-wrap: wrap; }
+  .btn, .btn.small, .btn.block, .seg button, .seg label, .chip { min-height: 44px; height: auto; white-space: normal; }
+  .btn { overflow-wrap: anywhere; }
+  .btn.icon { min-width: 44px; }
+  .back, .linkbtn { min-height: 44px; }
+  .seg { flex-wrap: wrap; overflow: visible; }
+  .seg button, .seg label { flex: 0 1 auto; }
+  .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea, .input, .filters .input { min-height: 44px; font-size: 16px; }
+  .filters { align-items: stretch; }
+  .filters .input, .filters select.input { flex: 1 1 min(160px, 100%); }
+  .stepper { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .modal-head, .modal-body, .modal-foot { padding-inline: 16px; }
+  .modal-foot { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .modal-foot .btn { flex: 1 1 120px; }
+  .countdown div { flex: 1 1 52px; min-width: 0; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .bar-row .lbl { white-space: normal; overflow-wrap: anywhere; }
+  .bar-row .val { grid-column: 2; grid-row: 1; min-width: 0; }
+  .bar-row .track { grid-column: 1 / -1; }
+  .feed li { grid-template-columns: auto minmax(0, 1fr); }
+  .feed time { grid-column: 2; }
+
+  /* Real table semantics remain present; only the presentation becomes a list of labeled rows. */
+  .table-wrap { position: relative; overflow: visible; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr { display: block; }
+  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table-wrap tbody > tr { padding: 6px 12px; border-bottom: 1px solid var(--border); }
+  .table-wrap tbody > tr:last-child { border-bottom: 0; }
+  .table-wrap td, .table-wrap td.wrap { display: grid; grid-template-columns: minmax(70px, 35%) minmax(0, 1fr); gap: 8px; min-width: 0; max-width: none; padding: 8px 0; border: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; font-size: 14px; }
+  .table-wrap td:has(.cell-label:empty), .table-wrap td.actions, .table-wrap tr.details td { display: block; }
+  .table-wrap td.actions .row { justify-content: flex-start; flex-wrap: wrap; }
+  .table-wrap tr.details td { padding: 8px; }
+  .table-wrap .cell-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .table-wrap .cell-label:empty { display: none; }
+  .table-wrap .cell-value { min-width: 0; overflow-wrap: anywhere; }
+  .table-wrap .cell-value .pill { height: auto; min-height: 22px; white-space: normal; }
+}
+.cell-label { display: none; }
+@media (max-width: 690px) { .table-wrap .cell-label { display: block; } }
+@media (max-width: 360px) { .kind-pick { grid-template-columns: minmax(0, 1fr); } }
