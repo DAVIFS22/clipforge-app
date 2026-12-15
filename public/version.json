@@ -1,14 +1,14 @@
 {
-  "versionCode": 25,
-  "versionName": "2.8.4",
-  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.4/ClipForge-2.8.4.apk",
+  "versionCode": 26,
+  "versionName": "2.8.5",
+  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.5/ClipForge-2.8.5.apk",
   "downloadAvailable": true,
-  "sha256": "1b085e8b6a58c829712f06fe4ae18fc486b59ee7829322ce3a946ccf4b541536",
-  "sizeBytes": 114426197,
-  "notes": "Abertura com logo animada e entrada pelo Google. Minha assinatura no app mostra o plano atual e o estado da renovação. Atualização opcional.",
+  "sha256": "676e77d7559f21a4ab8d1bee9109dbab1b7135f53d97c62b49fdd154b0b56636",
+  "sizeBytes": 114426677,
+  "notes": "Nova tela de planos para contas sem licença. Compare as opções e escolha quando quiser. Atualização opcional.",
   "mandatory": false,
   "minAndroid": 10,
-  "publishedAt": "2026-12-15T03:16:35.9468410Z",
+  "publishedAt": "2026-12-15T03:20:11.7780948Z",
   "platforms": {
     "windows": {
       "version": "1.2.3",

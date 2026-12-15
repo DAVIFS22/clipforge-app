@@ -1,13 +1,13 @@
 {
   "avisos": [
     {
-      "id": "upd-android-2.8.4",
-      "title": "ClipForge 2.8.4 para Android",
-      "message": "Nova abertura animada e Minha assinatura. Toque em Atualizar para baixar no app.",
+      "id": "upd-android-2.8.5",
+      "title": "ClipForge 2.8.5 para Android",
+      "message": "Nova tela de planos para contas sem licença. Toque em Atualizar para instalar.",
       "level": "ok",
       "platform": "android",
-      "createdAt": "2026-12-15T03:16:35.9468410Z",
-      "expiresAt": "2026-12-29T03:16:35.9468410Z"
+      "createdAt": "2026-12-15T03:20:11.7780948Z",
+      "expiresAt": "2026-12-29T03:20:11.7780948Z"
     },
     {
       "id": "upd-linux-1.1.3",
