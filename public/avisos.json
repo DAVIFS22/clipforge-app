@@ -1,13 +1,13 @@
 {
   "avisos": [
     {
-      "id": "upd-android-2.8.2",
-      "title": "ClipForge 2.8.2 para Android",
-      "message": "Login simplificado, planos na tela e aviso do limite da conta. Toque em Atualizar para baixar o APK gratuitamente no app.",
+      "id": "upd-android-2.8.3",
+      "title": "ClipForge 2.8.3 para Android",
+      "message": "Minha conta, planos e histórico de compras no app. Toque em Atualizar para baixar a nova versão gratuita. A instalação é opcional.",
       "level": "ok",
       "platform": "android",
-      "createdAt": "2026-12-15T02:33:02.6221646Z",
-      "expiresAt": "2026-12-29T02:33:02.6221646Z"
+      "createdAt": "2026-12-15T03:05:32.2202289Z",
+      "expiresAt": "2026-12-29T03:05:32.2202289Z"
     },
     {
       "id": "upd-linux-1.1.3",
