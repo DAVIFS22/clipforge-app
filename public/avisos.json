@@ -1,14 +1,13 @@
 {
   "avisos": [
     {
-      "id": "clipforge-android-2.8.1-private-release",
-      "title": "ClipForge 2.8.1 para Android",
-      "message": "Se a sua versao ainda nao mostra o botao Atualizar, abra https://clipforge-app-nine.vercel.app/downloads, entre com a conta Google licenciada e instale por cima, sem desinstalar. A partir da 2.8.1, os avisos das proximas versoes privadas terao o botao Atualizar.",
-      "level": "info",
+      "id": "upd-android-2.8.2",
+      "title": "ClipForge 2.8.2 para Android",
+      "message": "Login simplificado, planos na tela e aviso do limite da conta. Toque em Atualizar para baixar o APK gratuitamente no app.",
+      "level": "ok",
       "platform": "android",
-      "privateUpdateVersion": "2.8.1",
-      "createdAt": "2026-12-15T02:15:41.7472317Z",
-      "expiresAt": "2026-12-29T02:15:41.7472317Z"
+      "createdAt": "2026-12-15T02:33:02.6221646Z",
+      "expiresAt": "2026-12-29T02:33:02.6221646Z"
     },
     {
       "id": "upd-linux-1.1.3",
@@ -29,18 +28,9 @@
       "expiresAt": "2026-12-17T14:00:05.2Z"
     },
     {
-      "id": "upd-android-2.7.3",
-      "title": "Notas do ClipForge para Android 2.7.3",
-      "message": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos. Os instaladores estão temporariamente indisponíveis enquanto a entrega licenciada é preparada.",
-      "level": "ok",
-      "platform": "android",
-      "createdAt": "2026-12-10T13:55:09.888Z",
-      "expiresAt": "2026-12-17T13:55:09.888Z"
-    },
-    {
       "id": "amxc127ft",
       "title": "Distribuição do ClipForge para clientes",
-      "message": "Os instaladores estão temporariamente indisponíveis enquanto a entrega licenciada é preparada. Consulte o estado da sua conta em https://clipforge.app/downloads. Não use links antigos de releases.",
+      "message": "O instalador do Android pode ser baixado gratuitamente na página Downloads. Entre com Google no app para consultar sua licença e os planos. As versões das outras plataformas continuam com distribuição separada.",
       "level": "warn",
       "createdAt": "2026-12-06T16:00:03.881Z",
       "expiresAt": "2027-01-05T16:00:03.881Z"

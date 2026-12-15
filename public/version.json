@@ -1,38 +1,38 @@
 {
-    "versionCode":  20,
-    "versionName":  "2.7.3",
-    "apkUrl":  "",
-    "downloadAvailable":  false,
-    "sha256":  "f8aaa8470cdd3d5743a73eb93a39b7bdb915a5b4a4060c7327fa07f127ed0191",
-    "sizeBytes":  99932739,
-    "notes":  "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
-    "mandatory":  false,
-    "minAndroid":  10,
-    "publishedAt":  "2026-12-10T13:54:53.7442842Z",
-    "platforms":  {
-                      "windows":  {
-                                      "version":  "1.2.3",
-                                      "url":  "",
-                                      "downloadAvailable":  false,
-                                      "sha256":  "be2f35e3b933c10ed5e7b90313dbac2e962c0ea0d89913c945791c275f47203b",
-                                      "sizeBytes":  281948529,
-                                      "notes":  "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
-                                      "mandatory":  false,
-                                      "minWindows":  "10",
-                                      "publishedAt":  "2026-12-10T13:59:45.7976188Z"
-                                  },
-                      "linux":  {
-                                    "version":  "1.1.3",
-                                    "url":  "",
-                                    "urlTar":  "",
-                                    "downloadAvailable":  false,
-                                    "sha256":  "14c8e88e388be15a0b1b9bcbfff413f76afacb45fb8ef00e3cf0008f848bd166",
-                                    "sizeBytes":  354355704,
-                                    "sha256Tar":  "75fe6a38b76efb99d16019193d683f4516fc9727a624dc64f3f476898a4d5a5c",
-                                    "sizeBytesTar":  364610967,
-                                    "notes":  "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
-                                    "mandatory":  false,
-                                    "publishedAt":  "2026-12-10T14:11:21.8924881Z"
-                                }
-                  }
+  "versionCode": 23,
+  "versionName": "2.8.2",
+  "apkUrl": "https://github.com/DAVIFS22/clipforge-app/releases/download/v2.8.2/ClipForge-2.8.2.apk",
+  "downloadAvailable": true,
+  "sha256": "b4c45604107324a6e2bff20a2db31b52254dd035c91b39bec0018ae03f2c926c",
+  "sizeBytes": 111624694,
+  "notes": "Login Google simplificado, planos reais no app e aviso só quando o limite de aparelhos é atingido. Baixe sem pagar e entre com sua conta.",
+  "mandatory": false,
+  "minAndroid": 10,
+  "publishedAt": "2026-12-15T02:33:02.6221646Z",
+  "platforms": {
+    "windows": {
+      "version": "1.2.3",
+      "url": "",
+      "downloadAvailable": false,
+      "sha256": "be2f35e3b933c10ed5e7b90313dbac2e962c0ea0d89913c945791c275f47203b",
+      "sizeBytes": 281948529,
+      "notes": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
+      "mandatory": false,
+      "minWindows": "10",
+      "publishedAt": "2026-12-10T13:59:45.7976188Z"
+    },
+    "linux": {
+      "version": "1.1.3",
+      "url": "",
+      "urlTar": "",
+      "downloadAvailable": false,
+      "sha256": "14c8e88e388be15a0b1b9bcbfff413f76afacb45fb8ef00e3cf0008f848bd166",
+      "sizeBytes": 354355704,
+      "sha256Tar": "75fe6a38b76efb99d16019193d683f4516fc9727a624dc64f3f476898a4d5a5c",
+      "sizeBytesTar": 364610967,
+      "notes": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
+      "mandatory": false,
+      "publishedAt": "2026-12-10T14:11:21.8924881Z"
+    }
+  }
 }
