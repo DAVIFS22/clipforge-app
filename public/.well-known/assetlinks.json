@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.clipforge",
+      "sha256_cert_fingerprints": [
+        "C8:93:C3:ED:F7:F9:EF:53:54:D8:8D:47:DE:94:FC:31:56:CD:33:B7:15:35:62:DA:0A:F2:2D:4F:3F:68:90:97"
+      ]
+    }
+  }
+]

@@ -6,12 +6,14 @@
 // have been activated; the payment integration must support recurring billing before that.
 import { getPlans, startCheckout, checkoutMessage, recordLegalAcceptance } from './api.js';
 import { currentUser } from './auth.js';
+import { CONFIG } from './config.js';
 import { $, $$, esc, brl, fmtDateTime, countdown, busy, icon } from './util.js';
 
 const FALLBACK_END = '2027-01-11T02:59:59.000Z'; // 2027-01-10 23:59:59 -03:00; replaced by the API value
 let PLANS = [];
 let interval = 'year';
 let checkoutReady = false;
+const returnToAndroid = new URLSearchParams(location.search).get('retorno') === 'android';
 
 const grid = $('#plans');
 const state = $('#plansState');
@@ -145,7 +147,7 @@ async function openBuy(planId) {
   $('#buyErr').hidden = true;
   $('#buyAccept').checked = false;
   $('#buyAcceptBox').classList.remove('is-invalid');
-  const next = encodeURIComponent(`/?comprar=${current.id}#planos`);
+  const next = encodeURIComponent('/?comprar=' + encodeURIComponent(current.id) + (returnToAndroid ? '&retorno=android' : '') + '#planos');
   $('#buyLogin').href = `/entrar?next=${next}`;
   $('#buySignup').href = `/criar-conta?next=${next}`;
   $('#buyAuthed').hidden = true; $('#buyAnon').hidden = true; $('#buyChecking').hidden = false; $('#buyAnonClose').hidden = false;
@@ -194,7 +196,11 @@ if (dlg) {
       if (request !== buyRequest || !dlg.open) { busy(btn, false); return; }
       const { url } = await startCheckout(plan);
       $('#buyHandoff').hidden = false;
-      location.assign(url);
+      if (!returnToAndroid) { location.assign(url); return; }
+      const target = new URL(url);
+      if (target.origin !== new URL(CONFIG.PAY_BASE).origin || !/^\/pay\/cs_[a-z0-9]+$/.test(target.pathname) || target.username || target.password) throw Error('Endereço do checkout não autorizado.');
+      target.searchParams.set('retorno', 'android');
+      location.assign(target.href);
     } catch (e) {
       busy(btn, false);
       err.hidden = false;
