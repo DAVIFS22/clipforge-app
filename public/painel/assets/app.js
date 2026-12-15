@@ -6,10 +6,10 @@ import overview from './views/overview.js';
 import grants from './views/grants.js';
 import customers from './views/customers.js';
 import plans from './views/plans.js';
-import security from './views/security.js';
-import releases from './views/releases.js';
-import finance from './views/finance.js';
-import audit from './views/audit.js';
+import { security, releases, finance, audit } from './views/operations.js';
+
+
+
 
 const ROUTES = {
   'visao-geral': overview,
