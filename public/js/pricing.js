@@ -13,6 +13,7 @@ const FALLBACK_END = '2027-01-11T02:59:59.000Z'; // 2027-01-10 23:59:59 -03:00; 
 let PLANS = [];
 let interval = 'month';
 let checkoutReady = false;
+let lifetimeId = null;
 const returnToAndroid = new URLSearchParams(location.search).get('retorno') === 'android';
 
 const grid = $('#plans');
@@ -61,7 +62,7 @@ function syncPlanTabs() {
   tabs.hidden = !valid.size;
 }
 
-function planCard(p) {
+function planCard(p, lifetimeOptions = []) {
   const purchasable = planCanBuy(p);
   const price = p.effectivePriceCents ?? p.priceCents;
   const isLifetime = p.type === 'lifetime';
@@ -77,9 +78,15 @@ function planCard(p) {
     extra = `<div class="plan__per">Equivale a <b>${brl(m)}/mês</b>${saved ? ` · economize <b>${brl(saved)}</b> frente a 12 mensalidades (${p.savingsPercent || 0}%)` : ''}</div>`;
   } else extra = `<div class="plan__per">${p.maxDevices > 1 ? `${brl(per)} por dispositivo ao mês` : 'Para um aparelho'}</div>`;
   const benefits = (p.benefits || []).map((b) => `<li>${icon('check')}<span>${esc(b)}</span></li>`).join('');
+  const title = isLifetime ? 'Vitalício' : p.name;
+  const picker = lifetimeOptions.length > 1 ? `<div class="plan__devices">
+    <label for="lifetime-devices">Quantidade de aparelhos</label>
+    <select id="lifetime-devices" data-lifetime-devices>${lifetimeOptions.map(x => `<option value="${esc(x.id)}"${x.id === p.id ? ' selected' : ''}>${esc(devs(x.maxDevices))}</option>`).join('')}</select>
+  </div>` : '';
   return `<article class="plan${p.highlight ? ' plan--hl' : ''}" aria-labelledby="pl-${esc(p.id)}">
     ${p.highlight ? '<span class="plan__badge">Mais escolhido</span>' : '<span class="plan__badge plan__badge--ghost" aria-hidden="true">.</span>'}
-    <h3 class="plan__name" id="pl-${esc(p.id)}">${esc(p.name)}</h3>
+    <h3 class="plan__name" id="pl-${esc(p.id)}">${esc(title)}</h3>
+    ${picker}
     <div>
       ${p.promo ? `<div class="plan__old"><span class="sr-only">De </span>${brl(p.priceCents)}</div>` : ''}
       <div class="plan__price"><b>${brl(price)}</b>${perLabel ? `<small>${perLabel}</small>` : ''}</div>
@@ -95,7 +102,16 @@ function planCard(p) {
 function renderGrid() {
   const subs = PLANS.some((p) => p.type === 'subscription');
   const list = subs ? PLANS.filter((p) => p.type === 'lifetime' || p.interval === interval) : PLANS;
-  grid.innerHTML = list.map(planCard).join('');
+  const variants = list.filter(p => p.type === 'lifetime').sort((a, b) => a.maxDevices - b.maxDevices);
+  const selected = variants.find(p => p.id === lifetimeId) || variants[0];
+  if (selected) lifetimeId = selected.id;
+  let shown = false;
+  grid.innerHTML = list.map(p => {
+    if (p.type !== 'lifetime') return planCard(p);
+    if (shown) return '';
+    shown = true;
+    return planCard(selected, variants);
+  }).join('');
 }
 
 function setMode(lifetime) {
@@ -117,6 +133,7 @@ async function load() {
   setMode(!subs);
   const requestedPlan = PLANS.find(p => p.id === new URLSearchParams(location.search).get('comprar'));
   if (requestedPlan?.type === 'subscription' && ['month','year'].includes(requestedPlan.interval)) interval = requestedPlan.interval;
+  if (requestedPlan?.type === 'lifetime') lifetimeId = requestedPlan.id;
   syncPlanTabs();
   if (!PLANS.length) {
     grid.innerHTML = `<div class="alert alert--info">${icon('info')}<span>Nenhum plano disponível para compra neste momento. Consulte novamente em breve.</span></div>`;
@@ -140,6 +157,14 @@ if (tabs) {
     renderGrid();
   });
 }
+
+grid.addEventListener('change', (e) => {
+  const select = e.target.closest('[data-lifetime-devices]');
+  if (!select || !PLANS.some(p => p.type === 'lifetime' && p.id === select.value)) return;
+  lifetimeId = select.value;
+  renderGrid();
+  grid.querySelector('[data-lifetime-devices]')?.focus({ preventScroll: true });
+});
 
 // ---------------------------------------------------------------- buy dialog
 const dlg = $('#buyDlg');

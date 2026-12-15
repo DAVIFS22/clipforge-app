@@ -480,3 +480,9 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .auth { grid-template-columns: minmax(0, 1fr); }
 .auth .btn { white-space: normal; text-align: center; }
 .cx__input { width: 100%; min-width: 0; }
+
+/* One lifetime offer; choose the number of devices without leaving the card. */
+.plan__devices { display: grid; gap: .4rem; min-width: 0; }
+.plan__devices label { font-size: .875rem; font-weight: 600; }
+.plan__devices select { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid #76717e; border-radius: .65rem; background: #211d29; color: #fff; font: inherit; color-scheme: dark; }
+.plan__devices select:focus-visible { outline: 2px solid #ff7c92; outline-offset: 3px; }
