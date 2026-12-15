@@ -1,6 +1,15 @@
 {
   "avisos": [
     {
+      "id": "clipforge-android-2.8.0-private-release",
+      "title": "ClipForge 2.8.0 chegou ao Android",
+      "message": "Nova interface, conta e planos integrados ao site e edicao de video no proprio aparelho. Para baixar, abra https://clipforge-app-nine.vercel.app/downloads e entre com a conta Google que tem uma licenca ativa. A instalacao e opcional.",
+      "level": "info",
+      "platform": "android",
+      "createdAt": "2026-12-15T02:03:07.0687443Z",
+      "expiresAt": "2026-12-29T02:03:07.0687443Z"
+    },
+    {
       "id": "upd-linux-1.1.3",
       "title": "Notas do ClipForge para Linux 1.1.3",
       "message": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos. Os instaladores estão temporariamente indisponíveis enquanto a entrega licenciada é preparada.",
@@ -15,8 +24,8 @@
       "message": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos. Os instaladores estão temporariamente indisponíveis enquanto a entrega licenciada é preparada.",
       "level": "ok",
       "platform": "windows",
-      "createdAt": "2026-12-10T14:00:05.200Z",
-      "expiresAt": "2026-12-17T14:00:05.200Z"
+      "createdAt": "2026-12-10T14:00:05.2Z",
+      "expiresAt": "2026-12-17T14:00:05.2Z"
     },
     {
       "id": "upd-android-2.7.3",
