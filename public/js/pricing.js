@@ -11,7 +11,7 @@ import { $, $$, esc, brl, fmtDateTime, countdown, busy, icon } from './util.js';
 
 const FALLBACK_END = '2027-01-11T02:59:59.000Z'; // 2027-01-10 23:59:59 -03:00; replaced by the API value
 let PLANS = [];
-let interval = 'year';
+let interval = 'month';
 let checkoutReady = false;
 const returnToAndroid = new URLSearchParams(location.search).get('retorno') === 'android';
 
@@ -45,7 +45,24 @@ function snapshotOffer(d) {
 
 const devs = (n) => `${n} ${n === 1 ? 'dispositivo' : 'dispositivos'}`;
 
+function planCanBuy(p) {
+  const price = p?.effectivePriceCents ?? p?.priceCents;
+  return checkoutReady && p?.available !== false && p?.checkoutAvailable !== false && Number.isSafeInteger(price) && price > 0;
+}
+
+function syncPlanTabs() {
+  if (!tabs) return;
+  const valid = new Set(PLANS.filter(p => p.type === "subscription").map(p => p.interval));
+  if (!valid.has(interval)) interval = valid.has("month") ? "month" : "year";
+  $$("[data-interval]", tabs).forEach(b => {
+    b.disabled = !valid.has(b.dataset.interval);
+    b.setAttribute("aria-pressed", String(b.dataset.interval === interval && !b.disabled));
+  });
+  tabs.hidden = !valid.size;
+}
+
 function planCard(p) {
+  const purchasable = planCanBuy(p);
   const price = p.effectivePriceCents ?? p.priceCents;
   const isLifetime = p.type === 'lifetime';
   const per = Math.round(price / Math.max(1, p.maxDevices));
@@ -71,7 +88,7 @@ function planCard(p) {
     </div>
     <ul class="plan__list">${benefits}</ul>
     <p class="plan__g">${icon('shield')}<span>Garantia de 7 dias</span></p>
-    <button class="btn ${p.highlight ? 'btn--primary' : 'btn--secondary'} btn--block" type="button" data-buy="${esc(p.id)}" aria-label="${checkoutReady ? 'Comprar' : 'Checkout indisponível'} ${esc(p.name)}" ${checkoutReady ? '' : 'disabled aria-disabled="true"'}>${checkoutReady ? 'Comprar plano' : 'Checkout indisponível'}</button>
+    <button class="btn ${p.highlight ? 'btn--primary' : 'btn--secondary'} btn--block" type="button" data-buy="${esc(p.id)}" aria-label="${purchasable ? 'Comprar' : 'Checkout indisponível'} ${esc(p.name)}" ${purchasable ? '' : 'disabled aria-disabled="true"'}>${purchasable ? 'Comprar plano' : 'Checkout indisponível'}</button>
   </article>`;
 }
 
@@ -98,7 +115,9 @@ async function load() {
   if (!offer.active) offerEnded(offer.next);
   const subs = PLANS.some((p) => p.type === 'subscription');
   setMode(!subs);
-  if (tabs) tabs.hidden = !subs;
+  const requestedPlan = PLANS.find(p => p.id === new URLSearchParams(location.search).get('comprar'));
+  if (requestedPlan?.type === 'subscription' && ['month','year'].includes(requestedPlan.interval)) interval = requestedPlan.interval;
+  syncPlanTabs();
   if (!PLANS.length) {
     grid.innerHTML = `<div class="alert alert--info">${icon('info')}<span>Nenhum plano disponível para compra neste momento. Consulte novamente em breve.</span></div>`;
     state.textContent = '';
@@ -109,13 +128,13 @@ async function load() {
     ? 'Os preços exibidos são a tabela publicada, mas o servidor de pagamento não está disponível. O checkout será liberado quando a confirmação de preços e a conexão do Stripe estiverem ativas.'
     : '';
   const want = new URLSearchParams(location.search).get('comprar');
-  if (checkoutReady && want && PLANS.some((p) => p.id === want)) openBuy(want);
+  if (want && planCanBuy(PLANS.find(p => p.id === want))) openBuy(want);
 }
 
 if (tabs) {
   tabs.addEventListener('click', (e) => {
     const b = e.target.closest('[data-interval]');
-    if (!b || b.dataset.interval === interval) return;
+    if (!b || b.disabled || b.dataset.interval === interval) return;
     interval = b.dataset.interval;
     $$('[data-interval]', tabs).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderGrid();
@@ -136,7 +155,7 @@ async function openBuy(planId) {
   if (!checkoutReady) return;
   const request = ++buyRequest;
   current = PLANS.find((p) => p.id === planId);
-  if (!current || !dlg) return;
+  if (!current || !dlg || !planCanBuy(current)) return;
   const price = current.effectivePriceCents ?? current.priceCents;
   const life = current.type === 'lifetime';
   $('#buyName').textContent = current.name;
@@ -196,10 +215,9 @@ if (dlg) {
       if (request !== buyRequest || !dlg.open) { busy(btn, false); return; }
       const { url } = await startCheckout(plan);
       $('#buyHandoff').hidden = false;
-      if (!returnToAndroid) { location.assign(url); return; }
       const target = new URL(url);
       if (target.origin !== new URL(CONFIG.PAY_BASE).origin || !/^\/pay\/cs_[a-z0-9]+$/.test(target.pathname) || target.username || target.password) throw Error('Endereço do checkout não autorizado.');
-      target.searchParams.set('retorno', 'android');
+      if (returnToAndroid) target.searchParams.set('retorno', 'android');
       location.assign(target.href);
     } catch (e) {
       busy(btn, false);

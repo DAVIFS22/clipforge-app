@@ -9,7 +9,7 @@ export const CONFIG = {
   // Commercial API (workers/api). Production URL still to be decided by the owner.
   API_BASE: LOCAL ? 'http://127.0.0.1:8787' : 'https://clipforge-api.clipforge-davifs22.workers.dev',
   // ClipForge Pay (workers/pay): browser checkout API + hosted checkout page.
-  PAY_BASE: LOCAL ? 'http://localhost:8788' : 'https://pay.clipforge.app',
+  PAY_BASE: LOCAL ? 'http://localhost:8788' : 'https://clipforge-pay.clipforge-davifs22.workers.dev',
   // Release manifest kept by the release script (Android + platforms.windows/linux).
   VERSION_URL: 'https://clipforge-app-nine.vercel.app/version.json',
   IOS_WEB_APP: 'https://clipforge-app-nine.vercel.app/app/',
