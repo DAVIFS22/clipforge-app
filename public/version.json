@@ -11,15 +11,16 @@
   "publishedAt": "2026-12-15T03:56:11.0029943Z",
   "platforms": {
     "windows": {
-      "version": "1.2.3",
+      "version": "1.3.1",
       "url": "",
-      "downloadAvailable": false,
-      "sha256": "be2f35e3b933c10ed5e7b90313dbac2e962c0ea0d89913c945791c275f47203b",
-      "sizeBytes": 281948529,
-      "notes": "Player: agora dá para adiantar e voltar o vídeo arrastando a barra. Ultra (4K) e Máxima muito mais nítidos: mais detalhe no rosto, no cabelo e no texto, sem contornos artificiais.",
+      "downloadAvailable": true,
+      "privateUpdate": true,
+      "sha256": "c361d6f6883c217c5d2b1134049e3ba8dcddf03f4306df2890f07ba3d1b7698a",
+      "sizeBytes": 284992972,
+      "notes": "Interface, conta, planos e licença atualizados. Baixe na área autenticada do site oficial.",
       "mandatory": false,
       "minWindows": "10",
-      "publishedAt": "2026-12-10T13:59:45.7976188Z"
+      "publishedAt": "2026-12-15T04:06:39.1935189Z"
     },
     "linux": {
       "version": "1.1.3",

@@ -19,6 +19,7 @@
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=202612141526">
 <script type="module" src="/js/site.js?v=202612141526"></script>
+<link rel="stylesheet" href="/css/platform-downloads.css?v=20261215">
 <script type="module" src="/js/downloads.js?v=202612141526"></script>
 <script type="module" src="/js/public-android-download.js"></script>
 </head>
@@ -96,33 +97,35 @@
   </div>
 </div>
 
-<main id="conteudo" tabindex="-1">
+<main id="conteudo" class="download-page" tabindex="-1">
 <section class="section page-top" aria-labelledby="dl-h" data-enter>
   <div class="wrap">
     <div class="head">
       <span class="kicker e-0">Área do cliente</span>
-      <h1 class="h1 e-1" id="dl-h">Acesso ao ClipForge</h1>
-      <p class="lead e-2">Entre com Google para confirmar sua licença e escolher onde vai usar o ClipForge.</p>
+      <h1 class="h1 e-1" id="dl-h">Downloads do ClipForge</h1>
+      <p class="lead e-2">Baixe o instalador público para Android™. Para Windows e Linux, entre com Google para conferir sua licença e as versões disponíveis.</p>
     </div>
-    <section id="publicAndroid" class="card panel" aria-labelledby="publicAndroidTitle" hidden>
-      <h2 id="publicAndroidTitle">Baixar ClipForge para Android</h2>
-      <p class="muted mt-8">O instalador é gratuito. Depois de instalar, entre com Google para acessar sua conta e consultar os planos.</p>
-      <div class="dlg__acts mt-16"><a id="publicAndroidLink" class="btn btn--primary">Baixar Android</a></div>
+    <section id="publicAndroid" class="card panel download-entry download-entry--public" aria-labelledby="publicAndroidTitle" hidden>
+      <div class="download-entry__header"><span class="platform-mark platform-mark--android"><img src="/img/platform/android.svg" width="40" height="40" alt="" aria-hidden="true" decoding="async"></span><div><span class="download-entry__status">Download público</span><h2 id="publicAndroidTitle">ClipForge para Android</h2></div></div>
+      <p class="muted download-entry__copy">O instalador é gratuito. Depois de instalar, entre com Google para acessar sua conta e consultar os planos.</p>
+      <div class="dlg__acts"><a id="publicAndroidLink" class="btn btn--primary">Baixar Android</a></div>
     </section>
-    <section class="card panel" aria-live="polite" aria-labelledby="accessTitle">
-      <h2 id="accessTitle">Verificando sua licença…</h2>
-      <p class="muted mt-8" id="accessMessage">A consulta é feita com sua conta Google e confirmada pelo servidor ClipForge.</p>
-      <div class="dlg__acts mt-16" id="accessActions" hidden></div>
+    <section class="card panel download-entry download-entry--private" aria-live="polite" aria-labelledby="accessTitle">
+      <h2 id="accessTitle">Verificando sua licença.</h2>
+      <p class="muted download-entry__copy" id="accessMessage">A consulta é feita com sua conta Google e confirmada pelo servidor ClipForge.</p>
+      <ul class="desktop-download-preview" aria-label="Downloads com licença"><li><span class="platform-mark platform-mark--windows"><img src="/img/platform/windows.svg" width="40" height="40" alt="" aria-hidden="true" decoding="async"></span><span>Windows</span></li><li><span class="platform-mark platform-mark--linux"><img src="/img/platform/linux.svg" width="40" height="40" alt="" aria-hidden="true" decoding="async"></span><span>Linux</span></li></ul>
+      <div class="dlg__acts" id="accessActions" hidden></div>
     </section>
+
     <section id="customerPlatforms" class="mt-24" aria-labelledby="platformsTitle" hidden>
       <div class="head"><span class="kicker">Seus aparelhos</span><h2 class="h2" id="platformsTitle">Escolha a plataforma</h2><p class="lead">Baixe a versão do seu aparelho usando a sua licença.</p></div>
       <div class="platforms">
-        <article data-platform="windows" class="card platform"><div class="platform__top"><span class="platform__ic" aria-hidden="true">▣</span><h3>Windows</h3></div><p>Aplicativo para computador.</p><button class="btn btn--primary" type="button" disabled>Versão em preparação</button></article>
-        <article data-platform="android" class="card platform"><div class="platform__top"><span class="platform__ic" aria-hidden="true">◆</span><h3>Android</h3></div><p>Aplicativo para celular.</p><button class="btn btn--primary" type="button" disabled>Versão em preparação</button></article>
-        <article data-platform="linux" class="card platform"><div class="platform__top"><span class="platform__ic" aria-hidden="true">⌘</span><h3>Linux</h3></div><p>Aplicativo para computador.</p><button class="btn btn--primary" type="button" disabled>Versão em preparação</button></article>
+        <article data-platform="windows" class="card platform"><div class="platform__top"><span class="platform-mark platform-mark--windows"><img src="/img/platform/windows.svg" width="40" height="40" alt="" aria-hidden="true" decoding="async"></span><h3>Windows</h3></div><p>Aplicativo para computador.</p><button class="btn btn--primary" type="button" disabled>Versão em preparação</button></article>
+        <article data-platform="android" class="card platform"><div class="platform__top"><span class="platform-mark platform-mark--android"><img src="/img/platform/android.svg" width="40" height="40" alt="" aria-hidden="true" decoding="async"></span><h3>Android</h3></div><p>Aplicativo para celular.</p><button class="btn btn--primary" type="button" disabled>Versão em preparação</button></article>
+        <article data-platform="linux" class="card platform"><div class="platform__top"><span class="platform-mark platform-mark--linux"><img src="/img/platform/linux.svg" width="40" height="40" alt="" aria-hidden="true" decoding="async"></span><h3>Linux</h3></div><p>Aplicativo para computador.</p><button class="btn btn--primary" type="button" disabled>Versão em preparação</button></article>
       </div>
     </section>
-    <p class="muted mt-24">O acesso ao arquivo é pessoal e expira em dois minutos. Se precisar, solicite outro download.</p>
+    <p class="muted ticket-help">Nos downloads para clientes, o acesso ao arquivo é pessoal e expira em dois minutos. Se precisar, solicite outro download.</p>
   </div>
 </section>
 
@@ -165,6 +168,7 @@
         </ul>
       </div>
     </div>
+    <p class="platform-credit">O robô do Android é reproduzido ou modificado com base no trabalho criado e compartilhado pelo Google e é usado de acordo com os termos descritos na <a href="https://creativecommons.org/licenses/by/3.0/">Licença de Atribuição 3.0</a> do Creative Commons. Android é uma marca registrada da Google LLC. <a href="/img/platform/credits.txt">Créditos do Tux e dos símbolos de plataforma</a>.</p>
     <div class="footer__legal">
       <span>© <span data-year>2026</span> ClipForge</span>
       <!-- IDENTIFICAÇÃO DO FORNECEDOR: o Decreto 7.962/2013 (art. 2º) exige que o comércio eletrônico mostre, em local de destaque e de fácil visualização, o nome completo e o CPF/CNPJ do fornecedor e o endereço físico e eletrônico. O fornecedor é PESSOA FÍSICA (CPF). O dono decide como exibir (CPF completo ou não, endereço completo ou cidade/UF) — revisar com advogado. -->

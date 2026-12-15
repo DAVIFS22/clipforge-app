@@ -1,0 +1,18 @@
+Platform art credits
+Android robot: reproduced or modified from work created and shared by Google,
+under the Creative Commons Attribution 3.0 license.
+Source: https://developer.android.com/distribute/marketing-tools/brand-guidelines
+License: https://creativecommons.org/licenses/by/3.0/
+Android is a trademark of Google LLC.
+
+Tux: Larry Ewing (lewing@isc.tamu.edu) and The GIMP; vector illustration by
+Simon Budig and Garrett LeSage.
+Source and license notices: https://commons.wikimedia.org/wiki/File:Tux.svg
+Original notice: http://www.home.unix-ag.org/simon/penguin/
+These drawings are copyrighted by Larry Ewing and Simon Budig
+(penguin-variant.sk also by Anja Gerwinski), redistribution is free but has to
+include this README/Copyright notice.
+Garrett LeSage vector contribution: CC0.
+
+Windows: original neutral four-pane compatibility symbol; not a Microsoft
+co-brand badge or an indication of endorsement.
