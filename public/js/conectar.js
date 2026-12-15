@@ -1,9 +1,23 @@
 // /conectar?code=XXXX-XXXX — the app's device login (docs/APP-INTEGRATION-CONTRACT.md §1).
-// Steps: code (if missing) -> sign in inline (Google / e-mail) -> device info -> approve or deny.
+// Steps: code (if missing) -> sign in inline (Google) -> device info -> approve or deny.
 // The site never creates the session itself: the app polls /v1/device-auth/token after approval.
 import { currentUser, signInGoogle, signOut, authMessage, firebase } from './auth.js';
 import { deviceAuthInfo, deviceAuthApprove, deviceAuthDeny, normalizeUserCode, recordLegalAcceptance, ApiError } from './api.js';
 import { $, $$, busy, icon, fmtDateTime } from './util.js';
+
+let pendingUid = null;
+const legalKey = user => 'cf.deviceLegalPending.' + user.uid;
+function legalPending(user) {
+  if (pendingUid === user.uid) return true;
+  try { return sessionStorage.getItem(legalKey(user)) === '1'; } catch { return false; }
+}
+function setLegalPending(user, pending) {
+  pendingUid = pending ? user.uid : null;
+  try {
+    if (pending) sessionStorage.setItem(legalKey(user), '1');
+    else sessionStorage.removeItem(legalKey(user));
+  } catch { /* in-memory state still protects this page */ }
+}
 
 const STEPS = ['#cxLoading', '#cxCodeForm', '#cxLogin', '#cxLegal', '#cxConfirm', '#cxOk', '#cxDenied', '#cxLimit'];
 const show = (id) => { STEPS.forEach((s) => { $(s).hidden = s !== id; }); if (id !== '#cxConfirm') err(''); };
@@ -66,6 +80,7 @@ async function loadDevice() {
     show('#cxLogin');
     return err('Conectar o app exige login com Google. Toque em “Entrar com o Google” ou troque de conta.');
   }
+  if (legalPending(user)) return show('#cxLegal');
   $('#cxWho').textContent = user.email || user.displayName || 'sua conta';
   err('');
   let d;
@@ -114,7 +129,10 @@ $('#cxGoogle').addEventListener('click', async () => {
     busy(g, false);
     const { m } = await firebase();
     const info = m.getAdditionalUserInfo ? m.getAdditionalUserInfo(cred) : null;
-    if (info && info.isNewUser) return show('#cxLegal');
+    if (info && info.isNewUser) {
+      setLegalPending(cred.user, true);
+      return show('#cxLegal');
+    }
     await afterSignIn();
   } catch (x) {
     busy(g, false);
@@ -127,8 +145,20 @@ $('#cxLegalGo').addEventListener('click', async () => {
   $('#cxLegal [data-legal-box]').classList.toggle('is-invalid', !ok);
   $('#cxLegal [data-legal-err]').hidden = ok;
   if (!ok) return box.focus();
-  await recordLegalAcceptance('signup');
-  await afterSignIn();
+  const b = $('#cxLegalGo');
+  busy(b, true, 'Salvando');
+  err('');
+  try {
+    const user = await currentUser();
+    if (!user) return show('#cxLogin');
+    if (!await recordLegalAcceptance('signup')) {
+      err('Não foi possível registrar o aceite. Confira a internet e tente de novo.');
+      return;
+    }
+    setLegalPending(user, false);
+    await afterSignIn();
+  } catch (e) { err(authMessage(e)); }
+  finally { busy(b, false); }
 });
 
 // ---- approve / deny

@@ -123,9 +123,16 @@ if (tabs) {
 // ---------------------------------------------------------------- buy dialog
 const dlg = $('#buyDlg');
 let current = null;
+let buyRequest = 0;
+async function checkoutGoogleUser() {
+  const user = await currentUser();
+  const result = user && await user.getIdTokenResult();
+  return result?.claims?.firebase?.sign_in_provider === 'google.com' ? user : null;
+}
 
 async function openBuy(planId) {
   if (!checkoutReady) return;
+  const request = ++buyRequest;
   current = PLANS.find((p) => p.id === planId);
   if (!current || !dlg) return;
   const price = current.effectivePriceCents ?? current.priceCents;
@@ -144,13 +151,17 @@ async function openBuy(planId) {
   $('#buyAuthed').hidden = true; $('#buyAnon').hidden = true; $('#buyChecking').hidden = false; $('#buyAnonClose').hidden = false;
   if (!dlg.open) dlg.showModal();
   let user = null;
-  try { user = await currentUser(); } catch { /* firebase unreachable */ }
+  try { user = await checkoutGoogleUser(); } catch { /* firebase unreachable */ }
+  if (request !== buyRequest || !dlg.open) return;
   $('#buyChecking').hidden = true;
   if (user) {
     $('#buyWho').textContent = user.email || user.displayName || 'sua conta';
     $('#buyAuthed').hidden = false;
     $('#buyAnonClose').hidden = true;
   } else {
+    $('#buyAnon p').textContent = 'Para comprar, entre com a mesma conta Google que você usa no ClipForge.';
+    $('#buyLogin').textContent = 'Entrar com Google';
+    $('#buySignup').textContent = 'Criar conta com Google';
     $('#buyAnon').hidden = false;
   }
 }
@@ -171,8 +182,17 @@ if (dlg) {
     const btn = $('#buyGo');
     busy(btn, true, 'Abrindo o pagamento');
     try {
+      const plan = current;
+      const request = buyRequest;
+      if (!await checkoutGoogleUser()) {
+        busy(btn, false);
+        if (plan && request === buyRequest && dlg.open) await openBuy(plan.id);
+        return;
+      }
+      if (request !== buyRequest || !dlg.open) { busy(btn, false); return; }
       await recordLegalAcceptance('checkout');
-      const { url } = await startCheckout(current);
+      if (request !== buyRequest || !dlg.open) { busy(btn, false); return; }
+      const { url } = await startCheckout(plan);
       $('#buyHandoff').hidden = false;
       location.assign(url);
     } catch (e) {

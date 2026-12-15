@@ -99,8 +99,8 @@
 <section class="auth" aria-labelledby="cx-h">
   <div class="wrap auth__card">
     <div class="card cx" id="cx">
-      <h1 class="h2" id="cx-h">Conectar o app</h1>
-      <p class="muted mt-8" id="cxLead">Confirme o código que aparece no app para entrar com a sua conta neste aparelho.</p>
+      <h1 class="h2" id="cx-h">Entrar no ClipForge</h1>
+      <p class="muted mt-8" id="cxLead">Use a mesma conta Google do site para entrar no aplicativo.</p>
 
       <p class="cx__loading mt-24" id="cxLoading" role="status"><span class="cx__spin" aria-hidden="true"></span>Verificando o código…</p>
 
@@ -117,9 +117,8 @@
 
       <!-- step: sign in -->
       <div class="form mt-24" id="cxLogin" hidden>
-        <p class="cx__code-line">Código <b class="cx__code tnum" data-code></b></p>
         <button class="btn btn--google btn--lg btn--block" type="button" id="cxGoogle"><svg class="i" aria-hidden="true"><use href="#i-google"/></svg>Entrar com o Google</button>
-        <p class="muted mt-16">Para usar o ClipForge no app, entre com sua conta Google. O acesso ao app é confirmado pelo servidor depois da licença ser verificada.</p>
+        <p class="muted mt-16">Escolha uma conta Google. Se for a primeira vez, sua conta ClipForge será criada com esse login.</p>
       </div>
 
       <!-- step: new Google account must accept the documents -->
@@ -146,7 +145,7 @@
           <div><dt>Conta</dt><dd id="cxWho"></dd></div>
         </dl>
         <p class="muted">Confira se o código é o mesmo que aparece no app. Só confirme se foi você que pediu para entrar.</p>
-        <button class="btn btn--primary btn--lg btn--block" type="button" id="cxApprove"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Conectar este dispositivo</button>
+        <button class="btn btn--primary btn--lg btn--block" type="button" id="cxApprove"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Confirmar login no app</button>
         <button class="btn btn--secondary btn--lg btn--block" type="button" id="cxDeny">Não fui eu</button>
         <p class="form__foot">Não é a sua conta? <button class="link link--btn" type="button" id="cxSwitch">Entrar com outra conta</button></p>
       </div>
